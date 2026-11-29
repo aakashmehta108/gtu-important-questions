@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to Markdown Converter — GTU Important Questions</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123c69">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f1ea; color: #1c2733; }
+  header { background: #123c69; color: #fff; padding: 26px 16px 20px; text-align: center; }
+  header h1 { font-size: 22px; line-height: 1.3; }
+  header p { font-size: 13.5px; opacity: .85; margin-top: 6px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px; }
+  .toplink { display: block; text-align: center; background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; padding: 11px; margin-bottom: 14px; color: #123c69; font-weight: 700; text-decoration: none; font-size: 14.5px; }
+  .card { background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; padding: 16px 14px; margin-bottom: 12px; }
+  .card h2 { font-size: 17px; color: #123c69; margin-bottom: 6px; }
+  .card p { font-size: 14px; color: #44536a; line-height: 1.5; }
+  .drop { border: 2px dashed #123c69; border-radius: 10px; padding: 26px 14px; text-align: center; background: #fdf6ec; cursor: pointer; }
+  .drop.over { border-color: #e8871e; background: #fff; }
+  .drop b { color: #123c69; font-size: 16px; }
+  .drop span { display: block; font-size: 13px; color: #5a6a7a; margin-top: 6px; }
+  input[type="file"] { display: none; }
+  .btn { display: inline-block; background: #123c69; color: #fff; font-weight: 700; font-size: 15px; padding: 12px 20px; border: none; border-radius: 30px; cursor: pointer; margin: 4px 6px 4px 0; text-decoration: none; }
+  .btn.green { background: #1e8e3e; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .stats { font-size: 13px; color: #5a6a7a; margin: 8px 0; }
+  #status { font-size: 14px; color: #123c69; margin: 8px 0; min-height: 20px; }
+  textarea { width: 100%; min-height: 260px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; padding: 12px; border: 1px solid #ddd5c4; border-radius: 8px; background: #fff; }
+  .note { font-size: 12.5px; color: #5a6a7a; line-height: 1.5; }
+  footer { text-align: center; font-size: 12px; color: #8b98a5; padding: 10px 16px 26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PDF to Markdown Converter</h1>
+  <p>Turn any question paper PDF into clean text (.md). Copy it and paste it into ChatGPT, DeepSeek or any AI chat. Works on phone and PC, nothing to install.</p>
+</header>
+<div class="wrap">
+  <a class="toplink" href="index.html">‹ Back to Important Questions</a>
+  <a class="toplink" href="papers.html">Looking for Old Question Papers? Open the Papers page ›</a>
+  <a class="toplink" href="c2d.html">C2D Question Papers (MCQ) page ›</a>
+
+  <div class="card">
+    <div class="drop" id="drop">
+      <b>Tap here to choose a PDF</b>
+      <span>or drag and drop the PDF file here. The file never leaves your device, conversion happens inside your own browser.</span>
+    </div>
+    <input type="file" id="file" accept="application/pdf,.pdf">
+    <div id="status"></div>
+    <div class="stats" id="stats"></div>
+    <button class="btn green" id="copyBtn" disabled>Copy Markdown</button>
+    <button class="btn" id="dlBtn" disabled>Download .md file</button>
+  </div>
+
+  <div class="card">
+    <h2>Converted text</h2>
+    <textarea id="out" readonly placeholder="Your converted text will appear here."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Fastest way: Share directly from Gander (one-time setup)</h2>
+    <p class="note">Do this once on your Android phone: open this page in Chrome, tap the three-dot menu, and tap <b>Add to Home screen</b> (Install app). After that, open any PDF in Gander or any viewer, tap <b>Share</b>, choose <b>PDF2MD</b>, and the file opens here already converted. On iPhone this share shortcut does not work, use the file picker above instead.</p>
+  </div>
+
+  <div class="card">
+    <p class="note"><b>Honest limits:</b> Works best on digital PDFs like GTU papers, which have real text inside. Scanned photo-type PDFs give little or no text. Diagrams and circuit figures do not become text, only the questions do. For asking doubts to an AI, the text is what matters. If the PDF is in English and Gujarati both, both come through.</p>
+  </div>
+</div>
+<footer>Prepared by Electro Tutor</footer>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var drop = document.getElementById('drop');
+  var fileInput = document.getElementById('file');
+  var statusEl = document.getElementById('status');
+  var statsEl = document.getElementById('stats');
+  var out = document.getElementById('out');
+  var copyBtn = document.getElementById('copyBtn');
+  var dlBtn = document.getElementById('dlBtn');
+  var fileName = 'converted';
+
+  drop.addEventListener('click', function () { fileInput.click(); });
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault(); drop.classList.remove('over');
+    if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () {
+    if (fileInput.files.length) handleFile(fileInput.files[0]);
+  });
+
+  function cleanText(t) {
+    return t.replace(/\u00a0/g, ' ')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\n[ \t]*\n[ \t]*\n+/g, '\n\n')
+      .replace(/^\s+|\s+$/g, '');
+  }
+
+  function handleFile(file) {
+    if (!/\.pdf$/i.test(file.name)) { statusEl.textContent = 'Please choose a PDF file.'; return; }
+    fileName = file.name.replace(/\.pdf$/i, '');
+    statusEl.textContent = 'Reading ' + file.name + '...';
+    out.value = ''; statsEl.textContent = '';
+    copyBtn.disabled = true; dlBtn.disabled = true;
+    var reader = new FileReader();
+    reader.onload = function () {
+      pdfjsLib.getDocument({ data: new Uint8Array(reader.result) }).promise.then(function (pdf) {
+        var pages = [];
+        var chain = Promise.resolve();
+        for (var i = 1; i <= pdf.numPages; i++) {
+          (function (n) {
+            chain = chain.then(function () {
+              return pdf.getPage(n).then(function (page) {
+                return page.getTextContent().then(function (tc) {
+                  var lines = {};
+                  tc.items.forEach(function (it) {
+                    var y = Math.round(it.transform[5]);
+                    lines[y] = (lines[y] || '') + it.str + ' ';
+                  });
+                  var text = Object.keys(lines).sort(function (a, b) { return b - a; })
+                    .map(function (y) { return lines[y].trim(); }).join('\n');
+                  pages[n - 1] = text;
+                  statusEl.textContent = 'Converting page ' + n + ' of ' + pdf.numPages + '...';
+                });
+              });
+            });
+          })(i);
+        }
+        return chain.then(function () {
+          var md = '# ' + fileName + '\n\n' + pages.map(cleanText).filter(Boolean).join('\n\n---\n\n');
+          out.value = md;
+          var words = md.split(/\s+/).filter(Boolean).length;
+          var estTokens = Math.round(words * 1.33);
+          statsEl.textContent = pdf.numPages + ' pages, ' + md.length.toLocaleString('en-IN') +
+            ' characters, about ' + words.toLocaleString('en-IN') + ' words (roughly ' +
+            estTokens.toLocaleString('en-IN') + ' tokens if pasted as text).';
+          statusEl.textContent = 'Done. Copy the text below, or download the .md file.';
+          copyBtn.disabled = false; dlBtn.disabled = false;
+        });
+      }).catch(function () {
+        statusEl.textContent = 'Could not read this PDF. It may be a scanned photo PDF, or the file may be damaged. Try another PDF.';
+      });
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  copyBtn.addEventListener('click', function () {
+    out.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(function () {
+        statusEl.textContent = 'Copied. Paste it into ChatGPT, DeepSeek or any AI chat.';
+      });
+    } else {
+      document.execCommand('copy');
+      statusEl.textContent = 'Copied. Paste it into ChatGPT, DeepSeek or any AI chat.';
+    }
+  });
+
+  if (new URLSearchParams(window.location.search).get('fromshare')) {
+    statusEl.textContent = 'Receiving your shared PDF...';
+    if ('caches' in window) {
+      caches.open('pdf2md-v1').then(function (cache) {
+        return cache.match('shared-file');
+      }).then(function (resp) {
+        if (!resp) { statusEl.textContent = 'No shared file found. Please choose the PDF below.'; return; }
+        var name = resp.headers.get('X-Filename') || 'shared.pdf';
+        return resp.blob().then(function (blob) {
+          handleFile(new File([blob], name, { type: 'application/pdf' }));
+        });
+      }).catch(function () {
+        statusEl.textContent = 'Could not receive the shared file. Please choose the PDF below.';
+      });
+    }
+  }
+
+  dlBtn.addEventListener('click', function () {
+    var blob = new Blob([out.value], { type: 'text/markdown' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName + '.md';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+</script>
+</body>
+</html>
