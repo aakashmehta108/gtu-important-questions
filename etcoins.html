@@ -23,10 +23,13 @@
   .btn { display: inline-block; background: #123c69; color: #fff; font-weight: 700; font-size: 15px; padding: 12px 20px; border: none; border-radius: 30px; cursor: pointer; margin-top: 12px; width: 100%; text-align: center; text-decoration: none; }
   .btn.orange { background: #e8871e; }
   .btn.green { background: #1e8e3e; }
-  .btn.small { width: auto; padding: 8px 16px; font-size: 13.5px; margin-top: 6px; }
+  .btn.red { background: #b3261e; }
+  .btn.small { width: auto; padding: 8px 14px; font-size: 13.5px; margin-top: 6px; }
   .btn.ghost { background: #fff; color: #123c69; border: 1.5px solid #123c69; }
+  .btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btnrow .btn { flex: 1; min-width: 120px; }
   .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-  .tab { flex: 1; min-width: 70px; text-align: center; padding: 10px 4px; background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; font-weight: 700; font-size: 13.5px; color: #44536a; cursor: pointer; }
+  .tab { flex: 1; min-width: 58px; text-align: center; padding: 10px 4px; background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; font-weight: 700; font-size: 13px; color: #44536a; cursor: pointer; }
   .tab.on { background: #123c69; color: #fff; border-color: #123c69; }
   .balance { text-align: center; padding: 8px 0 2px; }
   .balance .amt { font-size: 38px; font-weight: 800; color: #123c69; }
@@ -47,7 +50,9 @@
   .note { font-size: 12.5px; color: #5a6a7a; line-height: 1.55; }
   footer { text-align: center; font-size: 12px; color: #8b98a5; padding: 8px 16px 24px; }
   .hidden { display: none; }
-  /* Animations and effects */
+  .iconbtn { display: inline-block; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 8px; border: 1px solid #b9c4cf; background: #fff; color: #123c69; cursor: pointer; text-decoration: none; margin: 2px 2px 2px 0; }
+  .iconbtn.wa { background: #e7f6ec; border-color: #1e8e3e; color: #146c2e; }
+  .iconbtn.danger { background: #fbe7e5; border-color: #b3261e; color: #b3261e; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   .card { animation: fadeUp .35s ease both; }
   @keyframes popAmt { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
@@ -65,11 +70,10 @@
 <body>
 <header>
   <h1><span class="coin">🪙</span> ET Coins</h1>
-  <p>Electro Tutor class wallet. Earn coins from tasks, send coins to friends, every movement is recorded in the class ledger.</p>
+  <p>Electro Tutor class wallet. Earn coins from tasks, send coins to friends, spend on rewards. Every movement is recorded in the class ledger.</p>
 </header>
 <div class="wrap">
 
-  <!-- LOGIN -->
   <div id="loginView">
     <div class="card">
       <h2>Login</h2>
@@ -78,7 +82,7 @@
         <option value="student">Student</option>
         <option value="admin">Admin (Teacher)</option>
       </select>
-      <label>Student ID / Admin ID</label>
+      <label id="loginIdLabel">Mobile Number</label>
       <input type="text" id="loginId" placeholder="e.g. 9876543210" autocomplete="off">
       <label>PIN</label>
       <input type="password" id="loginPin" placeholder="Your PIN" inputmode="numeric">
@@ -93,7 +97,6 @@
     </div>
   </div>
 
-  <!-- APP -->
   <div id="appView" class="hidden">
     <div class="card">
       <div class="balance">
@@ -112,6 +115,7 @@
     <div id="tab-send" class="hidden"></div>
     <div id="tab-ledger" class="hidden"></div>
     <div id="tab-board" class="hidden"></div>
+    <div id="tab-profile" class="hidden"></div>
     <div id="tab-admin" class="hidden"></div>
   </div>
 
@@ -121,11 +125,8 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-/* ================= CONFIG =================
-   Leave FIREBASE_CONFIG as null to run in DEMO mode (data stays on this
-   device only, for testing). Paste the Firebase web config to go live
-   for the whole class. */
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyB2lUglPKMLamxdV2G5bnuM5un9xHNzk54",
   authDomain: "et-coins.firebaseapp.com",
@@ -137,7 +138,7 @@ var FIREBASE_CONFIG = {
 var DEFAULT_CLASS_CODE = 'ET2026';
 var DEFAULT_ADMIN_ID = 'admin';
 var DEFAULT_ADMIN_PIN = '1234';
-/* ========================================== */
+var APP_LINK = 'https://aakashmehta108.github.io/gtu-important-questions/etcoins.html';
 
 async function sha256(text) {
   var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -146,7 +147,6 @@ async function sha256(text) {
 function nowStr() { return new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
 function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
-/* ---------- Sound, vibration, coin effects ---------- */
 var AC = null;
 function audioCtx() {
   try {
@@ -171,7 +171,7 @@ function coinSound() { tone(987.77, 0, 0.09, 0.16); tone(1318.5, 0.08, 0.35, 0.1
 function buzzSound() { tone(180, 0, 0.15, 0.1); }
 function vibrate(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
 function coinBurst() {
-  var fx = $('coinFx'); if (!fx) return;
+  var fx = document.getElementById('coinFx'); if (!fx) return;
   for (var i = 0; i < 12; i++) {
     var s = document.createElement('span');
     s.className = 'fxcoin'; s.textContent = '🪙';
@@ -184,40 +184,26 @@ function coinBurst() {
 }
 function celebrate() { coinSound(); coinBurst(); vibrate([45, 45, 45]); }
 
-/* ---------- Store: Firebase or Local demo ---------- */
 var Store = (function () {
-  var useFb = !!FIREBASE_CONFIG;
-  var db = null;
-  if (useFb) { firebase.initializeApp(FIREBASE_CONFIG); db = firebase.firestore(); }
-  var LS_KEY = 'etcoins_demo_v1';
-  function loadLocal() {
-    try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) { return {}; }
-  }
-  function saveLocal(d) { localStorage.setItem(LS_KEY, JSON.stringify(d)); }
+  firebase.initializeApp(FIREBASE_CONFIG);
+  var db = firebase.firestore();
   return {
-    mode: useFb ? 'firebase' : 'local',
+    mode: 'firebase',
     async get(coll, id) {
-      if (useFb) { var s = await db.collection(coll).doc(id).get(); return s.exists ? Object.assign({ _id: s.id }, s.data()) : null; }
-      var d = loadLocal(); return (d[coll] && d[coll][id]) ? Object.assign({ _id: id }, d[coll][id]) : null;
+      var s = await db.collection(coll).doc(id).get();
+      return s.exists ? Object.assign({ _id: s.id }, s.data()) : null;
     },
-    async set(coll, id, obj) {
-      if (useFb) { await db.collection(coll).doc(id).set(obj); return; }
-      var d = loadLocal(); d[coll] = d[coll] || {}; d[coll][id] = obj; saveLocal(d);
-    },
-    async add(coll, obj) {
-      if (useFb) { var r = await db.collection(coll).add(obj); return r.id; }
-      var d = loadLocal(); d[coll] = d[coll] || {};
-      var id = 'L' + Date.now() + Math.floor(Math.random() * 9999);
-      d[coll][id] = obj; saveLocal(d); return id;
-    },
+    async set(coll, id, obj) { await db.collection(coll).doc(id).set(obj); },
+    async add(coll, obj) { var r = await db.collection(coll).add(obj); return r.id; },
+    async del(coll, id) { await db.collection(coll).doc(id).delete(); },
     async all(coll) {
-      if (useFb) { var s = await db.collection(coll).get(); var out = []; s.forEach(function (doc) { out.push(Object.assign({ _id: doc.id }, doc.data())); }); return out; }
-      var d = loadLocal(); var c = d[coll] || {}; return Object.keys(c).map(function (k) { return Object.assign({ _id: k }, c[k]); });
+      var s = await db.collection(coll).get();
+      var out = []; s.forEach(function (doc) { out.push(Object.assign({ _id: doc.id }, doc.data())); });
+      return out;
     }
   };
 })();
 
-/* ---------- Seed (first run) ---------- */
 async function seed() {
   var settings = await Store.get('meta', 'settings');
   if (!settings) {
@@ -225,281 +211,753 @@ async function seed() {
       classCode: DEFAULT_CLASS_CODE,
       adminPinHash: await sha256(DEFAULT_ADMIN_PIN)
     });
-    if (Store.mode === 'local') {
-      await Store.set('students', '9000000001', { name: 'Demo Student', pinHash: await sha256('1111'), balance: 50, firstLoginDone: true, createdAt: nowStr() });
-      await Store.add('tasks', { title: 'Solve 10 numericals from Unit 1', desc: 'Show the notebook work in class.', reward: 20, active: true, createdAt: nowStr() });
-      await Store.add('tasks', { title: 'Teach one topic to a friend', desc: 'Explain any topic for 5 minutes, friend confirms.', reward: 30, active: true, createdAt: nowStr() });
-      await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'adjust', fromId: 'admin', toId: '9000000001', amount: 50, reason: 'Welcome bonus (demo)' });
-    }
+  }
+}
+</script>
+<script>
+/* ================= APP ================= */
+var me = null;         // { id, role, name }
+var cache = { students: [], tasks: [], rewards: [], subs: [], reds: [], ledger: [] };
+var editingStudent = null, editingTask = null, editingReward = null;
+var waPins = {};       // pins set/reset this admin session, for WhatsApp messages
+
+var $ = function (id) { return document.getElementById(id); };
+function setMsg(el, text, ok) { el.textContent = text || ''; el.className = 'msg ' + (ok === true ? 'ok' : ok === false ? 'err' : ''); }
+function appMsg(text, ok) { setMsg($('appMsg'), text, ok); }
+function displayName(id) {
+  if (id === 'admin' || (cache.adminIds && cache.adminIds.indexOf(id) >= 0)) return 'Teacher (' + id + ')';
+  var s = cache.students.find(function (x) { return x._id === id; });
+  return s ? s.name : id;
+}
+function isAdminId(id) { return id === 'admin' || (cache.adminIds && cache.adminIds.indexOf(id) >= 0); }
+async function myBalance() {
+  if (!me || me.role === 'admin') return null;
+  var s = await Store.get('students', me.id);
+  return s ? s.balance : 0;
+}
+async function refreshAll() {
+  cache.students = (await Store.all('students')).sort(function (a, b) { return a.name.localeCompare(b.name); });
+  cache.tasks = (await Store.all('tasks')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.rewards = (await Store.all('rewards')).sort(function (a, b) { return (a.cost || 0) - (b.cost || 0); });
+  cache.subs = (await Store.all('submissions')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.reds = (await Store.all('redemptions')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.ledger = (await Store.all('ledger')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  var admins = await Store.all('admins');
+  cache.adminIds = admins.map(function (a) { return a._id; });
+  var bal = await myBalance();
+  if (bal !== null) {
+    var el = $('balAmt');
+    if (el.textContent !== String(bal)) { el.textContent = bal; el.parentElement.classList.remove('pop'); void el.parentElement.offsetWidth; el.parentElement.classList.add('pop'); }
+  } else if (me && me.role === 'admin') {
+    $('balAmt').textContent = cache.students.reduce(function (sum, s) { return sum + (s.balance || 0); }, 0);
   }
 }
 
-/* ---------- Session ---------- */
-var session = null; // {role:'admin'} or {role:'student', id, name}
-function $(id) { return document.getElementById(id); }
-function msg(el, text, cls) { el.textContent = text; el.className = 'msg ' + (cls || ''); }
+/* ---------- Exports ---------- */
+function downloadXlsx(filename, sheets) {
+  if (typeof XLSX === 'undefined') { appMsg('Excel library not loaded. Check internet and try again.', false); return; }
+  var wb = XLSX.utils.book_new();
+  sheets.forEach(function (sh) {
+    var ws = XLSX.utils.aoa_to_sheet(sh.rows);
+    XLSX.utils.book_append_sheet(wb, ws, sh.name.substring(0, 31));
+  });
+  XLSX.writeFile(wb, filename);
+}
+function printPDF(title, subtitle, tableHtml) {
+  var w = window.open('', '_blank');
+  if (!w) { appMsg('Popup blocked. Allow popups for PDF export.', false); return; }
+  var css = 'body{font-family:Arial,sans-serif;padding:24px;color:#1c2733}h1{font-size:19px;color:#123c69;margin:0 0 2px}h2{font-size:13px;color:#5a6a7a;font-weight:400;margin:0 0 14px}table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#123c69;color:#fff;text-align:left;padding:7px 8px}td{border-bottom:1px solid #ddd;padding:6px 8px}.r{text-align:right}.foot{margin-top:16px;font-size:11px;color:#8b98a5}';
+  w.document.write('<!DOCTYPE html><html><head><title>' + esc(title) + '</title><style>' + css + '</style></head><body><h1>' + esc(title) + '</h1><h2>' + esc(subtitle) + '</h2>' + tableHtml + '<div class="foot">ET Coins, Electro Tutor. Class points only, not real money. Generated ' + nowStr() + '</div></body></html>');
+  w.document.close();
+  setTimeout(function () { w.focus(); w.print(); }, 450);
+}
+function ledgerLabel(e) {
+  if (e.type === 'reward') return 'Task reward: ' + (e.reason || '');
+  if (e.type === 'redeem') return 'Reward claimed: ' + (e.reason || '');
+  if (e.type === 'reset') return 'Term reset by teacher';
+  if (e.type === 'adjust') return (isAdminId(e.fromId) ? 'Teacher adjustment: ' : 'Adjustment: ') + (e.reason || '');
+  return 'Transfer: ' + (e.reason || '');
+}
+function myLedgerEntries() {
+  if (!me) return [];
+  if (me.role === 'admin') return cache.ledger;
+  return cache.ledger.filter(function (e) { return e.fromId === me.id || e.toId === me.id; });
+}
+function signedFor(e, studentId) {
+  if (e.toId === studentId) return { amt: e.amount, cls: 'amt-pos', sign: '+' };
+  if (e.fromId === studentId) return { amt: e.amount, cls: 'amt-neg', sign: '−' };
+  return { amt: e.amount, cls: 'amt-neutral', sign: '' };
+}
+function exportStatementExcel(studentId) {
+  var entries = cache.ledger.filter(function (e) { return e.fromId === studentId || e.toId === studentId; }).slice().reverse();
+  var rows = [['ET Coins Statement'], ['Student', displayName(studentId) + ' (' + studentId + ')'], ['Generated', nowStr()], [], ['Date', 'Details', 'Credit', 'Debit']];
+  entries.forEach(function (e) {
+    var s = signedFor(e, studentId);
+    rows.push([e.when, ledgerLabel(e) + (e.type === 'transfer' ? ' (' + displayName(e.fromId) + ' to ' + displayName(e.toId) + ')' : ''), s.sign === '+' ? e.amount : '', s.sign === '−' ? e.amount : '']);
+  });
+  var st = cache.students.find(function (x) { return x._id === studentId; });
+  rows.push([], ['Current balance', st ? st.balance : 0]);
+  downloadXlsx('ETCoins_Statement_' + studentId + '.xlsx', [{ name: 'Statement', rows: rows }]);
+}
+function exportStatementPDF(studentId) {
+  var entries = cache.ledger.filter(function (e) { return e.fromId === studentId || e.toId === studentId; }).slice().reverse();
+  var html = '<table><tr><th>Date</th><th>Details</th><th class="r">Credit</th><th class="r">Debit</th></tr>';
+  entries.forEach(function (e) {
+    var s = signedFor(e, studentId);
+    html += '<tr><td>' + esc(e.when) + '</td><td>' + esc(ledgerLabel(e)) + '</td><td class="r">' + (s.sign === '+' ? e.amount : '') + '</td><td class="r">' + (s.sign === '−' ? e.amount : '') + '</td></tr>';
+  });
+  var st = cache.students.find(function (x) { return x._id === studentId; });
+  html += '<tr><td colspan="2"><b>Current balance</b></td><td class="r" colspan="2"><b>' + (st ? st.balance : 0) + ' coins</b></td></tr></table>';
+  printPDF('ET Coins Statement', displayName(studentId) + ' (' + studentId + ')', html);
+}
+function exportLedgerExcel() {
+  var rows = [['Date', 'Type', 'From', 'To', 'Amount', 'Reason']];
+  cache.ledger.slice().reverse().forEach(function (e) {
+    rows.push([e.when, e.type, displayName(e.fromId), displayName(e.toId), e.amount, e.reason || '']);
+  });
+  downloadXlsx('ETCoins_Ledger.xlsx', [{ name: 'Ledger', rows: rows }]);
+}
+function exportLedgerPDF() {
+  var html = '<table><tr><th>Date</th><th>Details</th><th>From</th><th>To</th><th class="r">Coins</th></tr>';
+  cache.ledger.slice().reverse().forEach(function (e) {
+    html += '<tr><td>' + esc(e.when) + '</td><td>' + esc(ledgerLabel(e)) + '</td><td>' + esc(displayName(e.fromId)) + '</td><td>' + esc(displayName(e.toId)) + '</td><td class="r">' + e.amount + '</td></tr>';
+  });
+  html += '</table>';
+  printPDF('ET Coins Class Ledger', cache.ledger.length + ' entries', html);
+}
+function exportBalancesExcel() {
+  var rows = [['Student ID (Mobile)', 'Name', 'Balance']];
+  cache.students.forEach(function (s) { rows.push([s._id, s.name, s.balance || 0]); });
+  downloadXlsx('ETCoins_Balances.xlsx', [{ name: 'Balances', rows: rows }]);
+}
+function exportBalancesPDF() {
+  var html = '<table><tr><th>Student</th><th>Mobile</th><th class="r">Balance</th></tr>';
+  cache.students.forEach(function (s) { html += '<tr><td>' + esc(s.name) + '</td><td>' + esc(s._id) + '</td><td class="r">' + (s.balance || 0) + '</td></tr>'; });
+  html += '</table>';
+  printPDF('ET Coins Class Balances', cache.students.length + ' students', html);
+}
+function exportProfilePDF(studentId) {
+  var st = cache.students.find(function (x) { return x._id === studentId; });
+  if (!st) return;
+  var done = cache.subs.filter(function (x) { return x.studentId === studentId && x.status === 'approved'; }).length;
+  var earned = 0, received = 0, sent = 0;
+  cache.ledger.forEach(function (e) {
+    if (e.type === 'reward' && e.toId === studentId) earned += e.amount;
+    if (e.toId === studentId) received += e.amount;
+    if (e.fromId === studentId) sent += e.amount;
+  });
+  var html = '<table>' +
+    '<tr><td><b>Name</b></td><td>' + esc(st.name) + '</td></tr>' +
+    '<tr><td><b>Mobile (Student ID)</b></td><td>' + esc(st._id) + '</td></tr>' +
+    '<tr><td><b>Current balance</b></td><td>' + (st.balance || 0) + ' ET Coins</td></tr>' +
+    '<tr><td><b>Tasks completed</b></td><td>' + done + '</td></tr>' +
+    '<tr><td><b>Total earned from tasks</b></td><td>' + earned + ' coins</td></tr>' +
+    '<tr><td><b>Total received</b></td><td>' + received + ' coins</td></tr>' +
+    '<tr><td><b>Total sent or spent</b></td><td>' + sent + ' coins</td></tr></table>';
+  printPDF('ET Coins Profile Card', st.name, html);
+}
+function exportBackup() {
+  var sRows = [['Student ID (Mobile)', 'Name', 'Balance', 'First login done']];
+  cache.students.forEach(function (s) { sRows.push([s._id, s.name, s.balance || 0, s.firstLoginDone ? 'Yes' : 'No']); });
+  var tRows = [['Task', 'Details', 'Reward', 'Active']];
+  cache.tasks.forEach(function (t) { tRows.push([t.title, t.desc || '', t.reward, t.active === false ? 'No' : 'Yes']); });
+  var lRows = [['Date', 'Type', 'From', 'To', 'Amount', 'Reason']];
+  cache.ledger.slice().reverse().forEach(function (e) { lRows.push([e.when, e.type, displayName(e.fromId), displayName(e.toId), e.amount, e.reason || '']); });
+  var rRows = [['Reward', 'Details', 'Cost (coins)']];
+  cache.rewards.forEach(function (r) { rRows.push([r.title, r.note || '', r.cost]); });
+  downloadXlsx('ETCoins_Full_Backup.xlsx', [
+    { name: 'Students', rows: sRows }, { name: 'Tasks', rows: tRows },
+    { name: 'Ledger', rows: lRows }, { name: 'Rewards', rows: rRows }
+  ]);
+  appMsg('Full backup Excel downloaded.', true);
+}
 
+/* ---------- Login ---------- */
+$('loginRole').addEventListener('change', function () {
+  var admin = $('loginRole').value === 'admin';
+  $('loginIdLabel').textContent = admin ? 'Admin ID' : 'Mobile Number';
+  $('loginId').placeholder = admin ? 'e.g. admin01' : 'e.g. 9876543210';
+});
 $('firstLoginChk').addEventListener('change', function () {
   $('firstLoginBox').classList.toggle('hidden', !$('firstLoginChk').checked);
 });
-
 $('loginBtn').addEventListener('click', async function () {
-  var role = $('loginRole').value;
-  var id = $('loginId').value.trim();
-  var pin = $('loginPin').value.trim();
-  msg($('loginMsg'), 'Checking...');
+  var role = $('loginRole').value, id = $('loginId').value.trim(), pin = $('loginPin').value;
+  setMsg($('loginMsg'), 'Checking...');
   try {
-    var settings = await Store.get('meta', 'settings');
+    await seed();
+    var hash = await sha256(pin);
     if (role === 'admin') {
-      var adm = await Store.get('admins', id);
-      var okAdmin = false;
-      if (adm && await sha256(pin) === adm.pinHash) okAdmin = true;
-      if (!okAdmin && id === DEFAULT_ADMIN_ID && await sha256(pin) === settings.adminPinHash) okAdmin = true;
-      if (!okAdmin) { msg($('loginMsg'), 'Admin ID or PIN is wrong.', 'err'); return; }
-      session = { role: 'admin', id: id, name: 'Teacher (' + id + ')' };
+      var settings = await Store.get('meta', 'settings');
+      var adminDoc = await Store.get('admins', id);
+      var okLegacy = id === DEFAULT_ADMIN_ID && settings && settings.adminPinHash === hash;
+      var okMulti = adminDoc && adminDoc.pinHash === hash;
+      if (!okLegacy && !okMulti) { setMsg($('loginMsg'), 'Wrong admin ID or PIN.', false); return; }
+      me = { id: id, role: 'admin', name: 'Teacher' };
     } else {
       var st = await Store.get('students', id);
-      if (!st) { msg($('loginMsg'), 'No account with this ID. Only the teacher can create accounts.', 'err'); return; }
-      if (await sha256(pin) !== st.pinHash) { msg($('loginMsg'), 'PIN is wrong.', 'err'); return; }
+      if (!st) { setMsg($('loginMsg'), 'Account not found. Check your mobile number, or ask your teacher.', false); return; }
+      if (st.pinHash !== hash) { setMsg($('loginMsg'), 'Wrong PIN.', false); return; }
       if (!st.firstLoginDone) {
-        if (!$('firstLoginChk').checked) { msg($('loginMsg'), 'First login: tick "first login" and enter the class code.', 'err'); return; }
-        if ($('loginClassCode').value.trim() !== settings.classCode) { msg($('loginMsg'), 'Class code is wrong. Ask your teacher.', 'err'); return; }
+        if (!$('firstLoginChk').checked) { setMsg($('loginMsg'), 'This looks like your first login. Tick "first login" and enter the class code.', false); return; }
+        var set2 = await Store.get('meta', 'settings');
+        if (!set2 || $('loginClassCode').value.trim() !== set2.classCode) { setMsg($('loginMsg'), 'Wrong class code. Ask your teacher.', false); return; }
         st.firstLoginDone = true;
-        await Store.set('students', id, { name: st.name, pinHash: st.pinHash, balance: st.balance, firstLoginDone: true, createdAt: st.createdAt });
+        await Store.set('students', id, { name: st.name, pinHash: st.pinHash, balance: st.balance, firstLoginDone: true, createdAt: st.createdAt || '' });
       }
-      session = { role: 'student', id: id, name: st.name };
+      me = { id: id, role: 'student', name: st.name };
     }
     $('loginView').classList.add('hidden');
     $('appView').classList.remove('hidden');
+    $('whoLine').textContent = me.role === 'admin' ? 'Teacher account (' + me.id + ')' : me.name + ' (' + me.id + ')';
     openSound(); vibrate(30);
     buildTabs();
-    await refresh();
+    await refreshAll();
+    showTab(me.role === 'admin' ? 'admin' : 'tasks');
+    appMsg('Welcome, ' + (me.role === 'admin' ? 'Teacher' : me.name) + '!', true);
   } catch (e) {
-    msg($('loginMsg'), 'Something went wrong. Check internet and try again.', 'err');
+    setMsg($('loginMsg'), 'Something went wrong. Check internet and try again.', false);
   }
 });
-
 $('logoutBtn').addEventListener('click', function () { location.reload(); });
 
 /* ---------- Tabs ---------- */
-var currentTab = 'tasks';
 function buildTabs() {
-  var defs = [['tasks', 'Tasks'], ['send', 'Send'], ['ledger', 'Ledger'], ['board', 'Top']];
-  if (session.role === 'admin') defs.push(['admin', 'Admin']);
+  var defs = me.role === 'admin'
+    ? [['tasks', 'Tasks'], ['send', 'Send'], ['ledger', 'Ledger'], ['board', 'Top'], ['admin', 'Admin']]
+    : [['tasks', 'Tasks'], ['send', 'Send'], ['ledger', 'Ledger'], ['board', 'Top'], ['profile', 'Profile']];
   $('tabs').innerHTML = defs.map(function (d) {
-    return '<div class="tab' + (currentTab === d[0] ? ' on' : '') + '" data-tab="' + d[0] + '">' + d[1] + '</div>';
+    return '<div class="tab" data-tab="' + d[0] + '">' + d[1] + '</div>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
-    t.addEventListener('click', function () { currentTab = t.getAttribute('data-tab'); buildTabs(); refresh(); });
+    t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); });
   });
 }
-
-async function myBalance() {
-  if (session.role === 'admin') return null;
-  var st = await Store.get('students', session.id);
-  return st ? st.balance : 0;
-}
-
-async function refresh() {
-  ['tasks', 'send', 'ledger', 'board', 'admin'].forEach(function (t) { $('tab-' + t).classList.add('hidden'); });
-  var pane = $('tab-' + currentTab); pane.classList.remove('hidden');
-  $('whoLine').textContent = session.role === 'admin' ? session.name : session.name + ' · ID ' + session.id;
-  var bal = await myBalance();
-  var balEl = document.querySelector('.balance .amt');
-  var newBal = bal === null ? '—' : String(bal);
-  if ($('balAmt').textContent !== newBal) {
-    $('balAmt').textContent = newBal;
-    if (balEl) { balEl.classList.remove('pop'); void balEl.offsetWidth; balEl.classList.add('pop'); }
-  }
-  if (currentTab === 'tasks') await renderTasks(pane);
-  if (currentTab === 'send') await renderSend(pane);
-  if (currentTab === 'ledger') await renderLedger(pane);
-  if (currentTab === 'board') await renderBoard(pane);
-  if (currentTab === 'admin') await renderAdmin(pane);
-}
-
-/* ---------- Tasks ---------- */
-async function renderTasks(pane) {
-  var tasks = (await Store.all('tasks')).filter(function (t) { return t.active; });
-  var subs = await Store.all('submissions');
-  var html = '<div class="card"><h2>Class tasks</h2>';
-  if (!tasks.length) html += '<p class="note">No tasks right now. Check again after class.</p>';
-  tasks.forEach(function (t) {
-    html += '<div class="row"><div><div class="t">' + esc(t.title) + '</div><div class="s">' + esc(t.desc) + '</div></div><div class="amt-neutral">+' + t.reward + ' 🪙</div></div>';
-    if (session.role === 'student') {
-      var mine = subs.filter(function (s) { return s.taskId === t._id && s.studentId === session.id; });
-      var last = mine[mine.length - 1];
-      if (last && last.status === 'pending') html += '<span class="pill">Submitted, waiting for approval</span>';
-      else if (last && last.status === 'approved') html += '<span class="pill done">Approved, coins added</span>';
-      else html += '<button class="btn small green" data-done="' + t._id + '">I did this task</button>';
-    }
+async function showTab(name) {
+  ['tasks', 'send', 'ledger', 'board', 'profile', 'admin'].forEach(function (t) {
+    $('tab-' + t).classList.toggle('hidden', t !== name);
   });
-  html += '</div>';
-  if (session.role === 'admin') {
-    var pending = subs.filter(function (s) { return s.status === 'pending'; });
-    var students = await Store.all('students');
-    var byId = {}; students.forEach(function (s) { byId[s._id] = s.name; });
-    var taskById = {}; (await Store.all('tasks')).forEach(function (t) { taskById[t._id] = t; });
-    html += '<div class="card"><h2>Waiting for your approval (' + pending.length + ')</h2>';
-    if (!pending.length) html += '<p class="note">Nothing waiting.</p>';
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+    t.classList.toggle('on', t.getAttribute('data-tab') === name);
+  });
+  await refreshAll();
+  if (name === 'tasks') renderTasks();
+  if (name === 'send') renderSend();
+  if (name === 'ledger') renderLedger();
+  if (name === 'board') renderBoard();
+  if (name === 'profile') renderProfile();
+  if (name === 'admin') renderAdmin();
+}
+
+/* ---------- Tasks + Rewards ---------- */
+function renderTasks() {
+  var el = $('tab-tasks');
+  var html = '';
+  if (me.role === 'admin') {
+    var pending = cache.subs.filter(function (s) { return s.status === 'pending'; });
+    var pendingR = cache.reds.filter(function (r) { return r.status === 'pending'; });
+    html += '<div class="card"><h2>Waiting for your approval (' + (pending.length + pendingR.length) + ')</h2>';
+    if (!pending.length && !pendingR.length) html += '<p class="note">Nothing waiting. When a student finishes a task or claims a reward, it appears here.</p>';
     pending.forEach(function (s) {
-      var t = taskById[s.taskId] || {};
-      html += '<div class="row"><div><div class="t">' + esc(byId[s.studentId] || s.studentId) + '</div><div class="s">' + esc(t.title || '') + ' · ' + esc(s.when) + '</div></div><div><button class="btn small green" data-approve="' + s._id + '">Approve +' + (t.reward || 0) + '</button> <button class="btn small ghost" data-reject="' + s._id + '">Reject</button></div></div>';
+      var t = cache.tasks.find(function (x) { return x._id === s.taskId; });
+      html += '<div class="row"><div><div class="t">' + esc(displayName(s.studentId)) + '</div><div class="s">Task: ' + esc(t ? t.title : '(deleted task)') + ' · ' + (t ? t.reward : 0) + ' coins · ' + esc(s.when) + '</div></div>' +
+        '<div><button class="btn green small" data-approve="' + s._id + '">Approve</button> <button class="btn red small" data-reject="' + s._id + '">Reject</button></div></div>';
+    });
+    pendingR.forEach(function (r) {
+      html += '<div class="row"><div><div class="t">' + esc(displayName(r.studentId)) + '</div><div class="s">Reward claim: ' + esc(r.title) + ' · ' + r.cost + ' coins · ' + esc(r.when) + '</div></div>' +
+        '<div><button class="btn green small" data-rapprove="' + r._id + '">Approve</button> <button class="btn red small" data-rreject="' + r._id + '">Reject</button></div></div>';
     });
     html += '</div>';
   }
-  pane.innerHTML = html;
-  Array.prototype.forEach.call(pane.querySelectorAll('[data-done]'), function (b) {
-    b.addEventListener('click', async function () {
-      await Store.add('submissions', { taskId: b.getAttribute('data-done'), studentId: session.id, status: 'pending', when: nowStr(), ts: Date.now() });
-      msg($('appMsg'), 'Submitted. Coins will come after teacher approval.', 'ok'); tone(659.25, 0, 0.12, 0.1); vibrate(20); refresh();
-    });
-  });
-  Array.prototype.forEach.call(pane.querySelectorAll('[data-approve]'), function (b) {
-    b.addEventListener('click', async function () { await approveSub(b.getAttribute('data-approve'), true); });
-  });
-  Array.prototype.forEach.call(pane.querySelectorAll('[data-reject]'), function (b) {
-    b.addEventListener('click', async function () { await approveSub(b.getAttribute('data-reject'), false); });
-  });
-}
-
-async function approveSub(subId, ok) {
-  var sub = await Store.get('submissions', subId);
-  if (!sub || sub.status !== 'pending') { refresh(); return; }
-  sub.status = ok ? 'approved' : 'rejected';
-  await Store.set('submissions', subId, sub);
-  if (ok) {
-    var task = await Store.get('tasks', sub.taskId);
-    var st = await Store.get('students', sub.studentId);
-    if (task && st) {
-      st.balance += task.reward;
-      await Store.set('students', sub.studentId, st);
-      await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'reward', fromId: session.id || 'admin', toId: sub.studentId, amount: task.reward, reason: 'Task: ' + task.title });
+  html += '<div class="card"><h2>Earn coins: tasks</h2>';
+  var active = cache.tasks.filter(function (t) { return t.active !== false; });
+  if (!active.length) html += '<p class="note">No tasks right now. Your teacher will add tasks here.</p>';
+  active.forEach(function (t) {
+    html += '<div class="row"><div><div class="t">' + esc(t.title) + '</div><div class="s">' + esc(t.desc || '') + '</div></div><div class="amt-neutral">+' + t.reward + ' 🪙</div></div>';
+    if (me.role === 'student') {
+      var mine = cache.subs.filter(function (s) { return s.taskId === t._id && s.studentId === me.id; });
+      var last = mine[0];
+      if (last && last.status === 'pending') html += '<div><span class="pill">Submitted, waiting for teacher</span></div>';
+      else if (last && last.status === 'approved') html += '<div><span class="pill done">Approved, coins added</span></div>';
+      else {
+        if (last && last.status === 'rejected') html += '<div><span class="pill no">Not approved last time, you can try again</span></div>';
+        html += '<button class="btn orange small" data-submit="' + t._id + '">I did this task</button>';
+      }
     }
-  }
-  msg($('appMsg'), ok ? 'Approved, coins added.' : 'Rejected.', ok ? 'ok' : 'err');
-  if (ok) celebrate(); else buzzSound();
-  refresh();
-}
+    if (me.role === 'admin') {
+      html += '<div><button class="iconbtn" data-edittask="' + t._id + '">Edit</button><button class="iconbtn" data-duptask="' + t._id + '">Duplicate</button><button class="iconbtn danger" data-deltask="' + t._id + '">Delete</button></div>';
+    }
+  });
+  html += '</div>';
 
-/* ---------- Send coins ---------- */
-async function renderSend(pane) {
-  if (session.role === 'admin') {
-    pane.innerHTML = '<div class="card"><h2>Send coins</h2><p class="note">Admin gives coins through task approvals or balance adjustment in the Admin tab, so every coin has a reason in the ledger.</p></div>';
-    return;
-  }
-  var students = (await Store.all('students')).filter(function (s) { return s._id !== session.id; });
-  var opts = students.map(function (s) { return '<option value="' + s._id + '">' + esc(s.name) + ' (' + s._id + ')</option>'; }).join('');
-  pane.innerHTML = '<div class="card"><h2>Send ET Coins to a friend</h2>' +
-    '<label>To</label><select id="sendTo">' + opts + '</select>' +
-    '<label>Amount</label><input type="number" id="sendAmt" min="1" placeholder="e.g. 10">' +
-    '<label>Reason</label><input type="text" id="sendReason" placeholder="e.g. Helped me with Unit 2 notes">' +
-    '<button class="btn orange" id="sendBtn">Send Coins</button>' +
-    '<p class="note" style="margin-top:8px">The transfer is recorded in the class ledger for everyone to see. It cannot be taken back, check the name before sending.</p></div>';
-  $('sendBtn').addEventListener('click', async function () {
-    var to = $('sendTo').value;
-    var amt = parseInt($('sendAmt').value, 10);
-    var reason = $('sendReason').value.trim() || 'Transfer';
-    var me = await Store.get('students', session.id);
-    if (!to) { msg($('appMsg'), 'Choose a student first.', 'err'); return; }
-    if (!amt || amt < 1) { msg($('appMsg'), 'Enter an amount of 1 or more.', 'err'); return; }
-    if (amt > me.balance) { msg($('appMsg'), 'Not enough balance. You have ' + me.balance + ' coins.', 'err'); return; }
-    var them = await Store.get('students', to);
-    me.balance -= amt; them.balance += amt;
-    await Store.set('students', session.id, me);
-    await Store.set('students', to, them);
-    await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'transfer', fromId: session.id, toId: to, amount: amt, reason: reason });
-    msg($('appMsg'), 'Sent ' + amt + ' coins to ' + them.name + '.', 'ok');
+  html += '<div class="card"><h2>Spend coins: rewards</h2>';
+  if (!cache.rewards.length) html += '<p class="note">No rewards right now. Your teacher will add rewards you can claim with coins.</p>';
+  cache.rewards.forEach(function (r) {
+    html += '<div class="row"><div><div class="t">' + esc(r.title) + '</div><div class="s">' + esc(r.note || '') + '</div></div><div class="amt-neutral">' + r.cost + ' 🪙</div></div>';
+    if (me.role === 'student') {
+      var myR = cache.reds.filter(function (x) { return x.rewardId === r._id && x.studentId === me.id; });
+      var lastR = myR[0];
+      if (lastR && lastR.status === 'pending') html += '<div><span class="pill">Claim sent, waiting for teacher</span></div>';
+      else if (lastR && lastR.status === 'approved') html += '<div><span class="pill done">Claimed and approved</span></div>';
+      else {
+        if (lastR && lastR.status === 'rejected') html += '<div><span class="pill no">Last claim not approved</span></div>';
+        html += '<button class="btn green small" data-claim="' + r._id + '">Claim this reward</button>';
+      }
+    }
+    if (me.role === 'admin') {
+      html += '<div><button class="iconbtn" data-editreward="' + r._id + '">Edit</button><button class="iconbtn danger" data-delreward="' + r._id + '">Delete</button></div>';
+    }
+  });
+  html += '<p class="note" style="margin-top:8px">Coins are deducted only when the teacher approves your claim.</p></div>';
+  el.innerHTML = html;
+
+  el.querySelectorAll('[data-submit]').forEach(function (b) { b.addEventListener('click', async function () {
+    await Store.add('submissions', { taskId: b.getAttribute('data-submit'), studentId: me.id, status: 'pending', when: nowStr(), ts: Date.now() });
+    tone(660, 0, 0.12, 0.1); vibrate(20);
+    appMsg('Submitted. Your teacher will check it.', true);
+    await refreshAll(); renderTasks();
+  }); });
+  el.querySelectorAll('[data-claim]').forEach(function (b) { b.addEventListener('click', async function () {
+    var r = cache.rewards.find(function (x) { return x._id === b.getAttribute('data-claim'); });
+    var bal = await myBalance();
+    if (bal < r.cost) { buzzSound(); appMsg('Not enough coins. You have ' + bal + ', this reward needs ' + r.cost + '.', false); return; }
+    await Store.add('redemptions', { rewardId: r._id, title: r.title, cost: r.cost, studentId: me.id, status: 'pending', when: nowStr(), ts: Date.now() });
+    tone(660, 0, 0.12, 0.1); vibrate(20);
+    appMsg('Reward claim sent to your teacher.', true);
+    await refreshAll(); renderTasks();
+  }); });
+  el.querySelectorAll('[data-approve]').forEach(function (b) { b.addEventListener('click', function () { decideSub(b.getAttribute('data-approve'), true); }); });
+  el.querySelectorAll('[data-reject]').forEach(function (b) { b.addEventListener('click', function () { decideSub(b.getAttribute('data-reject'), false); }); });
+  el.querySelectorAll('[data-rapprove]').forEach(function (b) { b.addEventListener('click', function () { decideRed(b.getAttribute('data-rapprove'), true); }); });
+  el.querySelectorAll('[data-rreject]').forEach(function (b) { b.addEventListener('click', function () { decideRed(b.getAttribute('data-rreject'), false); }); });
+  el.querySelectorAll('[data-edittask]').forEach(function (b) { b.addEventListener('click', function () {
+    var t = cache.tasks.find(function (x) { return x._id === b.getAttribute('data-edittask'); });
+    editingTask = t._id;
+    showTab('admin').then(function () {
+      $('taskTitle').value = t.title; $('taskDesc').value = t.desc || ''; $('taskReward').value = t.reward;
+      $('taskSaveBtn').textContent = 'Save task changes'; $('taskFormTitle').textContent = 'Edit task';
+      window.scrollTo(0, 0); appMsg('Editing task: ' + t.title, true);
+    });
+  }); });
+  el.querySelectorAll('[data-duptask]').forEach(function (b) { b.addEventListener('click', async function () {
+    var t = cache.tasks.find(function (x) { return x._id === b.getAttribute('data-duptask'); });
+    await Store.add('tasks', { title: t.title + ' (copy)', desc: t.desc || '', reward: t.reward, active: true, ts: Date.now() });
+    appMsg('Task duplicated.', true); await refreshAll(); renderTasks();
+  }); });
+  el.querySelectorAll('[data-deltask]').forEach(function (b) { b.addEventListener('click', async function () {
+    var t = cache.tasks.find(function (x) { return x._id === b.getAttribute('data-deltask'); });
+    if (!confirm('Delete task "' + t.title + '"? Pending requests for it will be cancelled. Coins already given stay.')) return;
+    var pend = cache.subs.filter(function (s) { return s.taskId === t._id && s.status === 'pending'; });
+    for (var i = 0; i < pend.length; i++) await Store.del('submissions', pend[i]._id);
+    await Store.del('tasks', t._id);
+    appMsg('Task deleted.', true); await refreshAll(); renderTasks();
+  }); });
+  el.querySelectorAll('[data-editreward]').forEach(function (b) { b.addEventListener('click', function () {
+    var r = cache.rewards.find(function (x) { return x._id === b.getAttribute('data-editreward'); });
+    editingReward = r._id;
+    showTab('admin').then(function () {
+      $('rewardTitle').value = r.title; $('rewardNote').value = r.note || ''; $('rewardCost').value = r.cost;
+      $('rewardSaveBtn').textContent = 'Save reward changes'; $('rewardFormTitle').textContent = 'Edit reward';
+      window.scrollTo(0, 0); appMsg('Editing reward: ' + r.title, true);
+    });
+  }); });
+  el.querySelectorAll('[data-delreward]').forEach(function (b) { b.addEventListener('click', async function () {
+    var r = cache.rewards.find(function (x) { return x._id === b.getAttribute('data-delreward'); });
+    if (!confirm('Delete reward "' + r.title + '"? Pending claims for it will be cancelled.')) return;
+    var pend = cache.reds.filter(function (x) { return x.rewardId === r._id && x.status === 'pending'; });
+    for (var i = 0; i < pend.length; i++) await Store.del('redemptions', pend[i]._id);
+    await Store.del('rewards', r._id);
+    appMsg('Reward deleted.', true); await refreshAll(); renderTasks();
+  }); });
+}
+async function decideSub(subId, approve) {
+  var sub = await Store.get('submissions', subId);
+  if (!sub || sub.status !== 'pending') { appMsg('Already decided.', false); return; }
+  var task = cache.tasks.find(function (t) { return t._id === sub.taskId; });
+  sub.status = approve ? 'approved' : 'rejected';
+  await Store.set('submissions', subId, { taskId: sub.taskId, studentId: sub.studentId, status: sub.status, when: sub.when, ts: sub.ts });
+  if (approve && task) {
+    var st = await Store.get('students', sub.studentId);
+    if (st) {
+      await Store.set('students', sub.studentId, { name: st.name, pinHash: st.pinHash, balance: (st.balance || 0) + task.reward, firstLoginDone: st.firstLoginDone, createdAt: st.createdAt || '' });
+      await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'reward', fromId: me.id, toId: sub.studentId, amount: task.reward, reason: task.title });
+    }
     celebrate();
-    refresh();
+    appMsg('Approved. ' + task.reward + ' coins given to ' + displayName(sub.studentId) + '.', true);
+  } else {
+    if (!approve) buzzSound();
+    appMsg(approve ? 'Approved.' : 'Rejected.', !approve ? false : true);
+  }
+  await refreshAll(); renderTasks();
+}
+async function decideRed(redId, approve) {
+  var red = await Store.get('redemptions', redId);
+  if (!red || red.status !== 'pending') { appMsg('Already decided.', false); return; }
+  if (approve) {
+    var st = await Store.get('students', red.studentId);
+    if (!st) { appMsg('Student account not found.', false); return; }
+    if ((st.balance || 0) < red.cost) { buzzSound(); appMsg(displayName(red.studentId) + ' has only ' + (st.balance || 0) + ' coins now. Cannot approve this claim.', false); return; }
+    await Store.set('students', red.studentId, { name: st.name, pinHash: st.pinHash, balance: st.balance - red.cost, firstLoginDone: st.firstLoginDone, createdAt: st.createdAt || '' });
+    await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'redeem', fromId: red.studentId, toId: me.id, amount: red.cost, reason: red.title });
+  }
+  red.status = approve ? 'approved' : 'rejected';
+  await Store.set('redemptions', redId, { rewardId: red.rewardId, title: red.title, cost: red.cost, studentId: red.studentId, status: red.status, when: red.when, ts: red.ts });
+  if (approve) celebrate(); else buzzSound();
+  appMsg(approve ? 'Reward approved. ' + red.cost + ' coins deducted from ' + displayName(red.studentId) + '.' : 'Reward claim rejected.', approve);
+  await refreshAll(); renderTasks();
+}
+</script>
+
+<script>
+/* ---------- Send ---------- */
+function renderSend() {
+  var el = $('tab-send');
+  var others = cache.students.filter(function (s) { return !me || s._id !== me.id; });
+  var html = '<div class="card"><h2>Send coins to a classmate</h2>' +
+    '<label>To</label><select id="sendTo">' +
+    others.map(function (s) { return '<option value="' + esc(s._id) + '">' + esc(s.name) + ' (' + esc(s._id) + ')</option>'; }).join('') +
+    '</select>' +
+    '<label>Coins</label><input type="number" id="sendAmt" min="1" placeholder="e.g. 10">' +
+    '<label>Reason</label><input type="text" id="sendReason" placeholder="e.g. helped me in practical">' +
+    '<button class="btn orange" id="sendBtn">Send coins</button>' +
+    '<p class="note" style="margin-top:8px">' + (me.role === 'admin' ? 'You are sending from the teacher side. The transfer is recorded against your admin ID.' : 'Coins move at once and everyone can see the transfer in the ledger. Coins cannot be taken back, so check the name and amount first.') + '</p></div>';
+  el.innerHTML = html;
+  $('sendBtn').addEventListener('click', async function () {
+    var to = $('sendTo').value, amt = parseInt($('sendAmt').value, 10), reason = $('sendReason').value.trim();
+    if (!to) { appMsg('Pick a classmate.', false); return; }
+    if (!amt || amt < 1) { appMsg('Enter coins, 1 or more.', false); return; }
+    if (me.role === 'admin') { appMsg('Teacher accounts do not hold coins. Use Adjust in the Admin tab to give coins.', false); return; }
+    if (to === me.id) { appMsg('You cannot send coins to yourself.', false); return; }
+    var from = await Store.get('students', me.id);
+    var toDoc = await Store.get('students', to);
+    if (!from || !toDoc) { appMsg('Account not found.', false); return; }
+    if ((from.balance || 0) < amt) { buzzSound(); appMsg('Not enough coins. You have ' + (from.balance || 0) + '.', false); return; }
+    await Store.set('students', me.id, { name: from.name, pinHash: from.pinHash, balance: from.balance - amt, firstLoginDone: from.firstLoginDone, createdAt: from.createdAt || '' });
+    await Store.set('students', to, { name: toDoc.name, pinHash: toDoc.pinHash, balance: (toDoc.balance || 0) + amt, firstLoginDone: toDoc.firstLoginDone, createdAt: toDoc.createdAt || '' });
+    await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'transfer', fromId: me.id, toId: to, amount: amt, reason: reason });
+    celebrate();
+    appMsg('Sent ' + amt + ' coins to ' + toDoc.name + '.', true);
+    await refreshAll(); renderSend();
   });
 }
 
 /* ---------- Ledger ---------- */
-async function renderLedger(pane) {
-  var entries = (await Store.all('ledger')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
-  var students = await Store.all('students');
-  var byId = { admin: 'Teacher (admin)' }; students.forEach(function (s) { byId[s._id] = s.name; });
-  (await Store.all('admins')).forEach(function (a) { byId[a._id] = 'Teacher (' + a._id + ')'; });
-  var html = '<div class="card"><h2>Class ledger (full history)</h2>';
-  if (!entries.length) html += '<p class="note">No transactions yet.</p>';
-  entries.slice(0, 100).forEach(function (e) {
-    var label = e.type === 'reward' ? 'Task reward' : (e.type === 'transfer' ? 'Transfer' : 'Adjustment');
-    html += '<div class="row"><div><div class="t">' + label + ': ' + esc(byId[e.fromId] || e.fromId) + ' → ' + esc(byId[e.toId] || e.toId) + '</div><div class="s">' + esc(e.reason) + ' · ' + esc(e.when) + '</div></div><div class="amt-pos">' + e.amount + ' 🪙</div></div>';
+function renderLedger() {
+  var el = $('tab-ledger');
+  var entries = myLedgerEntries();
+  var html = '<div class="card"><h2>' + (me.role === 'admin' ? 'Class ledger (everyone can see)' : 'Ledger') + '</h2>';
+  html += '<div class="btnrow">';
+  if (me.role === 'admin') {
+    html += '<button class="btn ghost small" id="ledPdf">Ledger PDF</button><button class="btn ghost small" id="ledXl">Ledger Excel</button>';
+  } else {
+    html += '<button class="btn ghost small" id="myPdf">My statement PDF</button><button class="btn ghost small" id="myXl">My statement Excel</button>';
+  }
+  html += '</div>';
+  if (!entries.length) html += '<p class="note" style="margin-top:8px">No entries yet.</p>';
+  entries.forEach(function (e) {
+    var right;
+    if (me.role === 'student') {
+      var s = signedFor(e, me.id);
+      right = '<div class="' + s.cls + '">' + s.sign + e.amount + ' 🪙</div>';
+    } else {
+      right = '<div class="amt-neutral">' + e.amount + ' 🪙</div>';
+    }
+    var detail = esc(ledgerLabel(e));
+    if (e.type === 'transfer') detail += '<br>' + esc(displayName(e.fromId)) + ' → ' + esc(displayName(e.toId));
+    else if (e.type === 'reward') detail += '<br>To: ' + esc(displayName(e.toId));
+    else if (e.type === 'redeem' || e.type === 'reset') detail += '<br>From: ' + esc(displayName(e.fromId));
+    else if (e.type === 'adjust') detail += '<br>' + esc(displayName(e.fromId)) + ' → ' + esc(displayName(e.toId));
+    html += '<div class="row"><div><div class="t" style="font-size:13.5px">' + detail + '</div><div class="s">' + esc(e.when) + '</div></div>' + right + '</div>';
   });
   html += '</div>';
-  pane.innerHTML = html;
+  el.innerHTML = html;
+  var lp = $('ledPdf'), lx = $('ledXl'), mp = $('myPdf'), mx = $('myXl');
+  if (lp) lp.addEventListener('click', exportLedgerPDF);
+  if (lx) lx.addEventListener('click', exportLedgerExcel);
+  if (mp) mp.addEventListener('click', function () { exportStatementPDF(me.id); });
+  if (mx) mx.addEventListener('click', function () { exportStatementExcel(me.id); });
 }
 
 /* ---------- Leaderboard ---------- */
-async function renderBoard(pane) {
-  var students = (await Store.all('students')).sort(function (a, b) { return b.balance - a.balance; });
-  var html = '<div class="card"><h2>Top students</h2>';
-  students.forEach(function (s, i) {
-    html += '<div class="row"><div><div class="t">' + (i + 1) + '. ' + esc(s.name) + '</div><div class="s">ID ' + s._id + '</div></div><div class="amt-neutral">' + s.balance + ' 🪙</div></div>';
+function renderBoard() {
+  var el = $('tab-board');
+  var sorted = cache.students.slice().sort(function (a, b) { return (b.balance || 0) - (a.balance || 0); });
+  var medals = ['🥇', '🥈', '🥉'];
+  var html = '<div class="card"><h2>Top coin holders</h2>';
+  if (!sorted.length) html += '<p class="note">No students yet.</p>';
+  sorted.forEach(function (s, i) {
+    html += '<div class="row"><div class="t">' + (medals[i] || (i + 1) + '.') + ' ' + esc(s.name) + (me && s._id === me.id ? ' (you)' : '') + '</div><div class="amt-neutral">' + (s.balance || 0) + ' 🪙</div></div>';
   });
   html += '</div>';
-  pane.innerHTML = html;
+  el.innerHTML = html;
 }
 
+/* ---------- Profile (student) ---------- */
+function renderProfile() {
+  var el = $('tab-profile');
+  var st = cache.students.find(function (x) { return x._id === me.id; });
+  if (!st) { el.innerHTML = '<div class="card"><p class="note">Profile not found.</p></div>'; return; }
+  var done = cache.subs.filter(function (x) { return x.studentId === me.id && x.status === 'approved'; }).length;
+  var earned = 0, received = 0, sent = 0;
+  cache.ledger.forEach(function (e) {
+    if (e.type === 'reward' && e.toId === me.id) earned += e.amount;
+    if (e.toId === me.id) received += e.amount;
+    if (e.fromId === me.id) sent += e.amount;
+  });
+  var html = '<div class="card"><h2>My profile</h2>' +
+    '<div class="row"><div class="t">Name</div><div>' + esc(st.name) + '</div></div>' +
+    '<div class="row"><div class="t">Mobile (my ID)</div><div>' + esc(st._id) + '</div></div>' +
+    '<div class="row"><div class="t">Balance</div><div class="amt-neutral">' + (st.balance || 0) + ' 🪙</div></div>' +
+    '<div class="row"><div class="t">Tasks completed</div><div>' + done + '</div></div>' +
+    '<div class="row"><div class="t">Earned from tasks</div><div class="amt-pos">' + earned + ' 🪙</div></div>' +
+    '<div class="row"><div class="t">Total received</div><div class="amt-pos">' + received + ' 🪙</div></div>' +
+    '<div class="row"><div class="t">Total sent or spent</div><div class="amt-neg">' + sent + ' 🪙</div></div>' +
+    '<div class="btnrow"><button class="btn ghost small" id="profCard">Profile card PDF</button><button class="btn ghost small" id="profStmtPdf">Statement PDF</button><button class="btn ghost small" id="profStmtXl">Statement Excel</button></div>' +
+    '<p class="note" style="margin-top:6px">Show the profile card to your parents, it is your class progress card.</p></div>';
+  html += '<div class="card"><h2>Change my PIN</h2>' +
+    '<label>Current PIN</label><input type="password" id="curPin" inputmode="numeric">' +
+    '<label>New PIN (min 4 characters)</label><input type="password" id="newPin" inputmode="numeric">' +
+    '<button class="btn" id="changePinBtn">Change PIN</button>' +
+    '<p class="note" style="margin-top:6px">Keep your PIN private. If you forget it, ask your teacher to reset it.</p></div>';
+  el.innerHTML = html;
+  $('profCard').addEventListener('click', function () { exportProfilePDF(me.id); });
+  $('profStmtPdf').addEventListener('click', function () { exportStatementPDF(me.id); });
+  $('profStmtXl').addEventListener('click', function () { exportStatementExcel(me.id); });
+  $('changePinBtn').addEventListener('click', async function () {
+    var cur = $('curPin').value, nw = $('newPin').value;
+    if (nw.length < 4) { appMsg('New PIN must be at least 4 characters.', false); return; }
+    var doc = await Store.get('students', me.id);
+    if (!doc || doc.pinHash !== await sha256(cur)) { buzzSound(); appMsg('Current PIN is wrong.', false); return; }
+    await Store.set('students', me.id, { name: doc.name, pinHash: await sha256(nw), balance: doc.balance, firstLoginDone: doc.firstLoginDone, createdAt: doc.createdAt || '' });
+    $('curPin').value = ''; $('newPin').value = '';
+    appMsg('PIN changed. Use the new PIN from your next login.', true);
+  });
+}
+</script>
+
+<script>
 /* ---------- Admin ---------- */
-async function renderAdmin(pane) {
-  var students = await Store.all('students');
-  var opts = students.map(function (s) { return '<option value="' + s._id + '">' + esc(s.name) + ' (' + s._id + ') · ' + s.balance + ' 🪙</option>'; }).join('');
-  pane.innerHTML =
-    '<div class="card"><h2>Create student account</h2>' +
+function waLink(s) {
+  var pin = waPins[s._id] || (($('batchPin') && $('batchPin').value.trim()) || '1234');
+  var text = 'ET Coins, Electro Tutor class wallet.\nLogin here: ' + APP_LINK + '\nYour ID (mobile number): ' + s._id + '\nYour PIN: ' + pin + '\nFirst login: tick "first login" and enter the class code your teacher gives in class.\nEarn coins from tasks and spend them on rewards.';
+  return 'https://wa.me/91' + s._id + '?text=' + encodeURIComponent(text);
+}
+function renderAdmin() {
+  var el = $('tab-admin');
+  var total = cache.students.reduce(function (sum, s) { return sum + (s.balance || 0); }, 0);
+  var html = '<div class="card"><h2>Class overview</h2><p class="note">Mode: <b>LIVE</b>, whole class connected.<br>Students in this class: <b>' + cache.students.length + '</b><br>Total coins with students: <b>' + total + '</b><br>Tasks waiting for approval: <b>' + cache.subs.filter(function (s) { return s.status === 'pending'; }).length + '</b><br>Reward claims waiting: <b>' + cache.reds.filter(function (r) { return r.status === 'pending'; }).length + '</b></p>' +
+    '<div class="btnrow"><button class="btn ghost small" id="balPdf">Balances PDF</button><button class="btn ghost small" id="balXl">Balances Excel</button><button class="btn ghost small" id="backupBtn">Full backup Excel</button></div></div>';
+
+  html += '<div class="card"><h2 id="studentFormTitle">' + (editingStudent ? 'Edit student' : 'Create a student account') + '</h2>' +
+    '<label>Student mobile number (this becomes the login ID)</label><input type="text" id="nsMobile" placeholder="e.g. 9876543210" inputmode="numeric" ' + (editingStudent ? 'disabled' : '') + '>' +
     '<label>Student name</label><input type="text" id="nsName" placeholder="Full name">' +
-    '<label>Student ID (mobile number works well)</label><input type="text" id="nsId" placeholder="e.g. 9876543210">' +
-    '<label>Set a PIN for the student</label><input type="text" id="nsPin" placeholder="e.g. 4321" inputmode="numeric">' +
-    '<label>Class Code (required)</label><input type="text" id="nsCode" placeholder="Class code">' +
-    '<button class="btn" id="nsBtn">Create Account</button>' +
-    '<p class="note" style="margin-top:8px">Give the student their ID and PIN in class. On first login they also enter the class code.</p></div>' +
+    '<label id="nsPinLabel">' + (editingStudent ? 'New PIN (leave blank to keep the old PIN)' : 'PIN for the student') + '</label><input type="text" id="nsPin" placeholder="' + (editingStudent ? 'New PIN, optional' : 'e.g. 1234') + '">' +
+    (editingStudent ? '' : '<label>Class code (must match the class code)</label><input type="text" id="nsCode" placeholder="Class code">') +
+    '<button class="btn" id="nsSave">' + (editingStudent ? 'Save student changes' : 'Create student account') + '</button>' +
+    (editingStudent ? '<button class="btn ghost" id="nsCancel">Cancel editing</button>' : '') +
+    '<p class="note" style="margin-top:6px">Only you can create accounts. The student logs in with this mobile number and PIN, plus the class code on the first login.</p></div>';
 
-    '<div class="card"><h2>Create a task</h2>' +
-    '<label>Task title</label><input type="text" id="ntTitle" placeholder="e.g. Solve 10 numericals from Unit 2">' +
-    '<label>Details</label><input type="text" id="ntDesc" placeholder="What exactly to do">' +
-    '<label>Reward (ET Coins)</label><input type="number" id="ntReward" min="1" placeholder="e.g. 20">' +
-    '<button class="btn" id="ntBtn">Add Task</button></div>' +
-
-    '<div class="card"><h2>Adjust a balance (with reason)</h2>' +
-    '<label>Student</label><select id="adjId">' + opts + '</select>' +
-    '<label>Coins to add (use minus to remove, e.g. -10)</label><input type="number" id="adjAmt" placeholder="e.g. 10 or -10">' +
-    '<label>Reason (shows in ledger)</label><input type="text" id="adjReason" placeholder="e.g. Won the class quiz">' +
-    '<button class="btn orange" id="adjBtn">Apply</button></div>' +
-
-    '<div class="card"><h2>Class settings</h2>' +
-    '<p class="note">Mode: ' + (Store.mode === 'firebase' ? 'LIVE, whole class connected' : 'DEMO, this device only') + '. Students in this class: ' + students.length + '. To change the class code or admin PIN, ask Muse to update the settings.</p></div>';
-
-  $('nsBtn').addEventListener('click', async function () {
-    var settings = await Store.get('meta', 'settings');
-    var name = $('nsName').value.trim(), id = $('nsId').value.trim(), pin = $('nsPin').value.trim(), code = $('nsCode').value.trim();
-    if (!name || !id || !pin) { msg($('appMsg'), 'Fill name, ID and PIN.', 'err'); return; }
-    if (code !== settings.classCode) { msg($('appMsg'), 'Class code is wrong, account not created.', 'err'); return; }
-    if (await Store.get('students', id)) { msg($('appMsg'), 'An account with this ID already exists.', 'err'); return; }
-    await Store.set('students', id, { name: name, pinHash: await sha256(pin), balance: 0, firstLoginDone: false, createdAt: nowStr() });
-    msg($('appMsg'), 'Account created for ' + name + '. Give them the ID, PIN and class code in class.', 'ok');
-    refresh();
+  html += '<div class="card"><h2>Students (' + cache.students.length + ')</h2>' +
+    '<label>PIN to include in WhatsApp login messages</label><input type="text" id="batchPin" value="1234">' +
+    '<p class="note">For a student whose PIN you created or reset just now, that new PIN is used automatically.</p>';
+  cache.students.forEach(function (s) {
+    html += '<div class="row"><div><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s._id) + ' · Balance ' + (s.balance || 0) + ' 🪙' + (s.firstLoginDone ? '' : ' · first login pending') + '</div>' +
+      '<div><a class="iconbtn wa" target="_blank" rel="noopener" data-wa="' + esc(s._id) + '">WhatsApp login</a>' +
+      '<button class="iconbtn" data-editstudent="' + esc(s._id) + '">Edit</button>' +
+      '<button class="iconbtn danger" data-delstudent="' + esc(s._id) + '">Delete</button></div></div></div>';
   });
-  $('ntBtn').addEventListener('click', async function () {
-    var title = $('ntTitle').value.trim(), desc = $('ntDesc').value.trim(), reward = parseInt($('ntReward').value, 10);
-    if (!title || !reward || reward < 1) { msg($('appMsg'), 'Fill the task title and a reward of 1 or more.', 'err'); return; }
-    await Store.add('tasks', { title: title, desc: desc, reward: reward, active: true, createdAt: nowStr() });
-    msg($('appMsg'), 'Task added.', 'ok'); currentTab = 'tasks'; buildTabs(); refresh();
+  html += '</div>';
+
+  html += '<div class="card"><h2 id="taskFormTitle">' + (editingTask ? 'Edit task' : 'Create a task') + '</h2>' +
+    '<label>Task title</label><input type="text" id="taskTitle" placeholder="e.g. Finish Unit 2 notes">' +
+    '<label>Details (optional)</label><input type="text" id="taskDesc" placeholder="What exactly to do">' +
+    '<label>Reward (coins)</label><input type="number" id="taskReward" min="1" placeholder="e.g. 20">' +
+    '<button class="btn" id="taskSaveBtn">' + (editingTask ? 'Save task changes' : 'Add task') + '</button>' +
+    (editingTask ? '<button class="btn ghost" id="taskCancelBtn">Cancel editing</button>' : '') + '</div>';
+
+  html += '<div class="card"><h2 id="rewardFormTitle">' + (editingReward ? 'Edit reward' : 'Create a reward') + '</h2>' +
+    '<label>Reward title</label><input type="text" id="rewardTitle" placeholder="e.g. Printed question set">' +
+    '<label>Details (optional)</label><input type="text" id="rewardNote" placeholder="Any note for students">' +
+    '<label>Cost (coins)</label><input type="number" id="rewardCost" min="1" placeholder="e.g. 50">' +
+    '<button class="btn" id="rewardSaveBtn">' + (editingReward ? 'Save reward changes' : 'Add reward') + '</button>' +
+    (editingReward ? '<button class="btn ghost" id="rewardCancelBtn">Cancel editing</button>' : '') +
+    '<p class="note" style="margin-top:6px">Students claim rewards from the Tasks tab. Coins are deducted only when you approve the claim.</p></div>';
+
+  html += '<div class="card"><h2>Give or take coins (adjust)</h2>' +
+    '<label>Student</label><select id="adjStudent">' +
+    cache.students.map(function (s) { return '<option value="' + esc(s._id) + '">' + esc(s.name) + ' (' + esc(s._id) + '), balance ' + (s.balance || 0) + '</option>'; }).join('') +
+    '</select>' +
+    '<label>Change (use minus to take, e.g. -10)</label><input type="number" id="adjAmt" placeholder="e.g. 25 or -10">' +
+    '<label>Reason</label><input type="text" id="adjReason" placeholder="e.g. bonus for helping in class">' +
+    '<button class="btn orange" id="adjBtn">Apply</button></div>';
+
+  html += '<div class="card"><h2>Class settings and safety</h2>' +
+    '<label>Class code (students need it on first login)</label><input type="text" id="setCode">' +
+    '<button class="btn ghost" id="codeSaveBtn">Save class code</button>' +
+    '<label style="margin-top:14px">Change my admin PIN (' + esc(me.id) + ')</label><input type="password" id="myNewPin" placeholder="New admin PIN" inputmode="numeric">' +
+    '<button class="btn ghost" id="myPinBtn">Change my PIN</button>' +
+    '<label style="margin-top:14px">Term end</label>' +
+    '<button class="btn red" id="resetBtn">Reset all balances to zero</button>' +
+    '<p class="note" style="margin-top:6px">Reset writes a "term reset" line in the ledger for every student, then sets all balances to zero. Take the full backup Excel first.</p></div>';
+
+  el.innerHTML = html;
+
+  $('balPdf').addEventListener('click', exportBalancesPDF);
+  $('balXl').addEventListener('click', exportBalancesExcel);
+  $('backupBtn').addEventListener('click', exportBackup);
+  Store.get('meta', 'settings').then(function (st) { if (st) $('setCode').value = st.classCode || ''; });
+
+  if (editingStudent) {
+    var es = cache.students.find(function (x) { return x._id === editingStudent; });
+    if (es) { $('nsMobile').value = es._id; $('nsName').value = es.name; }
+  }
+  $('nsSave').addEventListener('click', async function () {
+    var name = $('nsName').value.trim(), pin = $('nsPin').value.trim();
+    if (editingStudent) {
+      var doc = await Store.get('students', editingStudent);
+      if (!doc) { appMsg('Student not found.', false); return; }
+      if (!name) { appMsg('Enter the student name.', false); return; }
+      var hash = doc.pinHash;
+      if (pin) { if (pin.length < 4) { appMsg('New PIN must be at least 4 characters.', false); return; } hash = await sha256(pin); waPins[editingStudent] = pin; }
+      await Store.set('students', editingStudent, { name: name, pinHash: hash, balance: doc.balance, firstLoginDone: doc.firstLoginDone, createdAt: doc.createdAt || '' });
+      editingStudent = null;
+      appMsg('Student updated: ' + name + '.', true);
+    } else {
+      var mobile = $('nsMobile').value.trim(), code = $('nsCode').value.trim();
+      if (!/^\d{10}$/.test(mobile)) { appMsg('Enter a 10-digit mobile number. It becomes the student ID.', false); return; }
+      if (!name) { appMsg('Enter the student name.', false); return; }
+      if (pin.length < 4) { appMsg('PIN must be at least 4 characters.', false); return; }
+      var settings = await Store.get('meta', 'settings');
+      if (!settings || code !== settings.classCode) { appMsg('Class code does not match. Account not created.', false); return; }
+      var existing = await Store.get('students', mobile);
+      if (existing) { appMsg('An account with this mobile number already exists.', false); return; }
+      await Store.set('students', mobile, { name: name, pinHash: await sha256(pin), balance: 0, firstLoginDone: false, createdAt: nowStr() });
+      waPins[mobile] = pin;
+      appMsg('Account created for ' + name + ' (' + mobile + '). Send the login on WhatsApp from the list below.', true);
+    }
+    await refreshAll(); renderAdmin();
   });
+  var nsCancel = $('nsCancel');
+  if (nsCancel) nsCancel.addEventListener('click', function () { editingStudent = null; renderAdmin(); });
+
+  el.querySelectorAll('[data-wa]').forEach(function (a) {
+    var s = cache.students.find(function (x) { return x._id === a.getAttribute('data-wa'); });
+    if (s) a.href = waLink(s);
+    a.addEventListener('click', function () {
+      var st = cache.students.find(function (x) { return x._id === a.getAttribute('data-wa'); });
+      if (st) a.href = waLink(st);
+    });
+  });
+  el.querySelectorAll('[data-editstudent]').forEach(function (b) { b.addEventListener('click', function () {
+    editingStudent = b.getAttribute('data-editstudent');
+    renderAdmin(); window.scrollTo(0, 0);
+    appMsg('Editing student ' + editingStudent + '. Change the name or set a new PIN.', true);
+  }); });
+  el.querySelectorAll('[data-delstudent]').forEach(function (b) { b.addEventListener('click', async function () {
+    var id = b.getAttribute('data-delstudent');
+    var s = cache.students.find(function (x) { return x._id === id; });
+    if (!confirm('Delete the account of ' + (s ? s.name : id) + ' (' + id + ')? The account and its balance will go. Ledger history will stay, as decided.')) return;
+    var pendS = cache.subs.filter(function (x) { return x.studentId === id && x.status === 'pending'; });
+    for (var i = 0; i < pendS.length; i++) await Store.del('submissions', pendS[i]._id);
+    var pendR = cache.reds.filter(function (x) { return x.studentId === id && x.status === 'pending'; });
+    for (var j = 0; j < pendR.length; j++) await Store.del('redemptions', pendR[j]._id);
+    await Store.del('students', id);
+    if (editingStudent === id) editingStudent = null;
+    appMsg('Account deleted. Ledger history kept.', true);
+    await refreshAll(); renderAdmin();
+  }); });
+
+  $('taskSaveBtn').addEventListener('click', async function () {
+    var title = $('taskTitle').value.trim(), desc = $('taskDesc').value.trim(), reward = parseInt($('taskReward').value, 10);
+    if (!title) { appMsg('Enter a task title.', false); return; }
+    if (!reward || reward < 1) { appMsg('Reward must be 1 coin or more.', false); return; }
+    if (editingTask) {
+      var t = await Store.get('tasks', editingTask);
+      await Store.set('tasks', editingTask, { title: title, desc: desc, reward: reward, active: t ? t.active !== false : true, ts: t ? t.ts : Date.now() });
+      editingTask = null; appMsg('Task updated.', true);
+    } else {
+      await Store.add('tasks', { title: title, desc: desc, reward: reward, active: true, ts: Date.now() });
+      appMsg('Task added: ' + title + ' (+' + reward + ' coins).', true);
+    }
+    await refreshAll(); renderAdmin();
+  });
+  var tc = $('taskCancelBtn');
+  if (tc) tc.addEventListener('click', function () { editingTask = null; renderAdmin(); });
+
+  $('rewardSaveBtn').addEventListener('click', async function () {
+    var title = $('rewardTitle').value.trim(), note = $('rewardNote').value.trim(), cost = parseInt($('rewardCost').value, 10);
+    if (!title) { appMsg('Enter a reward title.', false); return; }
+    if (!cost || cost < 1) { appMsg('Cost must be 1 coin or more.', false); return; }
+    if (editingReward) {
+      await Store.set('rewards', editingReward, { title: title, note: note, cost: cost });
+      editingReward = null; appMsg('Reward updated.', true);
+    } else {
+      await Store.add('rewards', { title: title, note: note, cost: cost });
+      appMsg('Reward added: ' + title + ' (' + cost + ' coins).', true);
+    }
+    await refreshAll(); renderAdmin();
+  });
+  var rc = $('rewardCancelBtn');
+  if (rc) rc.addEventListener('click', function () { editingReward = null; renderAdmin(); });
+
   $('adjBtn').addEventListener('click', async function () {
-    var id = $('adjId').value, amt = parseInt($('adjAmt').value, 10), reason = $('adjReason').value.trim() || 'Admin adjustment';
-    if (!id || !amt) { msg($('appMsg'), 'Choose a student and enter coins (not 0).', 'err'); return; }
-    var st = await Store.get('students', id);
-    st.balance = Math.max(0, st.balance + amt);
-    await Store.set('students', id, st);
-    await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'adjust', fromId: session.id || 'admin', toId: id, amount: amt, reason: reason });
-    msg($('appMsg'), 'Balance updated for ' + st.name + '.', 'ok'); celebrate(); refresh();
+    var sid = $('adjStudent').value, amt = parseInt($('adjAmt').value, 10), reason = $('adjReason').value.trim();
+    if (!sid) { appMsg('No student picked.', false); return; }
+    if (!amt) { appMsg('Enter a change amount, e.g. 25 or -10.', false); return; }
+    var st = await Store.get('students', sid);
+    if (!st) { appMsg('Student not found.', false); return; }
+    var nb = (st.balance || 0) + amt;
+    if (nb < 0) { buzzSound(); appMsg('That would make the balance negative. ' + st.name + ' has ' + (st.balance || 0) + ' coins.', false); return; }
+    await Store.set('students', sid, { name: st.name, pinHash: st.pinHash, balance: nb, firstLoginDone: st.firstLoginDone, createdAt: st.createdAt || '' });
+    await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'adjust', fromId: amt >= 0 ? me.id : sid, toId: amt >= 0 ? sid : me.id, amount: Math.abs(amt), reason: reason || 'adjustment by teacher' });
+    if (amt > 0) celebrate();
+    appMsg('Done. ' + st.name + ' now has ' + nb + ' coins.', true);
+    await refreshAll(); renderAdmin();
+  });
+
+  $('codeSaveBtn').addEventListener('click', async function () {
+    var code = $('setCode').value.trim();
+    if (code.length < 4) { appMsg('Class code must be at least 4 characters.', false); return; }
+    var st = await Store.get('meta', 'settings');
+    if (!st) { appMsg('Settings not found.', false); return; }
+    await Store.set('meta', 'settings', { classCode: code, adminPinHash: st.adminPinHash });
+    appMsg('Class code saved: ' + code + '. Students need it only on first login.', true);
+  });
+  $('myPinBtn').addEventListener('click', async function () {
+    var np = $('myNewPin').value.trim();
+    if (np.length < 4) { appMsg('New admin PIN must be at least 4 characters.', false); return; }
+    var hash = await sha256(np);
+    if (me.id === DEFAULT_ADMIN_ID) {
+      var st = await Store.get('meta', 'settings');
+      await Store.set('meta', 'settings', { classCode: st.classCode, adminPinHash: hash });
+    } else {
+      var ad = await Store.get('admins', me.id);
+      if (!ad) { appMsg('Admin record not found.', false); return; }
+      await Store.set('admins', me.id, { pinHash: hash });
+    }
+    $('myNewPin').value = '';
+    appMsg('Your admin PIN is changed. Use it from your next login.', true);
+  });
+  $('resetBtn').addEventListener('click', async function () {
+    if (!confirm('Reset ALL student balances to zero? Take the full backup Excel first if you have not.')) return;
+    if (!confirm('Final check: every balance becomes 0 and a term-reset line is written in the ledger. Continue?')) return;
+    var studs = await Store.all('students');
+    for (var i = 0; i < studs.length; i++) {
+      var s = studs[i];
+      if ((s.balance || 0) > 0) {
+        await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'reset', fromId: s._id, toId: me.id, amount: s.balance, reason: 'Term reset' });
+      }
+      await Store.set('students', s._id, { name: s.name, pinHash: s.pinHash, balance: 0, firstLoginDone: s.firstLoginDone, createdAt: s.createdAt || '' });
+    }
+    appMsg('All balances reset to zero.', true);
+    await refreshAll(); renderAdmin();
   });
 }
 
-seed();
 if ('serviceWorker' in navigator) {
-  try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
 }
 </script>
 </body>
