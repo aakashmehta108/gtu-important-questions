@@ -183,6 +183,26 @@ function coinBurst() {
   }
 }
 function celebrate() { coinSound(); coinBurst(); vibrate([45, 45, 45]); }
+async function heartbeat() {
+  if (!me) return;
+  try {
+    await Store.set('presence', me.id, { name: me.role === 'admin' ? 'Teacher (' + me.id + ')' : me.name, role: me.role, ts: Date.now(), when: nowStr() });
+  } catch (e) {}
+}
+function loginStats() {
+  var map = {};
+  cache.logins.forEach(function (l) {
+    if (l.role !== 'student') return;
+    var m = map[l.uid] || (map[l.uid] = { count: 0, last: 0, lastWhen: '' });
+    m.count++;
+    if ((l.ts || 0) > m.last) { m.last = l.ts; m.lastWhen = l.when; }
+  });
+  return map;
+}
+function onlineNow() {
+  var cut = Date.now() - 150000;
+  return cache.presence.filter(function (p) { return (p.ts || 0) > cut; });
+}
 
 var Store = (function () {
   firebase.initializeApp(FIREBASE_CONFIG);
@@ -217,7 +237,7 @@ async function seed() {
 <script>
 /* ================= APP ================= */
 var me = null;         // { id, role, name }
-var cache = { students: [], tasks: [], rewards: [], subs: [], reds: [], ledger: [] };
+var cache = { students: [], tasks: [], rewards: [], subs: [], reds: [], ledger: [], logins: [], presence: [] };
 var editingStudent = null, editingTask = null, editingReward = null;
 var waPins = {};       // pins set/reset this admin session, for WhatsApp messages
 
@@ -242,6 +262,8 @@ async function refreshAll() {
   cache.subs = (await Store.all('submissions')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
   cache.reds = (await Store.all('redemptions')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
   cache.ledger = (await Store.all('ledger')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.logins = (await Store.all('logins')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.presence = await Store.all('presence');
   var admins = await Store.all('admins');
   cache.adminIds = admins.map(function (a) { return a._id; });
   var bal = await myBalance();
@@ -365,9 +387,12 @@ function exportBackup() {
   cache.ledger.slice().reverse().forEach(function (e) { lRows.push([e.when, e.type, displayName(e.fromId), displayName(e.toId), e.amount, e.reason || '']); });
   var rRows = [['Reward', 'Details', 'Cost (coins)']];
   cache.rewards.forEach(function (r) { rRows.push([r.title, r.note || '', r.cost]); });
+  var lgRows = [['Date and time', 'Student', 'Mobile (ID)', 'Role']];
+  cache.logins.slice().reverse().forEach(function (l) { lgRows.push([l.when, l.role === 'student' ? displayName(l.uid) : 'Teacher (' + l.uid + ')', l.uid, l.role]); });
   downloadXlsx('ETCoins_Full_Backup.xlsx', [
     { name: 'Students', rows: sRows }, { name: 'Tasks', rows: tRows },
-    { name: 'Ledger', rows: lRows }, { name: 'Rewards', rows: rRows }
+    { name: 'Ledger', rows: lRows }, { name: 'Rewards', rows: rRows },
+    { name: 'Logins', rows: lgRows }
   ]);
   appMsg('Full backup Excel downloaded.', true);
 }
@@ -410,6 +435,9 @@ $('loginBtn').addEventListener('click', async function () {
     $('loginView').classList.add('hidden');
     $('appView').classList.remove('hidden');
     $('whoLine').textContent = me.role === 'admin' ? 'Teacher account (' + me.id + ')' : me.name + ' (' + me.id + ')';
+    try { await Store.add('logins', { uid: me.id, role: me.role, when: nowStr(), ts: Date.now() }); } catch (e) {}
+    heartbeat();
+    setInterval(heartbeat, 45000);
     openSound(); vibrate(30);
     buildTabs();
     await refreshAll();
@@ -748,6 +776,27 @@ function renderAdmin() {
   var html = '<div class="card"><h2>Class overview</h2><p class="note">Mode: <b>LIVE</b>, whole class connected.<br>Students in this class: <b>' + cache.students.length + '</b><br>Total coins with students: <b>' + total + '</b><br>Tasks waiting for approval: <b>' + cache.subs.filter(function (s) { return s.status === 'pending'; }).length + '</b><br>Reward claims waiting: <b>' + cache.reds.filter(function (r) { return r.status === 'pending'; }).length + '</b></p>' +
     '<div class="btnrow"><button class="btn ghost small" id="balPdf">Balances PDF</button><button class="btn ghost small" id="balXl">Balances Excel</button><button class="btn ghost small" id="backupBtn">Full backup Excel</button></div></div>';
 
+  var stats = loginStats();
+  var online = onlineNow();
+  var dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
+  var todayCount = cache.logins.filter(function (l) { return l.role === 'student' && (l.ts || 0) >= dayStart.getTime(); }).length;
+  var activeCount = Object.keys(stats).length;
+  html += '<div class="card"><h2>Login report and activity</h2>' +
+    '<p class="note">Student logins recorded: <b>' + cache.logins.filter(function (l) { return l.role === 'student'; }).length + '</b> · Today: <b>' + todayCount + '</b> · Students who have logged in at least once: <b>' + activeCount + ' of ' + cache.students.length + '</b></p>' +
+    '<p class="note" style="margin-top:6px">🟢 <b>Online now (' + online.length + '):</b> ' + (online.length ? online.map(function (p) { return esc(p.name); }).join(', ') : 'nobody right now') + '<br><span style="font-size:11.5px">Online means the app was open in the last 2 to 3 minutes.</span></p>';
+  var ranked = cache.students.slice().sort(function (a, b) {
+    var ca = stats[a._id] ? stats[a._id].count : 0, cb = stats[b._id] ? stats[b._id].count : 0;
+    if (cb !== ca) return cb - ca;
+    var la = stats[a._id] ? stats[a._id].last : 0, lb = stats[b._id] ? stats[b._id].last : 0;
+    return lb - la;
+  });
+  ranked.forEach(function (s) {
+    var st = stats[s._id];
+    var isOn = online.some(function (p) { return p._id === s._id; });
+    html += '<div class="row"><div><div class="t">' + (isOn ? '🟢 ' : '') + esc(s.name) + '</div><div class="s">' + esc(s._id) + (st ? ' · Last login: ' + esc(st.lastWhen) : ' · Never logged in') + '</div></div><div class="amt-neutral">' + (st ? st.count : 0) + ' logins</div></div>';
+  });
+  html += '<div class="btnrow"><button class="btn ghost small" id="loginXl">Login report Excel</button></div></div>';
+
   html += '<div class="card"><h2 id="studentFormTitle">' + (editingStudent ? 'Edit student' : 'Create a student account') + '</h2>' +
     '<label>Student mobile number (this becomes the login ID)</label><input type="text" id="nsMobile" placeholder="e.g. 9876543210" inputmode="numeric" ' + (editingStudent ? 'disabled' : '') + '>' +
     '<label>Student name</label><input type="text" id="nsName" placeholder="Full name">' +
@@ -760,8 +809,10 @@ function renderAdmin() {
   html += '<div class="card"><h2>Students (' + cache.students.length + ')</h2>' +
     '<label>PIN to include in WhatsApp login messages</label><input type="text" id="batchPin" value="1234">' +
     '<p class="note">For a student whose PIN you created or reset just now, that new PIN is used automatically.</p>';
+  var rowStats = loginStats();
   cache.students.forEach(function (s) {
-    html += '<div class="row"><div><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s._id) + ' · Balance ' + (s.balance || 0) + ' 🪙' + (s.firstLoginDone ? '' : ' · first login pending') + '</div>' +
+    var rst = rowStats[s._id];
+    html += '<div class="row"><div><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s._id) + ' · Balance ' + (s.balance || 0) + ' 🪙' + (rst ? ' · ' + rst.count + ' logins · last ' + esc(rst.lastWhen) : (s.firstLoginDone ? '' : ' · first login pending')) + '</div>' +
       '<div><a class="iconbtn wa" target="_blank" rel="noopener" data-wa="' + esc(s._id) + '">WhatsApp login</a>' +
       '<button class="iconbtn" data-editstudent="' + esc(s._id) + '">Edit</button>' +
       '<button class="iconbtn danger" data-delstudent="' + esc(s._id) + '">Delete</button></div></div></div>';
@@ -805,6 +856,17 @@ function renderAdmin() {
   $('balPdf').addEventListener('click', exportBalancesPDF);
   $('balXl').addEventListener('click', exportBalancesExcel);
   $('backupBtn').addEventListener('click', exportBackup);
+  $('loginXl').addEventListener('click', function () {
+    var stMap = loginStats();
+    var rows = [['Student', 'Mobile (ID)', 'Total logins', 'Last login']];
+    cache.students.forEach(function (s) {
+      var st = stMap[s._id];
+      rows.push([s.name, s._id, st ? st.count : 0, st ? st.lastWhen : 'Never']);
+    });
+    var raw = [['Date and time', 'Student', 'Mobile (ID)']];
+    cache.logins.slice().reverse().forEach(function (l) { if (l.role === 'student') raw.push([l.when, displayName(l.uid), l.uid]); });
+    downloadXlsx('ETCoins_Login_Report.xlsx', [{ name: 'Summary', rows: rows }, { name: 'All logins', rows: raw }]);
+  });
   Store.get('meta', 'settings').then(function (st) { if (st) $('setCode').value = st.classCode || ''; });
 
   if (editingStudent) {
