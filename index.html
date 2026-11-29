@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTU Important Questions — Search by Subject Code</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f1ea; color: #1c2733; }
+  header { background: #123c69; color: #fff; padding: 26px 16px 20px; text-align: center; }
+  header h1 { font-size: 22px; line-height: 1.3; }
+  header p { font-size: 13.5px; opacity: .85; margin-top: 6px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px; }
+  .searchbox { position: sticky; top: 0; background: #f4f1ea; padding: 10px 0 12px; z-index: 5; }
+  input[type="text"] { width: 100%; font-size: 18px; padding: 14px 16px; border: 2px solid #123c69; border-radius: 10px; outline: none; background: #fff; }
+  input[type="text"]:focus { border-color: #e8871e; }
+  .hint { font-size: 12.5px; color: #5a6a7a; margin-top: 6px; text-align: center; }
+  .card { display: block; background: #fff; border: 1px solid #ddd5c4; border-left: 5px solid #123c69; border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; text-decoration: none; color: inherit; }
+  .card:active { background: #fdf6ec; }
+  .code { font-weight: 700; color: #123c69; font-size: 16px; }
+  .name { font-size: 15px; margin-top: 2px; }
+  .group { font-size: 12px; color: #8a6d1e; margin-top: 3px; text-transform: uppercase; letter-spacing: .4px; }
+  .open { float: right; color: #e8871e; font-weight: 700; font-size: 13px; }
+  .notfound { background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; padding: 18px 14px; text-align: center; }
+  .notfound h2 { font-size: 17px; color: #123c69; margin-bottom: 6px; }
+  .notfound p { font-size: 14px; color: #44536a; margin-bottom: 14px; }
+  .wa { display: inline-block; background: #25d366; color: #fff; font-weight: 700; font-size: 16px; padding: 13px 22px; border-radius: 30px; text-decoration: none; }
+  .count { font-size: 13px; color: #5a6a7a; text-align: center; margin: 4px 0 12px; }
+  footer { text-align: center; font-size: 12px; color: #8b98a5; padding: 10px 16px 26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GTU Important Questions</h1>
+  <p>Most repeated questions from GTU papers, 5 per chapter, English + Gujarati. Type your subject code to find your set.</p>
+</header>
+<div class="wrap">
+  <div class="searchbox">
+    <input type="text" id="q" placeholder="Enter subject code, e.g. 4360902" autocomplete="off" inputmode="text">
+    <div class="hint">You can also search by subject name.</div>
+  </div>
+  <div class="count" id="count"></div>
+  <div id="results"></div>
+  <div id="notfound"></div>
+</div>
+<footer>Prepared by Electro Tutor</footer>
+<script>
+  var WA_NUMBER = "918460152645";
+  var REPO = "https://github.com/aakashmehta108/gtu-important-questions/blob/main/subjects/";
+  var subjects = [];
+  var box = document.getElementById('q');
+  var results = document.getElementById('results');
+  var notfound = document.getElementById('notfound');
+  var count = document.getElementById('count');
+
+  function render(list, query) {
+    results.innerHTML = '';
+    notfound.innerHTML = '';
+    count.textContent = list.length + ' subject set' + (list.length === 1 ? '' : 's') + ' available';
+    list.forEach(function (s) {
+      var a = document.createElement('a');
+      a.className = 'card';
+      a.href = REPO + s.file + '.md';
+      a.innerHTML = '<span class="open">OPEN ›</span>' +
+        '<div class="code">' + s.code + '</div>' +
+        '<div class="name">' + s.name + '</div>' +
+        '<div class="group">' + s.group + '</div>';
+      results.appendChild(a);
+    });
+    var q = (query || '').trim();
+    if (list.length === 0 && q.length >= 4) {
+      var code = q.toUpperCase().replace(/\s+/g, '');
+      var msg = encodeURIComponent('IMPQ ' + code);
+      notfound.innerHTML = '<div class="notfound">' +
+        '<h2>Not available yet</h2>' +
+        '<p>The question set for <b>' + code + '</b> is not ready. Tap below and WhatsApp opens with your request already written. Just press send.</p>' +
+        '<a class="wa" href="https://wa.me/' + WA_NUMBER + '?text=' + msg + '">Request on WhatsApp</a>' +
+        '</div>';
+    }
+  }
+
+  function search() {
+    var q = box.value.trim().toLowerCase();
+    if (!q) { render(subjects, ''); return; }
+    var list = subjects.filter(function (s) {
+      return s.code.toLowerCase().indexOf(q) === 0 ||
+             s.code.toLowerCase().indexOf(q) !== -1 ||
+             s.name.toLowerCase().indexOf(q) !== -1;
+    });
+    render(list, box.value);
+  }
+
+  box.addEventListener('input', search);
+  fetch('subjects.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) { subjects = data; render(subjects, ''); })
+    .catch(function () { count.textContent = 'Could not load the subject list. Please check your internet and refresh.'; });
+</script>
+</body>
+</html>
