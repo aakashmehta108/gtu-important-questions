@@ -46,7 +46,7 @@
 <footer>Prepared by Electro Tutor</footer>
 <script>
   var WA_NUMBER = "918460152645";
-  var REPO = "https://github.com/aakashmehta108/gtu-important-questions/blob/main/subjects/";
+  var REPO = "subjects/";
   var subjects = [];
   var box = document.getElementById('q');
   var results = document.getElementById('results');
@@ -60,7 +60,7 @@
     list.forEach(function (s) {
       var a = document.createElement('a');
       a.className = 'card';
-      a.href = REPO + s.file + '.md';
+      a.href = REPO + s.file + '.html';
       a.innerHTML = '<span class="open">OPEN ›</span>' +
         '<div class="code">' + s.code + '</div>' +
         '<div class="name">' + s.name + '</div>' +
