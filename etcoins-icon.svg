@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="46" fill="#f5b921" stroke="#c78a06" stroke-width="4"/>
+  <circle cx="50" cy="50" r="35" fill="none" stroke="#c78a06" stroke-width="2.5"/>
+  <text x="50" y="61" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="bold" fill="#7a5200">ET</text>
+</svg>

@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ET Coins — Electro Tutor Class Wallet</title>
+<link rel="icon" type="image/svg+xml" href="etcoins-icon.svg">
+<link rel="apple-touch-icon" href="etcoins-icon.svg">
+<link rel="manifest" href="etcoins-manifest.json">
+<meta name="theme-color" content="#123c69">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f1ea; color: #1c2733; }
@@ -43,11 +47,24 @@
   .note { font-size: 12.5px; color: #5a6a7a; line-height: 1.55; }
   footer { text-align: center; font-size: 12px; color: #8b98a5; padding: 8px 16px 24px; }
   .hidden { display: none; }
+  /* Animations and effects */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .card { animation: fadeUp .35s ease both; }
+  @keyframes popAmt { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+  .balance .amt.pop { animation: popAmt .5s ease; }
+  @keyframes coinPulse { from { transform: scale(1); } to { transform: scale(1.1); } }
+  header h1 .coin { display: inline-block; animation: coinPulse 1.2s ease-in-out infinite alternate; }
+  .btn { transition: transform .08s ease, filter .15s ease; }
+  .btn:active { transform: scale(.97); filter: brightness(1.12); }
+  .tab { transition: background .2s ease, color .2s ease; }
+  #coinFx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+  #coinFx .fxcoin { position: absolute; bottom: 12%; font-size: 28px; animation: coinUp 1.05s ease-out forwards; }
+  @keyframes coinUp { 0% { transform: translateY(0) rotate(0deg) scale(.7); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-46vh) rotate(50deg) scale(1.15); opacity: 0; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>🪙 ET Coins</h1>
+  <h1><span class="coin">🪙</span> ET Coins</h1>
   <p>Electro Tutor class wallet. Earn coins from tasks, send coins to friends, every movement is recorded in the class ledger.</p>
 </header>
 <div class="wrap">
@@ -99,6 +116,7 @@
   </div>
 
 </div>
+<div id="coinFx"></div>
 <footer>ET Coins are class points only, not real money. Prepared by Electro Tutor.</footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -127,6 +145,44 @@ async function sha256(text) {
 }
 function nowStr() { return new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
 function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+/* ---------- Sound, vibration, coin effects ---------- */
+var AC = null;
+function audioCtx() {
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    return AC;
+  } catch (e) { return null; }
+}
+function tone(freq, startIn, dur, vol) {
+  var ac = audioCtx(); if (!ac) return;
+  var o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine'; o.frequency.value = freq;
+  var t = ac.currentTime + startIn;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function openSound() { tone(523.25, 0, 0.16, 0.12); tone(659.25, 0.09, 0.16, 0.12); tone(783.99, 0.18, 0.22, 0.13); tone(1046.5, 0.27, 0.3, 0.12); }
+function coinSound() { tone(987.77, 0, 0.09, 0.16); tone(1318.5, 0.08, 0.35, 0.16); }
+function buzzSound() { tone(180, 0, 0.15, 0.1); }
+function vibrate(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
+function coinBurst() {
+  var fx = $('coinFx'); if (!fx) return;
+  for (var i = 0; i < 12; i++) {
+    var s = document.createElement('span');
+    s.className = 'fxcoin'; s.textContent = '🪙';
+    s.style.left = (8 + Math.random() * 84) + '%';
+    s.style.animationDelay = (Math.random() * 0.18) + 's';
+    s.style.fontSize = (22 + Math.random() * 16) + 'px';
+    fx.appendChild(s);
+    (function (el) { setTimeout(function () { el.remove(); }, 1500); })(s);
+  }
+}
+function celebrate() { coinSound(); coinBurst(); vibrate([45, 45, 45]); }
 
 /* ---------- Store: Firebase or Local demo ---------- */
 var Store = (function () {
@@ -215,6 +271,7 @@ $('loginBtn').addEventListener('click', async function () {
     }
     $('loginView').classList.add('hidden');
     $('appView').classList.remove('hidden');
+    openSound(); vibrate(30);
     buildTabs();
     await refresh();
   } catch (e) {
@@ -248,7 +305,12 @@ async function refresh() {
   var pane = $('tab-' + currentTab); pane.classList.remove('hidden');
   $('whoLine').textContent = session.role === 'admin' ? session.name : session.name + ' · ID ' + session.id;
   var bal = await myBalance();
-  $('balAmt').textContent = bal === null ? '—' : bal;
+  var balEl = document.querySelector('.balance .amt');
+  var newBal = bal === null ? '—' : String(bal);
+  if ($('balAmt').textContent !== newBal) {
+    $('balAmt').textContent = newBal;
+    if (balEl) { balEl.classList.remove('pop'); void balEl.offsetWidth; balEl.classList.add('pop'); }
+  }
   if (currentTab === 'tasks') await renderTasks(pane);
   if (currentTab === 'send') await renderSend(pane);
   if (currentTab === 'ledger') await renderLedger(pane);
@@ -290,7 +352,7 @@ async function renderTasks(pane) {
   Array.prototype.forEach.call(pane.querySelectorAll('[data-done]'), function (b) {
     b.addEventListener('click', async function () {
       await Store.add('submissions', { taskId: b.getAttribute('data-done'), studentId: session.id, status: 'pending', when: nowStr(), ts: Date.now() });
-      msg($('appMsg'), 'Submitted. Coins will come after teacher approval.', 'ok'); refresh();
+      msg($('appMsg'), 'Submitted. Coins will come after teacher approval.', 'ok'); tone(659.25, 0, 0.12, 0.1); vibrate(20); refresh();
     });
   });
   Array.prototype.forEach.call(pane.querySelectorAll('[data-approve]'), function (b) {
@@ -316,6 +378,7 @@ async function approveSub(subId, ok) {
     }
   }
   msg($('appMsg'), ok ? 'Approved, coins added.' : 'Rejected.', ok ? 'ok' : 'err');
+  if (ok) celebrate(); else buzzSound();
   refresh();
 }
 
@@ -347,6 +410,7 @@ async function renderSend(pane) {
     await Store.set('students', to, them);
     await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'transfer', fromId: session.id, toId: to, amount: amt, reason: reason });
     msg($('appMsg'), 'Sent ' + amt + ' coins to ' + them.name + '.', 'ok');
+    celebrate();
     refresh();
   });
 }
@@ -429,7 +493,7 @@ async function renderAdmin(pane) {
     st.balance = Math.max(0, st.balance + amt);
     await Store.set('students', id, st);
     await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'adjust', fromId: session.id || 'admin', toId: id, amount: amt, reason: reason });
-    msg($('appMsg'), 'Balance updated for ' + st.name + '.', 'ok'); refresh();
+    msg($('appMsg'), 'Balance updated for ' + st.name + '.', 'ok'); celebrate(); refresh();
   });
 }
 
