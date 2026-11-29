@@ -195,9 +195,12 @@ $('loginBtn').addEventListener('click', async function () {
   try {
     var settings = await Store.get('meta', 'settings');
     if (role === 'admin') {
-      if (id !== DEFAULT_ADMIN_ID) { msg($('loginMsg'), 'Admin ID is wrong.', 'err'); return; }
-      if (await sha256(pin) !== settings.adminPinHash) { msg($('loginMsg'), 'Admin PIN is wrong.', 'err'); return; }
-      session = { role: 'admin', name: 'Teacher (Admin)' };
+      var adm = await Store.get('admins', id);
+      var okAdmin = false;
+      if (adm && await sha256(pin) === adm.pinHash) okAdmin = true;
+      if (!okAdmin && id === DEFAULT_ADMIN_ID && await sha256(pin) === settings.adminPinHash) okAdmin = true;
+      if (!okAdmin) { msg($('loginMsg'), 'Admin ID or PIN is wrong.', 'err'); return; }
+      session = { role: 'admin', id: id, name: 'Teacher (' + id + ')' };
     } else {
       var st = await Store.get('students', id);
       if (!st) { msg($('loginMsg'), 'No account with this ID. Only the teacher can create accounts.', 'err'); return; }
@@ -243,7 +246,7 @@ async function myBalance() {
 async function refresh() {
   ['tasks', 'send', 'ledger', 'board', 'admin'].forEach(function (t) { $('tab-' + t).classList.add('hidden'); });
   var pane = $('tab-' + currentTab); pane.classList.remove('hidden');
-  $('whoLine').textContent = session.role === 'admin' ? 'Teacher (Admin)' : session.name + ' · ID ' + session.id;
+  $('whoLine').textContent = session.role === 'admin' ? session.name : session.name + ' · ID ' + session.id;
   var bal = await myBalance();
   $('balAmt').textContent = bal === null ? '—' : bal;
   if (currentTab === 'tasks') await renderTasks(pane);
@@ -309,7 +312,7 @@ async function approveSub(subId, ok) {
     if (task && st) {
       st.balance += task.reward;
       await Store.set('students', sub.studentId, st);
-      await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'reward', fromId: 'admin', toId: sub.studentId, amount: task.reward, reason: 'Task: ' + task.title });
+      await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'reward', fromId: session.id || 'admin', toId: sub.studentId, amount: task.reward, reason: 'Task: ' + task.title });
     }
   }
   msg($('appMsg'), ok ? 'Approved, coins added.' : 'Rejected.', ok ? 'ok' : 'err');
@@ -352,7 +355,8 @@ async function renderSend(pane) {
 async function renderLedger(pane) {
   var entries = (await Store.all('ledger')).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
   var students = await Store.all('students');
-  var byId = { admin: 'Teacher' }; students.forEach(function (s) { byId[s._id] = s.name; });
+  var byId = { admin: 'Teacher (admin)' }; students.forEach(function (s) { byId[s._id] = s.name; });
+  (await Store.all('admins')).forEach(function (a) { byId[a._id] = 'Teacher (' + a._id + ')'; });
   var html = '<div class="card"><h2>Class ledger (full history)</h2>';
   if (!entries.length) html += '<p class="note">No transactions yet.</p>';
   entries.slice(0, 100).forEach(function (e) {
@@ -424,7 +428,7 @@ async function renderAdmin(pane) {
     var st = await Store.get('students', id);
     st.balance = Math.max(0, st.balance + amt);
     await Store.set('students', id, st);
-    await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'adjust', fromId: 'admin', toId: id, amount: amt, reason: reason });
+    await Store.add('ledger', { ts: Date.now(), when: nowStr(), type: 'adjust', fromId: session.id || 'admin', toId: id, amount: amt, reason: reason });
     msg($('appMsg'), 'Balance updated for ' + st.name + '.', 'ok'); refresh();
   });
 }
