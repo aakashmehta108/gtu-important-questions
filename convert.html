@@ -14,7 +14,18 @@
   header h1 { font-size: 22px; line-height: 1.3; }
   header p { font-size: 13.5px; opacity: .85; margin-top: 6px; }
   .wrap { max-width: 640px; margin: 0 auto; padding: 16px; }
-  .toplink { display: block; text-align: center; background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; padding: 11px; margin-bottom: 14px; color: #123c69; font-weight: 700; text-decoration: none; font-size: 14.5px; }
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .opt { display: block; background: #fff; border: 1px solid #ddd5c4; border-top: 6px solid #999; border-radius: 10px; padding: 12px; text-decoration: none; color: inherit; }
+  .opt:active { background: #fdf6ec; }
+  .opt .ic { font-size: 25px; line-height: 1; }
+  .opt .t { font-weight: 800; font-size: 15.5px; color: #123c69; margin-top: 5px; line-height: 1.25; }
+  .opt .d { font-size: 12.5px; color: #5a6a7a; margin-top: 3px; line-height: 1.35; }
+  .opt.impq { border-top-color: #e8871e; }
+  .opt.pyq { border-top-color: #123c69; }
+  .opt.c2d { border-top-color: #1e7d46; }
+  .opt.md { border-top-color: #7b3fa0; }
+  .opt.here { background: #fdf6ec; border-color: #e8871e; }
+  .opt .here-tag { display: inline-block; font-size: 11px; font-weight: 800; color: #b25f06; text-transform: uppercase; letter-spacing: .5px; margin-top: 5px; }
   .card { background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; padding: 16px 14px; margin-bottom: 12px; }
   .card h2 { font-size: 17px; color: #123c69; margin-bottom: 6px; }
   .card p { font-size: 14px; color: #44536a; line-height: 1.5; }
@@ -39,9 +50,12 @@
   <p>Turn any question paper PDF into clean text (.md). Copy it and paste it into ChatGPT, DeepSeek or any AI chat. Works on phone and PC, nothing to install.</p>
 </header>
 <div class="wrap">
-  <a class="toplink" href="index.html">‹ Back to Important Questions</a>
-  <a class="toplink" href="papers.html">Looking for Old Question Papers? Open the Papers page ›</a>
-  <a class="toplink" href="c2d.html">C2D Question Papers (MCQ) page ›</a>
+  <nav class="menu">
+  <a class="opt impq" href="index.html"><div class="ic">⭐</div><div class="t">Most Important Questions</div><div class="d">5 most repeated questions per chapter, English + Gujarati</div></a>
+  <a class="opt pyq" href="papers.html"><div class="ic">📚</div><div class="t">Old Papers (PYQ)</div><div class="d">Original GTU exam papers, Summer + Winter, as PDFs</div></a>
+  <a class="opt c2d" href="c2d.html"><div class="ic">🎓</div><div class="t">C2D Papers (MCQ)</div><div class="d">Question papers for Diploma to Degree admission</div></a>
+  <div class="opt md here"><div class="ic">🔄</div><div class="t">PDF to MD Converter</div><div class="d">Turn any PDF into text for ChatGPT / DeepSeek</div><span class="here-tag">● You are here</span></div>
+  </nav>
 
   <div class="card">
     <div class="drop" id="drop">

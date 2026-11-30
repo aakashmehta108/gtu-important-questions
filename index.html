@@ -25,7 +25,18 @@
   .notfound h2 { font-size: 17px; color: #123c69; margin-bottom: 6px; }
   .notfound p { font-size: 14px; color: #44536a; margin-bottom: 14px; }
   .wa { display: inline-block; background: #25d366; color: #fff; font-weight: 700; font-size: 16px; padding: 13px 22px; border-radius: 30px; text-decoration: none; }
-  .toplink { display: block; text-align: center; background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; padding: 11px; margin-bottom: 14px; color: #123c69; font-weight: 700; text-decoration: none; font-size: 14.5px; }
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .opt { display: block; background: #fff; border: 1px solid #ddd5c4; border-top: 6px solid #999; border-radius: 10px; padding: 12px; text-decoration: none; color: inherit; }
+  .opt:active { background: #fdf6ec; }
+  .opt .ic { font-size: 25px; line-height: 1; }
+  .opt .t { font-weight: 800; font-size: 15.5px; color: #123c69; margin-top: 5px; line-height: 1.25; }
+  .opt .d { font-size: 12.5px; color: #5a6a7a; margin-top: 3px; line-height: 1.35; }
+  .opt.impq { border-top-color: #e8871e; }
+  .opt.pyq { border-top-color: #123c69; }
+  .opt.c2d { border-top-color: #1e7d46; }
+  .opt.md { border-top-color: #7b3fa0; }
+  .opt.here { background: #fdf6ec; border-color: #e8871e; }
+  .opt .here-tag { display: inline-block; font-size: 11px; font-weight: 800; color: #b25f06; text-transform: uppercase; letter-spacing: .5px; margin-top: 5px; }
   .count { font-size: 13px; color: #5a6a7a; text-align: center; margin: 4px 0 12px; }
   footer { text-align: center; font-size: 12px; color: #8b98a5; padding: 10px 16px 26px; }
 </style>
@@ -36,10 +47,12 @@
   <p>Most repeated questions from GTU papers, 5 per chapter, English + Gujarati. Type your subject code to find your set.</p>
 </header>
 <div class="wrap">
-  <a class="toplink" href="papers.html">Looking for Old Question Papers? Open the Papers page ›</a>
-  <a class="toplink" href="c2d.html">C2D Question Papers (MCQ) for Diploma to Degree students ›</a>
-  <a class="toplink" href="convert.html">PDF to Markdown Converter: turn any paper PDF into text for ChatGPT / DeepSeek ›</a>
-  <a class="toplink" href="convert.html">New: Convert any PDF to MD text for ChatGPT, free ›</a>
+  <nav class="menu">
+  <div class="opt impq here"><div class="ic">⭐</div><div class="t">Most Important Questions</div><div class="d">5 most repeated questions per chapter, English + Gujarati</div><span class="here-tag">● You are here</span></div>
+  <a class="opt pyq" href="papers.html"><div class="ic">📚</div><div class="t">Old Papers (PYQ)</div><div class="d">Original GTU exam papers, Summer + Winter, as PDFs</div></a>
+  <a class="opt c2d" href="c2d.html"><div class="ic">🎓</div><div class="t">C2D Papers (MCQ)</div><div class="d">Question papers for Diploma to Degree admission</div></a>
+  <a class="opt md" href="convert.html"><div class="ic">🔄</div><div class="t">PDF to MD Converter</div><div class="d">Turn any PDF into text for ChatGPT / DeepSeek</div></a>
+  </nav>
   <div class="searchbox">
     <input type="text" id="q" placeholder="Enter subject code, e.g. 4360902" autocomplete="off" inputmode="text">
     <div class="hint">You can also search by subject name.</div>
@@ -66,7 +79,7 @@
       var a = document.createElement('a');
       a.className = 'card';
       a.href = REPO + s.file + '.html';
-      a.innerHTML = '<span class="open">OPEN ›</span>' +
+      a.innerHTML = '<span class="open">IMPQ ›</span>' +
         '<div class="code">' + s.code + '</div>' +
         '<div class="name">' + s.name + '</div>' +
         '<div class="group">' + s.group + '</div>';
