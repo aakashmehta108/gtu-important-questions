@@ -9,50 +9,65 @@
 <link rel="manifest" href="etcoins-manifest.json">
 <meta name="theme-color" content="#123c69">
 <style>
+  :root {
+    --ink: #0b1a2e; --navy: #123c69; --navy2: #0d2c4f; --gold: #e8871e; --gold2: #f5b942;
+    --txt: #1c2733; --mut: #5a6a7a; --line: rgba(18,60,105,.10);
+    --card-sh: 0 12px 32px rgba(11,26,46,.09), 0 2px 6px rgba(11,26,46,.05);
+    --r-lg: 20px; --r-md: 14px;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f1ea; color: #1c2733; }
-  header { background: #123c69; color: #fff; padding: 20px 16px 14px; text-align: center; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 13px; opacity: .85; margin-top: 4px; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 14px; }
-  .card { background: #fff; border: 1px solid #ddd5c4; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
-  .card h2 { font-size: 16.5px; color: #123c69; margin-bottom: 8px; }
-  label { display: block; font-size: 13px; font-weight: 600; color: #44536a; margin: 10px 0 4px; }
-  input, select, textarea { width: 100%; font-size: 15.5px; padding: 11px 12px; border: 1.5px solid #b9c4cf; border-radius: 8px; background: #fff; outline: none; }
-  input:focus, select:focus, textarea:focus { border-color: #e8871e; }
-  .btn { display: inline-block; background: #123c69; color: #fff; font-weight: 700; font-size: 15px; padding: 12px 20px; border: none; border-radius: 30px; cursor: pointer; margin-top: 12px; width: 100%; text-align: center; text-decoration: none; }
-  .btn.orange { background: #e8871e; }
-  .btn.green { background: #1e8e3e; }
-  .btn.red { background: #b3261e; }
-  .btn.small { width: auto; padding: 8px 14px; font-size: 13.5px; margin-top: 6px; }
-  .btn.ghost { background: #fff; color: #123c69; border: 1.5px solid #123c69; }
-  .btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--txt); background: #edf0f5; background-image: radial-gradient(1100px 480px at 50% -160px, #d7e4f5 0%, rgba(215,228,245,0) 70%); -webkit-font-smoothing: antialiased; }
+  header { background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 55%, #17608f 100%); color: #fff; padding: 26px 16px 22px; text-align: center; border-radius: 0 0 26px 26px; box-shadow: 0 14px 34px rgba(11,26,46,.28); position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 180px at 82% -40px, rgba(245,185,66,.28), rgba(245,185,66,0) 70%); pointer-events: none; }
+  header h1 { font-size: 25px; letter-spacing: .3px; font-weight: 800; position: relative; z-index: 1; }
+  header p { font-size: 13px; opacity: .82; margin-top: 5px; line-height: 1.5; position: relative; z-index: 1; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px 14px 6px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; margin-bottom: 14px; box-shadow: var(--card-sh); }
+  .card h2 { font-size: 17px; color: var(--navy); margin-bottom: 10px; font-weight: 800; letter-spacing: .2px; }
+  .card h2::after { content: ""; display: block; width: 36px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--gold2)); margin-top: 7px; }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: #44536a; margin: 12px 0 5px; letter-spacing: .4px; text-transform: uppercase; }
+  input, select, textarea { width: 100%; font-size: 15.5px; padding: 13px 14px; border: 1.5px solid #d3dce5; border-radius: var(--r-md); background: #f7f9fc; outline: none; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 4px rgba(232,135,30,.16); }
+  .btn { display: inline-block; background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; font-weight: 700; font-size: 15.5px; padding: 14px 20px; border: none; border-radius: var(--r-md); cursor: pointer; margin-top: 14px; width: 100%; text-align: center; text-decoration: none; box-shadow: 0 8px 20px rgba(18,60,105,.28); letter-spacing: .2px; }
+  .btn.orange { background: linear-gradient(135deg, var(--gold2) 0%, var(--gold) 100%); color: #231303; box-shadow: 0 8px 20px rgba(232,135,30,.35); }
+  .btn.green { background: linear-gradient(135deg, #27ae60, #1e8e3e); box-shadow: 0 8px 20px rgba(30,142,62,.30); }
+  .btn.red { background: linear-gradient(135deg, #d43a31, #b3261e); box-shadow: 0 8px 20px rgba(179,38,30,.28); }
+  .btn.small { width: auto; padding: 9px 16px; font-size: 13.5px; margin-top: 6px; border-radius: 11px; }
+  .btn.ghost { background: #fff; color: var(--navy); border: 1.5px solid rgba(18,60,105,.35); box-shadow: none; }
+  .btnrow { display: flex; gap: 9px; flex-wrap: wrap; }
   .btnrow .btn { flex: 1; min-width: 120px; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-  .tab { flex: 1; min-width: 58px; text-align: center; padding: 10px 4px; background: #fff; border: 1px solid #ddd5c4; border-radius: 8px; font-weight: 700; font-size: 13px; color: #44536a; cursor: pointer; }
-  .tab.on { background: #123c69; color: #fff; border-color: #123c69; }
-  .balance { text-align: center; padding: 8px 0 2px; }
-  .balance .amt { font-size: 38px; font-weight: 800; color: #123c69; }
-  .balance .lbl { font-size: 13px; color: #5a6a7a; }
-  .row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-top: 1px solid #eee6d4; gap: 8px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px; box-shadow: var(--card-sh); }
+  .tab { flex: 1; min-width: 58px; text-align: center; padding: 11px 4px; background: transparent; border: none; border-radius: 999px; font-weight: 700; font-size: 13px; color: var(--mut); cursor: pointer; }
+  .tab.on { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; box-shadow: 0 6px 16px rgba(18,60,105,.30); }
+  #appView > .card:first-child { background: linear-gradient(140deg, var(--navy2) 0%, var(--navy) 52%, #17608f 100%); border: none; color: #fff; box-shadow: 0 18px 38px rgba(11,26,46,.32); position: relative; overflow: hidden; }
+  #appView > .card:first-child::after { content: ""; position: absolute; inset: 0; background: radial-gradient(360px 170px at 88% -30px, rgba(245,185,66,.35), rgba(245,185,66,0) 70%); pointer-events: none; }
+  #appView > .card:first-child .btn.ghost { background: rgba(255,255,255,.10); color: #fff; border: 1.5px solid rgba(255,255,255,.45); position: relative; z-index: 1; }
+  .balance { text-align: center; padding: 10px 0 4px; position: relative; z-index: 1; }
+  .balance .amt { font-size: 46px; font-weight: 800; color: var(--navy); letter-spacing: .5px; line-height: 1.1; }
+  #appView > .card:first-child .balance .amt { color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.25); }
+  .balance .lbl { font-size: 13px; color: var(--mut); }
+  #appView > .card:first-child .balance .lbl { color: rgba(255,255,255,.78); }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 11px 2px; border-top: 1px solid #eef1f5; gap: 8px; }
   .row:first-of-type { border-top: none; }
   .row .t { font-size: 14.5px; font-weight: 600; }
-  .row .s { font-size: 12.5px; color: #5a6a7a; margin-top: 1px; line-height: 1.45; }
+  .row .s { font-size: 12.5px; color: var(--mut); margin-top: 1px; line-height: 1.45; }
   .amt-pos { color: #1e8e3e; font-weight: 800; white-space: nowrap; }
   .amt-neg { color: #b3261e; font-weight: 800; white-space: nowrap; }
-  .amt-neutral { color: #123c69; font-weight: 800; white-space: nowrap; }
+  .amt-neutral { color: var(--navy); font-weight: 800; white-space: nowrap; }
   .msg { font-size: 13.5px; text-align: center; min-height: 18px; margin: 8px 0; color: #37475a; }
   .err { color: #b3261e; }
   .ok { color: #1e8e3e; }
-  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #fdf3e3; color: #8a6d1e; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #fdf3e3; color: #8a6d1e; }
   .pill.done { background: #e2f2e5; color: #1e8e3e; }
   .pill.no { background: #fbe7e5; color: #b3261e; }
-  .note { font-size: 12.5px; color: #5a6a7a; line-height: 1.55; }
-  footer { text-align: center; font-size: 12px; color: #8b98a5; padding: 8px 16px 24px; }
+  .note { font-size: 12.5px; color: var(--mut); line-height: 1.55; }
+  footer { text-align: center; font-size: 12px; color: #5a6a7a; padding: 10px 16px 26px; }
   .hidden { display: none; }
-  .iconbtn { display: inline-block; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 8px; border: 1px solid #b9c4cf; background: #fff; color: #123c69; cursor: pointer; text-decoration: none; margin: 2px 2px 2px 0; }
+  .iconbtn { display: inline-block; font-size: 13px; font-weight: 700; padding: 8px 13px; border-radius: 11px; border: 1px solid #d3dce5; background: #fff; color: var(--navy); cursor: pointer; text-decoration: none; margin: 2px 2px 2px 0; transition: transform .08s ease, background .15s ease; }
+  .iconbtn:active { transform: scale(.96); }
   .iconbtn.wa { background: #e7f6ec; border-color: #1e8e3e; color: #146c2e; }
   .iconbtn.danger { background: #fbe7e5; border-color: #b3261e; color: #b3261e; }
+  :focus-visible { outline: 3px solid rgba(232,135,30,.55); outline-offset: 2px; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   .card { animation: fadeUp .35s ease both; }
   @keyframes popAmt { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
@@ -65,6 +80,7 @@
   #coinFx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
   #coinFx .fxcoin { position: absolute; bottom: 12%; font-size: 28px; animation: coinUp 1.05s ease-out forwards; }
   @keyframes coinUp { 0% { transform: translateY(0) rotate(0deg) scale(.7); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-46vh) rotate(50deg) scale(1.15); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
 </head>
 <body>
