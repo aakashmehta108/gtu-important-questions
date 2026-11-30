@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ET Manager — Electro Tutor Class Manager</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f1ea; color: #1c2733; padding-bottom: 92px; }
+  header { background: linear-gradient(135deg, #0d2a4a, #123c69 55%, #1d5a96); color: #fff; padding: 22px 16px 34px; text-align: center; border-radius: 0 0 22px 22px; }
+  header h1 { font-size: 22px; letter-spacing: .3px; }
+  header p { font-size: 13px; opacity: .85; margin-top: 5px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  .card { background: #fff; border: 1px solid #e3dcc9; border-radius: 16px; padding: 16px; margin-top: 14px; box-shadow: 0 4px 14px rgba(18,60,105,.07); }
+  .dash { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: -20px; }
+  .dash .card { margin-top: 0; text-align: center; padding: 14px 8px; }
+  .dash .num { font-size: 24px; font-weight: 800; color: #123c69; }
+  .dash .lbl { font-size: 11.5px; color: #5a6a7a; text-transform: uppercase; letter-spacing: .6px; margin-top: 3px; }
+  label { display: block; font-size: 12px; font-weight: 700; color: #44536a; text-transform: uppercase; letter-spacing: .5px; margin: 12px 0 5px; }
+  input, select, textarea { width: 100%; font-size: 16px; padding: 11px 12px; border: 1.5px solid #cfc7ae; border-radius: 10px; outline: none; background: #fff; font-family: inherit; }
+  input:focus, select:focus, textarea:focus { border-color: #e8871e; box-shadow: 0 0 0 3px rgba(232,135,30,.18); }
+  textarea { min-height: 74px; resize: vertical; }
+  button { font-family: inherit; cursor: pointer; }
+  .btn { display: inline-block; background: linear-gradient(135deg, #123c69, #1d5a96); color: #fff; border: none; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 11px; width: 100%; margin-top: 14px; min-height: 46px; }
+  .btn.gold { background: linear-gradient(135deg, #e8871e, #f5a83d); color: #23180a; }
+  .btn.small { width: auto; padding: 8px 13px; font-size: 13.5px; margin-top: 0; min-height: 38px; border-radius: 9px; }
+  .btn.ghost { background: #fff; color: #123c69; border: 1.5px solid #123c69; }
+  .btn.red { background: #fff; color: #b3261e; border: 1.5px solid #e3b3b0; }
+  .wa { display: inline-block; background: #25d366; color: #fff; font-weight: 700; font-size: 13.5px; padding: 8px 13px; border-radius: 9px; text-decoration: none; min-height: 38px; line-height: 22px; }
+  .msg { font-size: 14px; margin-top: 10px; text-align: center; min-height: 18px; }
+  .msg.ok { color: #1e7d46; } .msg.err { color: #b3261e; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #efe9da; }
+  .row:last-child { border-bottom: none; }
+  .row .grow { flex: 1; min-width: 0; }
+  .sname { font-weight: 700; font-size: 15.5px; color: #123c69; }
+  .smeta { font-size: 12.5px; color: #5a6a7a; margin-top: 2px; line-height: 1.45; }
+  .chip { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: .4px; }
+  .chip.paid { background: #e2f4e8; color: #1e7d46; }
+  .chip.pend { background: #fde8e4; color: #b3261e; }
+  .chip.batch { background: #eef3fa; color: #123c69; }
+  .seg { display: flex; border: 1.5px solid #cfc7ae; border-radius: 9px; overflow: hidden; flex-shrink: 0; }
+  .seg button { border: none; background: #fff; font-weight: 800; font-size: 14px; padding: 8px 14px; min-height: 38px; color: #5a6a7a; }
+  .seg button.onP { background: #1e7d46; color: #fff; }
+  .seg button.onA { background: #b3261e; color: #fff; }
+  .marks { width: 76px; text-align: center; flex-shrink: 0; }
+  nav.tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; width: calc(100% - 24px); max-width: 616px; background: #0d2a4a; border-radius: 30px; display: flex; padding: 6px; z-index: 20; box-shadow: 0 10px 26px rgba(13,42,74,.35); }
+  nav.tabs button { flex: 1; background: none; border: none; color: #bcd2ea; font-size: 11px; font-weight: 700; padding: 8px 2px; border-radius: 24px; min-height: 48px; line-height: 1.25; }
+  nav.tabs button.on { background: linear-gradient(135deg, #e8871e, #f5a83d); color: #23180a; }
+  nav.tabs .ic { display: block; font-size: 19px; }
+  .hidden { display: none !important; }
+  .secTitle { font-size: 16px; font-weight: 800; color: #123c69; margin-bottom: 2px; }
+  .secSub { font-size: 13px; color: #5a6a7a; }
+  .btnrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .summary .box { border-radius: 12px; padding: 12px; text-align: center; }
+  .summary .amt { font-size: 21px; font-weight: 800; }
+  .box.g { background: #e2f4e8; } .box.g .amt { color: #1e7d46; }
+  .box.r { background: #fde8e4; } .box.r .amt { color: #b3261e; }
+  .summary .lbl { font-size: 11.5px; color: #44536a; text-transform: uppercase; letter-spacing: .6px; margin-top: 2px; }
+  footer { text-align: center; font-size: 12px; color: #8b98a5; padding: 18px 16px 4px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div id="loginView">
+  <header>
+    <h1>ET Manager</h1>
+    <p>Electro Tutor class manager: students, attendance, fees, tests, homework</p>
+  </header>
+  <div class="wrap">
+    <div class="card">
+      <div class="secTitle">Admin login</div>
+      <div class="secSub">Use your ET Coins admin ID and PIN.</div>
+      <label for="loginId">Admin ID</label>
+      <input type="text" id="loginId" placeholder="e.g. admin01" autocomplete="off">
+      <label for="loginPin">PIN</label>
+      <input type="password" id="loginPin" placeholder="Your admin PIN" inputmode="numeric">
+      <button class="btn gold" id="loginBtn">Login</button>
+      <div class="msg" id="loginMsg"></div>
+    </div>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+  <header>
+    <h1>ET Manager</h1>
+    <p id="adminLine">Electro Tutor</p>
+  </header>
+  <div class="wrap">
+    <div class="dash">
+      <div class="card"><div class="num" id="dashStudents">–</div><div class="lbl">Students</div></div>
+      <div class="card"><div class="num" id="dashTarget">–</div><div class="lbl">Monthly target</div></div>
+    </div>
+
+    <section id="tab-students">
+      <div class="card">
+        <div class="secTitle" id="stuFormTitle">Add student</div>
+        <label>Student name</label>
+        <input type="text" id="fName" placeholder="Full name">
+        <label>Parent name</label>
+        <input type="text" id="fParent" placeholder="Father / mother name">
+        <label>Parent mobile (WhatsApp)</label>
+        <input type="tel" id="fParentMobile" placeholder="10-digit mobile" inputmode="numeric" maxlength="10">
+        <label>Student mobile (optional)</label>
+        <input type="tel" id="fStudentMobile" placeholder="10-digit mobile" inputmode="numeric" maxlength="10">
+        <label>Batch / class</label>
+        <input type="text" id="fBatch" placeholder="e.g. Diploma Sem 3, Std 10">
+        <label>Monthly fee (Rs)</label>
+        <input type="number" id="fFee" placeholder="e.g. 1500" inputmode="numeric">
+        <button class="btn" id="saveStudentBtn">Save student</button>
+        <button class="btn ghost hidden" id="cancelEditBtn">Cancel edit</button>
+        <div class="msg" id="stuMsg"></div>
+      </div>
+      <div class="card">
+        <div class="secTitle">Students</div>
+        <input type="text" id="stuSearch" placeholder="Search name or batch..." style="margin-top:8px;">
+        <div id="stuList"></div>
+      </div>
+    </section>
+
+    <section id="tab-attendance" class="hidden">
+      <div class="card">
+        <div class="secTitle">Attendance</div>
+        <div class="secSub">Default is Present. Tap A only for absent students, then save.</div>
+        <label>Date</label>
+        <input type="date" id="attDate">
+        <div id="attList"></div>
+        <button class="btn" id="saveAttBtn">Save attendance</button>
+        <div class="msg" id="attMsg"></div>
+        <div id="attAbsentBox"></div>
+      </div>
+    </section>
+
+    <section id="tab-fees" class="hidden">
+      <div class="card">
+        <div class="secTitle">Fees</div>
+        <label>Month</label>
+        <input type="month" id="feeMonth">
+        <div class="summary" style="margin-top:12px;">
+          <div class="box g"><div class="amt" id="feeCollected">Rs 0</div><div class="lbl">Collected</div></div>
+          <div class="box r"><div class="amt" id="feePending">Rs 0</div><div class="lbl">Pending</div></div>
+        </div>
+        <div id="feeList"></div>
+        <div class="msg" id="feeMsg"></div>
+      </div>
+    </section>
+
+    <section id="tab-tests" class="hidden">
+      <div class="card">
+        <div class="secTitle">New test</div>
+        <label>Test name</label>
+        <input type="text" id="tName" placeholder="e.g. Unit Test 1">
+        <label>Subject</label>
+        <input type="text" id="tSubject" placeholder="e.g. ECA">
+        <label>Total marks</label>
+        <input type="number" id="tTotal" placeholder="e.g. 30" inputmode="numeric">
+        <label>Date</label>
+        <input type="date" id="tDate">
+        <button class="btn" id="createTestBtn">Create test</button>
+        <div class="msg" id="testMsg"></div>
+      </div>
+      <div class="card">
+        <div class="secTitle">Tests</div>
+        <div id="testList"></div>
+      </div>
+      <div class="card hidden" id="testDetailCard">
+        <div class="secTitle" id="testDetailTitle">Marks</div>
+        <div class="secSub" id="testDetailSub"></div>
+        <div id="testMarksList"></div>
+        <button class="btn" id="saveMarksBtn">Save marks</button>
+        <div class="msg" id="marksMsg"></div>
+      </div>
+    </section>
+
+    <section id="tab-homework" class="hidden">
+      <div class="card">
+        <div class="secTitle">New homework</div>
+        <label>Homework</label>
+        <textarea id="hText" placeholder="e.g. Complete Unit 2 Q.1 to Q.5 in notebook"></textarea>
+        <label>Batch (optional, blank = all students)</label>
+        <input type="text" id="hBatch" placeholder="e.g. Diploma Sem 3">
+        <button class="btn" id="addHwBtn">Add homework</button>
+        <div class="msg" id="hwMsg"></div>
+      </div>
+      <div class="card">
+        <div class="secTitle">Homework list</div>
+        <div id="hwList"></div>
+      </div>
+    </section>
+
+    <div class="card" style="text-align:center;">
+      <button class="btn red small" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+  <footer>ET Manager, for Electro Tutor</footer>
+
+  <nav class="tabs">
+    <button data-tab="students" class="on"><span class="ic">🎓</span>Students</button>
+    <button data-tab="attendance"><span class="ic">✅</span>Attendance</button>
+    <button data-tab="fees"><span class="ic">💰</span>Fees</button>
+    <button data-tab="tests"><span class="ic">📝</span>Tests</button>
+    <button data-tab="homework"><span class="ic">📚</span>Homework</button>
+  </nav>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB2lUglPKMLamxdV2G5bnuM5un9xHNzk54",
+  authDomain: "et-coins.firebaseapp.com",
+  projectId: "et-coins",
+  storageBucket: "et-coins.firebasestorage.app",
+  messagingSenderId: "627924470957",
+  appId: "1:627924470957:web:71249493cdb08e90e28a24"
+};
+firebase.initializeApp(FIREBASE_CONFIG);
+var db = firebase.firestore();
+
+async function sha256(text) {
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+}
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function msg(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function monthStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function niceDate(ymd) { if (!ymd) return ''; var p = ymd.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function niceMonth(ym) { if (!ym) return ''; var names = ['January','February','March','April','May','June','July','August','September','October','November','December']; var p = ym.split('-'); return names[parseInt(p[1], 10) - 1] + ' ' + p[0]; }
+function waLink(mobile, text) { return 'https://wa.me/91' + mobile + '?text=' + encodeURIComponent(text); }
+
+var me = null;               // {id, name}
+var students = [];           // [{id, name, parentName, parentMobile, studentMobile, batch, monthlyFee}]
+var editingStudent = null;
+var attMarks = {};           // studentId -> 'P' | 'A'
+var feePaid = {};            // studentId -> {amount, when}
+var openTest = null;         // test doc data + id
+
+/* ---------- auth ---------- */
+async function checkAdmin(id, pinHash) {
+  if (id === 'admin') {
+    var s = await db.collection('meta').doc('settings').get();
+    return s.exists && s.data().adminPinHash === pinHash;
+  }
+  var a = await db.collection('admins').doc(id).get();
+  return a.exists && a.data().pinHash === pinHash;
+}
+async function adminName(id) {
+  if (id === 'admin') return 'Admin';
+  var a = await db.collection('admins').doc(id).get();
+  return (a.exists && a.data().name) ? a.data().name : id;
+}
+function saveSession() { try { localStorage.setItem('etmanager_session_v1', JSON.stringify({ id: me.id, pinHash: me.pinHash })); } catch (e) {} }
+function clearSession() { try { localStorage.removeItem('etmanager_session_v1'); } catch (e) {} }
+
+$('loginBtn').addEventListener('click', async function () {
+  var id = $('loginId').value.trim();
+  var pin = $('loginPin').value.trim();
+  if (!id || !pin) { msg($('loginMsg'), 'Enter admin ID and PIN.', false); return; }
+  try {
+    var h = await sha256(pin);
+    if (!(await checkAdmin(id, h))) { msg($('loginMsg'), 'Wrong ID or PIN.', false); return; }
+    me = { id: id, pinHash: h, name: await adminName(id) };
+    saveSession();
+    enterApp();
+  } catch (e) { msg($('loginMsg'), 'Login failed. Check internet and try again.', false); }
+});
+$('logoutBtn').addEventListener('click', function () { clearSession(); location.reload(); });
+
+async function restoreSession() {
+  try {
+    var raw = localStorage.getItem('etmanager_session_v1');
+    if (!raw) return;
+    var s = JSON.parse(raw);
+    if (s.id && s.pinHash && (await checkAdmin(s.id, s.pinHash))) {
+      me = { id: s.id, pinHash: s.pinHash, name: await adminName(s.id) };
+      enterApp();
+    } else { clearSession(); }
+  } catch (e) {}
+}
+
+async function enterApp() {
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('adminLine').textContent = 'Electro Tutor · ' + me.name;
+  $('attDate').value = todayStr();
+  $('feeMonth').value = monthStr();
+  $('tDate').value = todayStr();
+  await loadStudents();
+  renderAll();
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('nav.tabs button').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    ['students', 'attendance', 'fees', 'tests', 'homework'].forEach(function (t) {
+      $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab);
+    });
+    if (b.dataset.tab === 'attendance') loadAttendance();
+    if (b.dataset.tab === 'fees') loadFees();
+    if (b.dataset.tab === 'tests') loadTests();
+    if (b.dataset.tab === 'homework') loadHomework();
+  });
+});
+function renderAll() { renderStudents(); renderDash(); }
+function renderDash() {
+  $('dashStudents').textContent = students.length;
+  var target = students.reduce(function (s, x) { return s + (Number(x.monthlyFee) || 0); }, 0);
+  $('dashTarget').textContent = 'Rs ' + target.toLocaleString('en-IN');
+}
+
+/* ---------- students ---------- */
+async function loadStudents() {
+  var snap = await db.collection('mgr_students').get();
+  students = [];
+  snap.forEach(function (d) { var x = d.data(); x.id = d.id; students.push(x); });
+  students.sort(function (a, b) { return a.name.localeCompare(b.name); });
+}
+function renderStudents() {
+  var q = ($('stuSearch').value || '').toLowerCase();
+  var box = $('stuList');
+  box.innerHTML = '';
+  var list = students.filter(function (s) { return !q || s.name.toLowerCase().indexOf(q) !== -1 || (s.batch || '').toLowerCase().indexOf(q) !== -1; });
+  if (!list.length) { box.innerHTML = '<div class="smeta" style="padding-top:10px;">No students yet. Add the first student above.</div>'; return; }
+  list.forEach(function (s) {
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<div class="grow"><div class="sname">' + esc(s.name) + '</div>' +
+      '<div class="smeta">' + (s.batch ? '<span class="chip batch">' + esc(s.batch) + '</span> ' : '') +
+      'Fee Rs ' + (Number(s.monthlyFee) || 0) + '/mo<br>Parent: ' + esc(s.parentName || '-') + ' · ' + esc(s.parentMobile || '-') + '</div></div>';
+    var wa = document.createElement('a');
+    wa.className = 'wa'; wa.target = '_blank'; wa.textContent = 'WhatsApp';
+    wa.href = waLink(s.parentMobile, 'Namaste, this is Electro Tutor regarding ' + s.name + '.');
+    var ed = document.createElement('button');
+    ed.className = 'btn ghost small'; ed.textContent = 'Edit';
+    ed.addEventListener('click', function () { startEditStudent(s); });
+    var del = document.createElement('button');
+    del.className = 'btn red small'; del.textContent = 'Delete';
+    del.addEventListener('click', async function () {
+      if (!confirm('Delete ' + s.name + ' from the register?')) return;
+      await db.collection('mgr_students').doc(s.id).delete();
+      await loadStudents(); renderAll();
+    });
+    row.appendChild(wa); row.appendChild(ed); row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+$('stuSearch').addEventListener('input', renderStudents);
+
+function startEditStudent(s) {
+  editingStudent = s.id;
+  $('stuFormTitle').textContent = 'Edit student';
+  $('fName').value = s.name || ''; $('fParent').value = s.parentName || '';
+  $('fParentMobile').value = s.parentMobile || ''; $('fStudentMobile').value = s.studentMobile || '';
+  $('fBatch').value = s.batch || ''; $('fFee').value = s.monthlyFee || '';
+  $('cancelEditBtn').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('cancelEditBtn').addEventListener('click', function () {
+  editingStudent = null; $('stuFormTitle').textContent = 'Add student';
+  ['fName','fParent','fParentMobile','fStudentMobile','fBatch','fFee'].forEach(function (i) { $(i).value = ''; });
+  $('cancelEditBtn').classList.add('hidden');
+});
+$('saveStudentBtn').addEventListener('click', async function () {
+  var data = {
+    name: $('fName').value.trim(),
+    parentName: $('fParent').value.trim(),
+    parentMobile: $('fParentMobile').value.trim(),
+    studentMobile: $('fStudentMobile').value.trim(),
+    batch: $('fBatch').value.trim(),
+    monthlyFee: Number($('fFee').value) || 0
+  };
+  if (!data.name) { msg($('stuMsg'), 'Student name is required.', false); return; }
+  if (!/^\d{10}$/.test(data.parentMobile)) { msg($('stuMsg'), 'Parent mobile must be 10 digits.', false); return; }
+  if (data.studentMobile && !/^\d{10}$/.test(data.studentMobile)) { msg($('stuMsg'), 'Student mobile must be 10 digits.', false); return; }
+  try {
+    if (editingStudent) { await db.collection('mgr_students').doc(editingStudent).set(data, { merge: true }); }
+    else { data.createdAt = new Date().toISOString(); await db.collection('mgr_students').add(data); }
+    msg($('stuMsg'), 'Saved.', true);
+    $('cancelEditBtn').click();
+    await loadStudents(); renderAll();
+  } catch (e) { msg($('stuMsg'), 'Could not save. Check internet.', false); }
+});
+
+/* ---------- attendance ---------- */
+$('attDate').addEventListener('change', loadAttendance);
+async function loadAttendance() {
+  var date = $('attDate').value || todayStr();
+  attMarks = {};
+  students.forEach(function (s) { attMarks[s.id] = 'P'; });
+  try {
+    var doc = await db.collection('mgr_attendance').doc(date).get();
+    if (doc.exists && doc.data().marks) { attMarks = doc.data().marks; }
+  } catch (e) {}
+  renderAttendance();
+  renderAbsentBox();
+}
+function renderAttendance() {
+  var box = $('attList');
+  box.innerHTML = '';
+  if (!students.length) { box.innerHTML = '<div class="smeta" style="padding-top:10px;">No students in the register yet.</div>'; return; }
+  students.forEach(function (s) {
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<div class="grow"><div class="sname">' + esc(s.name) + '</div><div class="smeta">' + esc(s.batch || '') + '</div></div>';
+    var seg = document.createElement('div');
+    seg.className = 'seg';
+    var bp = document.createElement('button'); bp.textContent = 'P';
+    var ba = document.createElement('button'); ba.textContent = 'A';
+    function paint() { bp.className = attMarks[s.id] === 'P' ? 'onP' : ''; ba.className = attMarks[s.id] === 'A' ? 'onA' : ''; }
+    bp.addEventListener('click', function () { attMarks[s.id] = 'P'; paint(); });
+    ba.addEventListener('click', function () { attMarks[s.id] = 'A'; paint(); });
+    paint();
+    seg.appendChild(bp); seg.appendChild(ba);
+    row.appendChild(seg);
+    box.appendChild(row);
+  });
+}
+function renderAbsentBox() {
+  var date = $('attDate').value || todayStr();
+  var absent = students.filter(function (s) { return attMarks[s.id] === 'A'; });
+  var box = $('attAbsentBox');
+  if (!absent.length) { box.innerHTML = ''; return; }
+  var html = '<div style="margin-top:14px;"><div class="secTitle" style="font-size:14.5px;">Absent today: ' + absent.length + '</div>';
+  absent.forEach(function (s) {
+    html += '<div class="row"><div class="grow"><div class="sname">' + esc(s.name) + '</div><div class="smeta">Parent: ' + esc(s.parentMobile || '-') + '</div></div>' +
+      '<a class="wa" target="_blank" href="' + waLink(s.parentMobile, 'Namaste, ' + s.name + ' was absent in today\'s class (' + niceDate(date) + ') at Electro Tutor. Please ensure regular attendance.') + '">Send absent msg</a></div>';
+  });
+  box.innerHTML = html + '</div>';
+}
+$('saveAttBtn').addEventListener('click', async function () {
+  var date = $('attDate').value || todayStr();
+  try {
+    await db.collection('mgr_attendance').doc(date).set({ date: date, marks: attMarks, ts: new Date().toISOString() });
+    msg($('attMsg'), 'Attendance saved for ' + niceDate(date) + '.', true);
+    renderAbsentBox();
+  } catch (e) { msg($('attMsg'), 'Could not save. Check internet.', false); }
+});
+
+/* ---------- fees ---------- */
+$('feeMonth').addEventListener('change', loadFees);
+async function loadFees() {
+  var ym = $('feeMonth').value || monthStr();
+  feePaid = {};
+  try {
+    var doc = await db.collection('mgr_fees').doc(ym).get();
+    if (doc.exists && doc.data().paid) { feePaid = doc.data().paid; }
+  } catch (e) {}
+  renderFees();
+}
+function renderFees() {
+  var ym = $('feeMonth').value || monthStr();
+  var collected = 0, pending = 0;
+  students.forEach(function (s) {
+    if (feePaid[s.id]) { collected += Number(feePaid[s.id].amount) || 0; }
+    else { pending += Number(s.monthlyFee) || 0; }
+  });
+  $('feeCollected').textContent = 'Rs ' + collected.toLocaleString('en-IN');
+  $('feePending').textContent = 'Rs ' + pending.toLocaleString('en-IN');
+  var box = $('feeList');
+  box.innerHTML = '';
+  if (!students.length) { box.innerHTML = '<div class="smeta" style="padding-top:10px;">No students in the register yet.</div>'; return; }
+  students.forEach(function (s) {
+    var paid = !!feePaid[s.id];
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<div class="grow"><div class="sname">' + esc(s.name) + '</div><div class="smeta">Fee Rs ' + (Number(s.monthlyFee) || 0) + ' · ' +
+      (paid ? '<span class="chip paid">Paid</span>' : '<span class="chip pend">Pending</span>') + '</div></div>';
+    var toggle = document.createElement('button');
+    toggle.className = 'btn small ' + (paid ? 'ghost' : '');
+    toggle.textContent = paid ? 'Undo' : 'Mark paid';
+    toggle.addEventListener('click', async function () {
+      var ym2 = $('feeMonth').value || monthStr();
+      if (feePaid[s.id]) { delete feePaid[s.id]; }
+      else { feePaid[s.id] = { amount: Number(s.monthlyFee) || 0, when: new Date().toISOString() }; }
+      try {
+        await db.collection('mgr_fees').doc(ym2).set({ month: ym2, paid: feePaid });
+        renderFees();
+      } catch (e) { msg($('feeMsg'), 'Could not save. Check internet.', false); }
+    });
+    var wa = document.createElement('a');
+    wa.className = 'wa'; wa.target = '_blank';
+    if (paid) {
+      wa.textContent = 'Receipt';
+      wa.href = waLink(s.parentMobile, 'Fee received. Thank you. ' + s.name + ', ' + niceMonth(ym) + ' fee of Rs ' + (Number(s.monthlyFee) || 0) + ' received at Electro Tutor.');
+    } else {
+      wa.textContent = 'Reminder';
+      wa.href = waLink(s.parentMobile, 'Gentle reminder: ' + s.name + '\'s ' + niceMonth(ym) + ' fee of Rs ' + (Number(s.monthlyFee) || 0) + ' is pending at Electro Tutor. Please pay at the earliest.');
+    }
+    row.appendChild(toggle); row.appendChild(wa);
+    box.appendChild(row);
+  });
+}
+
+/* ---------- tests ---------- */
+$('createTestBtn').addEventListener('click', async function () {
+  var data = { name: $('tName').value.trim(), subject: $('tSubject').value.trim(), total: Number($('tTotal').value) || 0, date: $('tDate').value || todayStr(), marks: {}, ts: new Date().toISOString() };
+  if (!data.name || !data.total) { msg($('testMsg'), 'Test name and total marks are required.', false); return; }
+  try {
+    await db.collection('mgr_tests').add(data);
+    msg($('testMsg'), 'Test created. Open it below to enter marks.', true);
+    $('tName').value = ''; $('tSubject').value = ''; $('tTotal').value = '';
+    loadTests();
+  } catch (e) { msg($('testMsg'), 'Could not create. Check internet.', false); }
+});
+async function loadTests() {
+  var snap = await db.collection('mgr_tests').get();
+  var tests = [];
+  snap.forEach(function (d) { var x = d.data(); x.id = d.id; tests.push(x); });
+  tests.sort(function (a, b) { return (b.ts || '').localeCompare(a.ts || ''); });
+  var box = $('testList');
+  box.innerHTML = '';
+  if (!tests.length) { box.innerHTML = '<div class="smeta" style="padding-top:10px;">No tests yet.</div>'; return; }
+  tests.forEach(function (t) {
+    var row = document.createElement('div');
+    row.className = 'row';
+    var done = t.marks ? Object.keys(t.marks).length : 0;
+    row.innerHTML = '<div class="grow"><div class="sname">' + esc(t.name) + '</div><div class="smeta">' + esc(t.subject || '') + ' · Out of ' + t.total + ' · ' + niceDate(t.date) + ' · Marks entered: ' + done + '/' + students.length + '</div></div>';
+    var open = document.createElement('button');
+    open.className = 'btn small'; open.textContent = 'Enter marks';
+    open.addEventListener('click', function () { openTestDetail(t); });
+    var del = document.createElement('button');
+    del.className = 'btn red small'; del.textContent = 'Delete';
+    del.addEventListener('click', async function () {
+      if (!confirm('Delete test ' + t.name + '?')) return;
+      await db.collection('mgr_tests').doc(t.id).delete();
+      $('testDetailCard').classList.add('hidden');
+      loadTests();
+    });
+    row.appendChild(open); row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+function openTestDetail(t) {
+  openTest = t;
+  $('testDetailCard').classList.remove('hidden');
+  $('testDetailTitle').textContent = t.name;
+  $('testDetailSub').textContent = (t.subject || '') + ' · Out of ' + t.total + ' · ' + niceDate(t.date);
+  var box = $('testMarksList');
+  box.innerHTML = '';
+  students.forEach(function (s) {
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<div class="grow"><div class="sname">' + esc(s.name) + '</div></div>';
+    var inp = document.createElement('input');
+    inp.type = 'number'; inp.className = 'marks'; inp.placeholder = '-'; inp.inputMode = 'numeric';
+    inp.value = (t.marks && t.marks[s.id] != null) ? t.marks[s.id] : '';
+    inp.dataset.sid = s.id;
+    var wa = document.createElement('a');
+    wa.className = 'wa'; wa.target = '_blank'; wa.textContent = 'Send';
+    wa.addEventListener('click', function () {
+      var v = inp.value.trim();
+      if (v === '') { alert('Enter marks first.'); return false; }
+      wa.href = waLink(s.parentMobile, s.name + ' scored ' + v + ' out of ' + t.total + ' in ' + t.name + (t.subject ? ' (' + t.subject + ')' : '') + ' at Electro Tutor.');
+    });
+    row.appendChild(inp); row.appendChild(wa);
+    box.appendChild(row);
+  });
+  $('testDetailCard').scrollIntoView({ behavior: 'smooth' });
+}
+$('saveMarksBtn').addEventListener('click', async function () {
+  if (!openTest) return;
+  var marks = {};
+  document.querySelectorAll('#testMarksList input.marks').forEach(function (inp) {
+    if (inp.value.trim() !== '') { marks[inp.dataset.sid] = Number(inp.value); }
+  });
+  try {
+    await db.collection('mgr_tests').doc(openTest.id).set({ marks: marks }, { merge: true });
+    openTest.marks = marks;
+    msg($('marksMsg'), 'Marks saved.', true);
+    loadTests();
+  } catch (e) { msg($('marksMsg'), 'Could not save. Check internet.', false); }
+});
+
+/* ---------- homework ---------- */
+$('addHwBtn').addEventListener('click', async function () {
+  var text = $('hText').value.trim();
+  if (!text) { msg($('hwMsg'), 'Write the homework first.', false); return; }
+  try {
+    await db.collection('mgr_homework').add({ text: text, batch: $('hBatch').value.trim(), date: todayStr(), ts: new Date().toISOString() });
+    msg($('hwMsg'), 'Homework added.', true);
+    $('hText').value = ''; $('hBatch').value = '';
+    loadHomework();
+  } catch (e) { msg($('hwMsg'), 'Could not add. Check internet.', false); }
+});
+async function loadHomework() {
+  var snap = await db.collection('mgr_homework').get();
+  var items = [];
+  snap.forEach(function (d) { var x = d.data(); x.id = d.id; items.push(x); });
+  items.sort(function (a, b) { return (b.ts || '').localeCompare(a.ts || ''); });
+  var box = $('hwList');
+  box.innerHTML = '';
+  if (!items.length) { box.innerHTML = '<div class="smeta" style="padding-top:10px;">No homework yet.</div>'; return; }
+  items.forEach(function (h) {
+    var card = document.createElement('div');
+    card.style.borderBottom = '1px solid #efe9da';
+    card.style.padding = '11px 0';
+    var targets = students.filter(function (s) { return !h.batch || (s.batch || '').toLowerCase() === h.batch.toLowerCase(); });
+    var html = '<div class="sname" style="font-size:14.5px;">' + esc(h.text) + '</div><div class="smeta">' + niceDate(h.date) + (h.batch ? ' · Batch: ' + esc(h.batch) : ' · All students') + ' · Send to ' + targets.length + ' parents:</div><div class="btnrow">';
+    targets.forEach(function (s) {
+      html += '<a class="wa" target="_blank" href="' + waLink(s.parentMobile, 'Homework for ' + s.name + ': ' + h.text + ' - Electro Tutor') + '">' + esc(s.name.split(' ')[0]) + '</a>';
+    });
+    html += '</div>';
+    card.innerHTML = html;
+    var del = document.createElement('button');
+    del.className = 'btn red small'; del.textContent = 'Delete'; del.style.marginTop = '8px';
+    del.addEventListener('click', async function () {
+      if (!confirm('Delete this homework?')) return;
+      await db.collection('mgr_homework').doc(h.id).delete();
+      loadHomework();
+    });
+    card.appendChild(del);
+    box.appendChild(card);
+  });
+}
+
+restoreSession();
+</script>
+</body>
+</html>
