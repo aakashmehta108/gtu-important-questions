@@ -237,6 +237,9 @@ async function seed() {
 <script>
 /* ================= APP ================= */
 var me = null;         // { id, role, name }
+var SESSION_KEY = 'etcoins_session_v1';
+function saveSession(pinHash) { try { localStorage.setItem(SESSION_KEY, JSON.stringify({ id: me.id, role: me.role, name: me.name, pinHash: pinHash })); } catch (e) {} }
+function clearSession() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
 var cache = { students: [], tasks: [], rewards: [], subs: [], reds: [], ledger: [], logins: [], presence: [] };
 var editingStudent = null, editingTask = null, editingReward = null;
 var waPins = {};       // pins set/reset this admin session, for WhatsApp messages
@@ -432,6 +435,7 @@ $('loginBtn').addEventListener('click', async function () {
       }
       me = { id: id, role: 'student', name: st.name };
     }
+    saveSession(hash);
     $('loginView').classList.add('hidden');
     $('appView').classList.remove('hidden');
     $('whoLine').textContent = me.role === 'admin' ? 'Teacher account (' + me.id + ')' : me.name + ' (' + me.id + ')';
@@ -447,7 +451,41 @@ $('loginBtn').addEventListener('click', async function () {
     setMsg($('loginMsg'), 'Something went wrong. Check internet and try again.', false);
   }
 });
-$('logoutBtn').addEventListener('click', function () { location.reload(); });
+$('logoutBtn').addEventListener('click', function () { clearSession(); location.reload(); });
+
+/* ---------- Session restore (stay logged in on refresh) ---------- */
+async function restoreSession() {
+  var raw;
+  try { raw = localStorage.getItem(SESSION_KEY); } catch (e) { return; }
+  if (!raw) return;
+  var s;
+  try { s = JSON.parse(raw); } catch (e) { return; }
+  if (!s || !s.id || !s.pinHash) return;
+  try {
+    await seed();
+    if (s.role === 'admin') {
+      var settings = await Store.get('meta', 'settings');
+      var adminDoc = await Store.get('admins', s.id);
+      var okLegacy = s.id === DEFAULT_ADMIN_ID && settings && settings.adminPinHash === s.pinHash;
+      var okMulti = adminDoc && adminDoc.pinHash === s.pinHash;
+      if (!okLegacy && !okMulti) { clearSession(); return; }
+      me = { id: s.id, role: 'admin', name: 'Teacher' };
+    } else {
+      var st = await Store.get('students', s.id);
+      if (!st || st.pinHash !== s.pinHash) { clearSession(); return; }
+      me = { id: s.id, role: 'student', name: st.name };
+    }
+    $('loginView').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+    $('whoLine').textContent = me.role === 'admin' ? 'Teacher account (' + me.id + ')' : me.name + ' (' + me.id + ')';
+    heartbeat();
+    setInterval(heartbeat, 45000);
+    buildTabs();
+    await refreshAll();
+    showTab(me.role === 'admin' ? 'admin' : 'tasks');
+  } catch (e) { /* stay on the login screen */ }
+}
+restoreSession();
 
 /* ---------- Tabs ---------- */
 function buildTabs() {
@@ -757,6 +795,7 @@ function renderProfile() {
     var doc = await Store.get('students', me.id);
     if (!doc || doc.pinHash !== await sha256(cur)) { buzzSound(); appMsg('Current PIN is wrong.', false); return; }
     await Store.set('students', me.id, { name: doc.name, pinHash: await sha256(nw), balance: doc.balance, firstLoginDone: doc.firstLoginDone, createdAt: doc.createdAt || '' });
+    saveSession(await sha256(nw));
     $('curPin').value = ''; $('newPin').value = '';
     appMsg('PIN changed. Use the new PIN from your next login.', true);
   });
@@ -997,6 +1036,7 @@ function renderAdmin() {
       if (!ad) { appMsg('Admin record not found.', false); return; }
       await Store.set('admins', me.id, { pinHash: hash });
     }
+    saveSession(hash);
     $('myNewPin').value = '';
     appMsg('Your admin PIN is changed. Use it from your next login.', true);
   });
