@@ -64,6 +64,12 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | 4350901 | Switchgear and Protection | [Open questions](subjects/4350901-switchgear-and-protection.md) |
 | 4350907 | Electrical Traction & Control | [Open questions](subjects/4350907-electric-traction-and-control.md) |
 
+## Diploma Semester 5, Information Technology
+
+| Subject Code | Subject | Question Set |
+|---|---|---|
+| 4351601 | Foundation of AI and ML | [Open questions](subjects/4351601-foundation-of-ai-and-ml.md) |
+
 ## Diploma Semester 6, Electrical Engineering
 
 | Subject Code | Subject | Question Set |
