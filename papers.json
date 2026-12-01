@@ -6501,5 +6501,18 @@
    "S2024",
    "W2023"
   ]
+ },
+ {
+  "code": "4351603",
+  "name": "Advanced Java Programming",
+  "stream": "DI",
+  "sessions": [
+   "S2026",
+   "W2025",
+   "S2025",
+   "W2024",
+   "S2024",
+   "W2023"
+  ]
  }
 ]

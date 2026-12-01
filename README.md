@@ -69,6 +69,7 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | Subject Code | Subject | Question Set |
 |---|---|---|
 | 4351601 | Foundation of AI and ML | [Open questions](subjects/4351601-foundation-of-ai-and-ml.md) |
+| 4351603 | Advanced Java Programming | [Open questions](subjects/4351603-advanced-java-programming.md) |
 
 ## Diploma Semester 6, Electrical Engineering
 
