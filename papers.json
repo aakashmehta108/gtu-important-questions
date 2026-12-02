@@ -1,6518 +1,6531 @@
 [
- {
-  "code": "110001",
-  "name": "Chemistry",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110002",
-  "name": "Communication Skills",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110003",
-  "name": "Computer Programming and Utilization",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110004",
-  "name": "Elements of Civil Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110005",
-  "name": "Elements of Electrical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110006",
-  "name": "Elements of Mechanical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110007",
-  "name": "Environmental Studies",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110010",
-  "name": "Mechanics of Solids",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110011",
-  "name": "Physics",
-  "stream": "BE",
-  "sessions": [
-   "W2022",
-   "S2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110013",
-  "name": "Engineering Graphics",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110014",
-  "name": "Calculus",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "110015",
-  "name": "Vector Calculus and Linear Algebra",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "130002",
-  "name": "Advanced Engineering Mathematics",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "130701",
-  "name": "Digital Logic Design",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "130702",
-  "name": "Data and File Structures",
-  "stream": "BE",
-  "sessions": [
-   "W2022",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "130704",
-  "name": "Computer Organization and Architecture",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "130901",
-  "name": "Circuits and Networks",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "130902",
-  "name": "Analog and Digital Electronics",
-  "stream": "BE",
-  "sessions": [
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "130903",
-  "name": "Electrical and Electronics Measuring Instruments",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "130904",
-  "name": "Electrical Machines-I",
-  "stream": "BE",
-  "sessions": [
-   "W2018"
-  ]
- },
- {
-  "code": "131101",
-  "name": "Basic Electronics",
-  "stream": "BE",
-  "sessions": [
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "140001",
-  "name": "Mathematics-IV",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "140002",
-  "name": "Management-I",
-  "stream": "BE",
-  "sessions": [
-   "W2022",
-   "S2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "140701",
-  "name": "Microprocessor And Interfacing",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "140702",
-  "name": "Operating System",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "140703",
-  "name": "Object Oriented Analysis Design And Uml",
-  "stream": "BE",
-  "sessions": [
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "140704",
-  "name": "Object Oriented Concepts And Programming",
-  "stream": "BE",
-  "sessions": [
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "140705",
-  "name": "Object Oriented Programming with C++",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "140902",
-  "name": "Electrical Power",
-  "stream": "BE",
-  "sessions": [
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "140904",
-  "name": "Energy Systems",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2018"
-  ]
- },
- {
-  "code": "141701",
-  "name": "Control Theory",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "150001",
-  "name": "Management - II",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150701",
-  "name": "Advance Processors",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150702",
-  "name": "Computer Network",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150703",
-  "name": "Design and Analysis of Algorithms",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150704",
-  "name": "Object Oriented Programming With Java",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "S2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150706",
-  "name": "Visual Basic Applications and Programming",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150901",
-  "name": "Electrical Machine - II",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150902",
-  "name": "Power System Analysis and Simulation",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150903",
-  "name": "Power Electronics - I",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150904",
-  "name": "Elements of Electrical Design",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150905",
-  "name": "Switchgear",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "150906",
-  "name": "Electrical Power Utilization And Traction",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160701",
-  "name": "Software Engineering",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "160702",
-  "name": "Information Security",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160703",
-  "name": "Computer Graphics",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160704",
-  "name": "Theory Of Computation",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160705",
-  "name": "Web Application Development",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160706",
-  "name": "System Programming",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160901",
-  "name": "Electrical Machines - III",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "160902",
-  "name": "Power Electronics - II",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160903",
-  "name": "Microcontroller",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160904",
-  "name": "High Voltage Engineering",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160905",
-  "name": "Electrical and ElectronicMeasurement",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "160906",
-  "name": "Theory of Electromagnetics",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "170701",
-  "name": "Compiler Design",
-  "stream": "BE",
-  "sessions": [
-   "S2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "170703",
-  "name": "Advance Java Technology",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "170704",
-  "name": "Advance Computing",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "170707",
-  "name": "Advance .Net Technology",
-  "stream": "BE",
-  "sessions": [
-   "S2025",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "170708",
-  "name": "Web Data Management",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "170901",
-  "name": "Inter Connected Power System",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "170902",
-  "name": "Electrical Machine Design-I",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "170903",
-  "name": "Power System Protection",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "170904",
-  "name": "Industrial Instrumentation",
-  "stream": "BE",
-  "sessions": [
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "170905",
-  "name": "Advanced Power System - I",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "170906",
-  "name": "Advanced Power Electronics - I",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "180701",
-  "name": "Distributed Systems",
-  "stream": "BE",
-  "sessions": [
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "180702",
-  "name": "Parallel Processing",
-  "stream": "BE",
-  "sessions": [
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "180703",
-  "name": "Artificial Intelligence",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "180704",
-  "name": "Advance Computer Networks",
-  "stream": "BE",
-  "sessions": [
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "180708",
-  "name": "Android Programming",
-  "stream": "BE",
-  "sessions": [
-   "S2021",
-   "W2020",
-   "S2018"
-  ]
- },
- {
-  "code": "180901",
-  "name": "Commissioning of Electrical Equipments",
-  "stream": "BE",
-  "sessions": [
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "180902",
-  "name": "Electrical Power Utilization",
-  "stream": "BE",
-  "sessions": [
-   "S2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "180903",
-  "name": "Power System Practice and Design",
-  "stream": "BE",
-  "sessions": [
-   "S2021",
-   "W2020",
-   "S2019",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "180904",
-  "name": "Electrical Machine Design II",
-  "stream": "BE",
-  "sessions": [
-   "S2021",
-   "W2020",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "180906",
-  "name": "Advanced Power System -II",
-  "stream": "BE",
-  "sessions": [
-   "W2020",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "180907",
-  "name": "Advanced Power Electronics -II",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "181605",
-  "name": "Service Oriented Computing",
-  "stream": "BE",
-  "sessions": [
-   "S2018"
-  ]
- },
- {
-  "code": "1990001",
-  "name": "Contributor Personality Development",
-  "stream": "BE",
-  "sessions": [
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "1990001",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "S2019"
-  ]
- },
- {
-  "code": "1990002",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "2110002",
-  "name": "Communication Skills",
-  "stream": "BE",
-  "sessions": [
-   "W2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2110003",
-  "name": "Computer Programming And Utilization",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2110005",
-  "name": "Elements of Electrical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2110006",
-  "name": "Elements of Mechanical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "W2022",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2110007",
-  "name": "Environmental Studies",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2110011",
-  "name": "Physics",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "W2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2110013",
-  "name": "Engineering Graphics",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2110014",
-  "name": "Calculus",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "W2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2110015",
-  "name": "Vector Calculus And Linear Algebra",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "W2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2110016",
-  "name": "Basic Electronics",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2130002",
-  "name": "Advance Engineering Mathematics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2130004",
-  "name": "Engineering Economics and Management",
-  "stream": "BE",
-  "sessions": [
-   "W2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2130702",
-  "name": "Data structures",
-  "stream": "BE",
-  "sessions": [
-   "W2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2130703",
-  "name": "Database Management Systems",
-  "stream": "BE",
-  "sessions": [
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2130901",
-  "name": "Circuits and Networks",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2130902",
-  "name": "Analog Electronics",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2130903",
-  "name": "Electrical Measurement and Measuring Instruments",
-  "stream": "BE",
-  "sessions": [
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2130904",
-  "name": "DC Machines and Transformer",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2131004",
-  "name": "Digital Electronics",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2140702",
-  "name": "Operating System",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "2140705",
-  "name": "Object Oriented Programming With C++",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2140706",
-  "name": "Numerical and Statistical Methods for Computer Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2140707",
-  "name": "Computer Organization",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2140709",
-  "name": "Computer Networks",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2140906",
-  "name": "AC Machines",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2140907",
-  "name": "Applied Thermal and Hydraulic Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2140908",
-  "name": "Electrical Power Generation",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2140909",
-  "name": "Field Theory",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "2140910",
-  "name": "Digital Electronics",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2141005",
-  "name": "Signals and Systems",
-  "stream": "BE",
-  "sessions": [
-   "S2025",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2150003",
-  "name": "Institute Elective - Diaster Management",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2150703",
-  "name": "Analysis and Design of Algorithms",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2150704",
-  "name": "Object Oriented Programming using JAVA",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2150707",
-  "name": "Microprocessor and Interfacing",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2150708",
-  "name": "System Programming",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2150903",
-  "name": "Power Electronics – I",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "2150904",
-  "name": "Elements of Electrical Design",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2150907",
-  "name": "Microprocessor and Microcontroller Architecture & Interfacing",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2150908",
-  "name": "Electrical Power System – I",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2150909",
-  "name": "Control System Engineering",
-  "stream": "BE",
-  "sessions": [
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160701",
-  "name": "Software Engineering",
-  "stream": "BE",
-  "sessions": [
-   "W2025",
-   "S2025",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160703",
-  "name": "Computer Graphics",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160704",
-  "name": "Theory of Computation",
-  "stream": "BE",
-  "sessions": [
-   "S2025",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160707",
-  "name": "Advanced Java",
-  "stream": "BE",
-  "sessions": [
-   "W2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160708",
-  "name": "Web Technology",
-  "stream": "BE",
-  "sessions": [
-   "W2025",
-   "S2025",
-   "S2024",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160709",
-  "name": "Embedded & VLSI Design",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160710",
-  "name": "Distributed operating system",
-  "stream": "BE",
-  "sessions": [
-   "W2025",
-   "S2024",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160711",
-  "name": ".Net Technology",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160902",
-  "name": "Power Electronics – II",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160904",
-  "name": "High Voltage Engineering",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160907",
-  "name": "Utilization of Electrical Energy and Traction",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160908",
-  "name": "Electrical Power system – II",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160909",
-  "name": "Advance Microcontrollers",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160911",
-  "name": "Computer Aided Analysis and Design for Electrical Engg.",
-  "stream": "BE",
-  "sessions": [
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160912",
-  "name": "Design of DC Machines and Transformer",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2160913",
-  "name": "Control of Electrical Drives",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170701",
-  "name": "Compiler Design",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170709",
-  "name": "Information and Network Security",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170710",
-  "name": "Mobile Computing and Wireless Communication",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170712",
-  "name": "Image Processing",
-  "stream": "BE",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170713",
-  "name": "Service Oriented Computing",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170714",
-  "name": "Distributed DBMS",
-  "stream": "BE",
-  "sessions": [
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170715",
-  "name": "Data Mining and Business Intelligence",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170901",
-  "name": "Interconnected Power System",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170906",
-  "name": "Advanced Power Electronics",
-  "stream": "BE",
-  "sessions": [
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170908",
-  "name": "Switch Gear and Protection",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170913",
-  "name": "Industrial Instrumentation",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2170914",
-  "name": "Digital Signal Processing",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180703",
-  "name": "Artificial Intelligence",
-  "stream": "BE",
-  "sessions": [
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180709",
-  "name": "IOT and Applications",
-  "stream": "BE",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180710",
-  "name": "Big Data Analytics",
-  "stream": "BE",
-  "sessions": [
-   "S2022",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180711",
-  "name": "Python Programming",
-  "stream": "BE",
-  "sessions": [
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180712",
-  "name": "Cloud Infrastructure and Services",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180713",
-  "name": "Web data Management",
-  "stream": "BE",
-  "sessions": [
-   "W2022",
-   "S2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180714",
-  "name": "iOS Programming",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180715",
-  "name": "Android Programming",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180901",
-  "name": "Testing and Commissioning of Electrical Equipments",
-  "stream": "BE",
-  "sessions": [
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180903",
-  "name": "Power System Planning and Design",
-  "stream": "BE",
-  "sessions": [
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180909",
-  "name": "Power System Operation and Control",
-  "stream": "BE",
-  "sessions": [
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180910",
-  "name": "Energy Conservation and Audit",
-  "stream": "BE",
-  "sessions": [
-   "W2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180911",
-  "name": "Power Quality and Management",
-  "stream": "BE",
-  "sessions": [
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2180912",
-  "name": "Condition Monitoring",
-  "stream": "BE",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "2180913",
-  "name": "Advanced Control Systems",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2350701",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2021",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2350702",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2350703",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2350704",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2021",
-   "W2017"
-  ]
- },
- {
-  "code": "2360701",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2022",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2360702",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2360703",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2022",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "2360705",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2017"
-  ]
- },
- {
-  "code": "2360707",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2022",
-   "S2018"
-  ]
- },
- {
-  "code": "2990001",
-  "name": "Contributor Personality Development",
-  "stream": "BE",
-  "sessions": [
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "310002",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2021",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "310023",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2023",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "310029",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "310030",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2023",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "310031",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2018"
-  ]
- },
- {
-  "code": "310034",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2024",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "310036",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3110001",
-  "name": "Chemistry",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018"
-  ]
- },
- {
-  "code": "3110002",
-  "name": "English",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018"
-  ]
- },
- {
-  "code": "3110003",
-  "name": "Programming for Problem Solving",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018"
-  ]
- },
- {
-  "code": "3110005",
-  "name": "Basic Electrical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018"
-  ]
- },
- {
-  "code": "3110006",
-  "name": "Basic Mechanical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018"
-  ]
- },
- {
-  "code": "3110007",
-  "name": "Environmental Sciences",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "S2020",
-   "W2019",
-   "S2019"
-  ]
- },
- {
-  "code": "3110013",
-  "name": "Engineering Graphics & Design",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018"
-  ]
- },
- {
-  "code": "3110014",
-  "name": "Mathematics - 1",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018"
-  ]
- },
- {
-  "code": "3110015",
-  "name": "Mathematics - 2",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019"
-  ]
- },
- {
-  "code": "3110016",
-  "name": "Basic Electronics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2019",
-   "S2019",
-   "W2018"
-  ]
- },
- {
-  "code": "3110018",
-  "name": "Physics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018"
-  ]
- },
- {
-  "code": "3130004",
-  "name": "Effective Technical Communication",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019"
-  ]
- },
- {
-  "code": "3130006",
-  "name": "Probability and Statistics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019"
-  ]
- },
- {
-  "code": "3130007",
-  "name": "Indian Constitution",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019"
-  ]
- },
- {
-  "code": "3130702",
-  "name": "Data Structures",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019"
-  ]
- },
- {
-  "code": "3130703",
-  "name": "Database Management Systems",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019"
-  ]
- },
- {
-  "code": "3130704",
-  "name": "Digital Fundamentals",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019"
-  ]
- },
- {
-  "code": "3130905",
-  "name": "Control System Theory",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019"
-  ]
- },
- {
-  "code": "3130906",
-  "name": "Electrical Circuit Analysis",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019"
-  ]
- },
- {
-  "code": "3130907",
-  "name": "Analog & Digital Electronics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3130908",
-  "name": "Applied Mathematics for Electrical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019"
-  ]
- },
- {
-  "code": "3140702",
-  "name": "Operating System",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3140705",
-  "name": "Object Oriented Programming -I",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020"
-  ]
- },
- {
-  "code": "3140707",
-  "name": "Computer Organization & Architecture",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020"
-  ]
- },
- {
-  "code": "3140708",
-  "name": "Discrete Mathematics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020"
-  ]
- },
- {
-  "code": "3140709",
-  "name": "Principles of Economics and Management",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020"
-  ]
- },
- {
-  "code": "3140911",
-  "name": "Economics for Engineers",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3140912",
-  "name": "Electromagnetic Fields",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3140913",
-  "name": "Electrical Machine- I",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3140914",
-  "name": "Power System- I",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3140915",
-  "name": "Power Electronics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020"
-  ]
- },
- {
-  "code": "3150004",
-  "name": "Contributor Personality Development Program",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150005",
-  "name": "Integrated Personality Development Course",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150703",
-  "name": "Analysis and Design of Algorithms",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150709",
-  "name": "Professional Ethics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150710",
-  "name": "Computer Networks",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150711",
-  "name": "Software Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150712",
-  "name": "Computer Graphics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150713",
-  "name": "Python for Data Science",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150714",
-  "name": "Cyber Security",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150910",
-  "name": "Electrical Machine- II",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150911",
-  "name": "Power System- II",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150912",
-  "name": "Signals and Systems",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3150913",
-  "name": "Disaster Management",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3151108",
-  "name": "Python Programming",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3151910",
-  "name": "Operation Research",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020"
-  ]
- },
- {
-  "code": "3160002",
-  "name": "Contributor Personality Development Program",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160003",
-  "name": "Integrated Personality Development Course",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160004",
-  "name": "Fundamental of Semiconductor Package Manufacturing and Test",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025"
-  ]
- },
- {
-  "code": "3160704",
-  "name": "Theory of Computation",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160707",
-  "name": "Advanced Java Programming",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160712",
-  "name": "Microprocessor and Interfacing",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160713",
-  "name": "Web Programming",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160714",
-  "name": "Data Mining",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160715",
-  "name": "System Software",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022"
-  ]
- },
- {
-  "code": "3160716",
-  "name": "IOT and applications",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160717",
-  "name": "Data Visualization",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022"
-  ]
- },
- {
-  "code": "3160914",
-  "name": "Microprocessors and Microcontrollers",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160915",
-  "name": "Electrical Measurement and Measuring Instruments",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160916",
-  "name": "Energy Conservation",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160917",
-  "name": "Wind And Solar Energy",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160918",
-  "name": "Element of Electrical Design",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160919",
-  "name": "Electric Drives",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160920",
-  "name": "Inter Connected Power System",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160921",
-  "name": "HVDC Transmission Systems",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3160922",
-  "name": "Object Oriented Programming",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "S2023",
-   "W2022",
-   "S2022"
-  ]
- },
- {
-  "code": "3160923",
-  "name": "Electrical Materials",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3161925",
-  "name": "Cyber Laws and Ethics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170701",
-  "name": "Compiler Design",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170710",
-  "name": "Mobile Computing and Wireless Communication",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170716",
-  "name": "Artificial Intelligence",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170717",
-  "name": "Cloud Computing",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170718",
-  "name": "Information Retrieval",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170719",
-  "name": "Distributed System",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170720",
-  "name": "Information security",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170721",
-  "name": "Parallel and Distributed Computing",
-  "stream": "BE",
-  "sessions": [
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170722",
-  "name": "Big Data Analytics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170723",
-  "name": "Natural Language Processing",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170724",
-  "name": "Machine Learning",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170725",
-  "name": "Digital forensics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170726",
-  "name": "Mobile Application Development",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170906",
-  "name": "Advanced Power Electronics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170908",
-  "name": "Switchgear And Protection",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170909",
-  "name": "AC Machine Design",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170914",
-  "name": "Advanced Microcontrollers",
-  "stream": "BE",
-  "sessions": [
-   "W2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170915",
-  "name": "Power System Dynamics and Control",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170916",
-  "name": "Advanced Electric Drives",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170917",
-  "name": "High Voltage Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170918",
-  "name": "Digital Signal Processors",
-  "stream": "BE",
-  "sessions": [
-   "W2025"
-  ]
- },
- {
-  "code": "3170919",
-  "name": "Power System Operation and Control",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170920",
-  "name": "Industrial Electrical Systems",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170921",
-  "name": "Power Quality and FACTS",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170922",
-  "name": "Smart Grids",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170923",
-  "name": "Electrical and Hybrid Vehicle",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170924",
-  "name": "AI and Machine Learning",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3170925",
-  "name": "Industrial Automation",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "3171108",
-  "name": "Internet of Things",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021"
-  ]
- },
- {
-  "code": "320001",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320002",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320003",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320004",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320005",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320006",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320007",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2021",
-   "W2017"
-  ]
- },
- {
-  "code": "320008",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320009",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320010",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320011",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320013",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320016",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2023",
-   "S2022",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320017",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "320024",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3300001",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3300002",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3300003",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3300005",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "330701",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "330702",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "330703",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2021",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3310701",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3310702",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "331102",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2022",
-   "W2021",
-   "S2021",
-   "S2020",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3320002",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3320701",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3320702",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3330701",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3330702",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3330703",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3330704",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3330705",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3340701",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3340702",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020"
-  ]
- },
- {
-  "code": "3341603",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3350501",
-  "name": "Industrial Management",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023"
-  ]
- },
- {
-  "code": "3350701",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3350702",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3350703",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3350704",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3350705",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3360502",
-  "name": "Chemical Engineering Plant Economics",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "3360701",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3360703",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "3360704",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019"
-  ]
- },
- {
-  "code": "4300021",
-  "name": "Entrepreneurship & Start-ups",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "W2023"
-  ]
- },
- {
-  "code": "4320002",
-  "name": "Engineering Mathematics",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023"
-  ]
- },
- {
-  "code": "4330502",
-  "name": "Fluid Flow Operation",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "4331902",
-  "name": "Engineering Thermodynamics",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023"
-  ]
- },
- {
-  "code": "4331904",
-  "name": "Strength of Materials",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023"
-  ]
- },
- {
-  "code": "4340903",
-  "name": "Electrical Wiring Estimating, Costing and Contracting",
-  "stream": "DI",
-  "sessions": [
-   "W2017"
-  ]
- },
- {
-  "code": "4341901",
-  "name": "Estimating, Costing and Engineering Contracting",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023"
-  ]
- },
- {
-  "code": "4341903",
-  "name": "Fluid Mechanics and Hydraulic Machinery",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023"
-  ]
- },
- {
-  "code": "4341905",
-  "name": "Thermal Engineering-I",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023"
-  ]
- },
- {
-  "code": "4350901",
-  "name": "Switchgear & Protection",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023"
-  ]
- },
- {
-  "code": "4350907",
-  "name": "Electrical Traction & Control",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023"
-  ]
- },
- {
-  "code": "4351902",
-  "name": "Manufacturing Engineering-III",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023"
-  ]
- },
- {
-  "code": "4360901",
-  "name": "Electrical Installation, Commissioning and Maintenance",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024"
-  ]
- },
- {
-  "code": "4360902",
-  "name": "Microprocessor and Controller Applications",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024"
-  ]
- },
- {
-  "code": "4361601",
-  "name": "Cyber Security and Digital Forensics",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024"
-  ]
- },
- {
-  "code": "4361602",
-  "name": "Cloud and Data Center Technologies",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024"
-  ]
- },
- {
-  "code": "4361901",
-  "name": "Industrial Engineering and Management",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024"
-  ]
- },
- {
-  "code": "4361907",
-  "name": "Fabrication Technology",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024"
-  ]
- },
- {
-  "code": "BE01000021",
-  "name": "Physics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000031",
-  "name": "Chemistry",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000041",
-  "name": "Mathematics-I",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000051",
-  "name": "Basic Electrical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000061",
-  "name": "Engineering Graphics & Design",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000081",
-  "name": "Basic Mechanical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000111",
-  "name": "Basic Electronics Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000121",
-  "name": "Programming for Problem Solving",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000141",
-  "name": "Universal Human Values",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000151",
-  "name": "Contributor Personality Development Program",
-  "stream": "BE",
-  "sessions": [
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01000161",
-  "name": "Integrated Personality Development Course",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE01R00021",
-  "name": "Physics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00031",
-  "name": "Chemistry",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00041",
-  "name": "Mathematics-I",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00051",
-  "name": "Basic Electrical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00061",
-  "name": "Engineering Graphics & Design",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00081",
-  "name": "Basic Mechanical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00111",
-  "name": "Basic Electronics Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00121",
-  "name": "Programming for Problem Solving",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00141",
-  "name": "Universal Human Values",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00151",
-  "name": "Contributor Personality Development Program",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE01R00161",
-  "name": "Integrated Personality Development Course",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE02000011",
-  "name": "Mathematics – 2",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025"
-  ]
- },
- {
-  "code": "BE02000021",
-  "name": "English for Technical Communication",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025"
-  ]
- },
- {
-  "code": "BE02000031",
-  "name": "Intellectual Property Rights",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025"
-  ]
- },
- {
-  "code": "BE02000041",
-  "name": "Fundamental of AI",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025"
-  ]
- },
- {
-  "code": "BE02000061",
-  "name": "Industrial Safety and Standards",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025"
-  ]
- },
- {
-  "code": "BE02R00011",
-  "name": "Mathematics – 2",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE02R00021",
-  "name": "English for Technical Communication",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE02R00031",
-  "name": "Intellectual Property Rights",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE02R00041",
-  "name": "Fundamental of AI",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE02R00061",
-  "name": "Industrial Safety and Standards",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE03000051",
-  "name": "Professional Communication and Ethics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE03000061",
-  "name": "Indian Constitution",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE03000191",
-  "name": "Numerical Methods for Electrical Engineering",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE03009011",
-  "name": "Analog and Digital Electronics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE03009021",
-  "name": "Electrical Machines I",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE03009031",
-  "name": "Electrical Circuit Analysis",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024"
-  ]
- },
- {
-  "code": "BE04000101",
-  "name": "Environmental Science, Sustainability and Renewable Energy",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE04009011",
-  "name": "Electrical Machines-II",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE04009021",
-  "name": "Engineering Electromagnetics",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE04009031",
-  "name": "Power Electronics",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE04009041",
-  "name": "Power Systems l",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "BE04009051",
-  "name": "Signals and Systems",
-  "stream": "BE",
-  "sessions": [
-   "S2026"
-  ]
- },
- {
-  "code": "C300001",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C300002",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C300003",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C300004",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C300005",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "C300006",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C300007",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2020",
-   "W2018",
-   "S2018"
-  ]
- },
- {
-  "code": "C300008",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C300009",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "W2021",
-   "W2020",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C300011",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C300014",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C300015",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2025",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C320002",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C320003",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C320901",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2022",
-   "W2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C320903",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2025",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022",
-   "S2022",
-   "W2021",
-   "S2020",
-   "W2019",
-   "S2019",
-   "W2018",
-   "S2018",
-   "W2017"
-  ]
- },
- {
-  "code": "C4300001",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300002",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300003",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300004",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300005",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300006",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300007",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300008",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023"
-  ]
- },
- {
-  "code": "C4300009",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300011",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300013",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300018",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4300020",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023"
-  ]
- },
- {
-  "code": "C4310901",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023",
-   "W2022"
-  ]
- },
- {
-  "code": "C4320001",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023"
-  ]
- },
- {
-  "code": "C4320002",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023"
-  ]
- },
- {
-  "code": "C4320901",
-  "name": "",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023",
-   "S2023"
-  ]
- },
- {
-  "code": "DI03000091",
-  "name": "Electrical Instrumentation",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "DI03009011",
-  "name": "Electrical Wiring Estimating & Contracting",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "4351601",
-  "name": "Foundation of AI and ML",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023"
-  ]
- },
- {
-  "code": "4351603",
-  "name": "Advanced Java Programming",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025",
-   "S2025",
-   "W2024",
-   "S2024",
-   "W2023"
-  ]
- }
+  {
+    "code": "110001",
+    "name": "Chemistry",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110002",
+    "name": "Communication Skills",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110003",
+    "name": "Computer Programming and Utilization",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110004",
+    "name": "Elements of Civil Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110005",
+    "name": "Elements of Electrical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110006",
+    "name": "Elements of Mechanical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110007",
+    "name": "Environmental Studies",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110010",
+    "name": "Mechanics of Solids",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110011",
+    "name": "Physics",
+    "stream": "BE",
+    "sessions": [
+      "W2022",
+      "S2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110013",
+    "name": "Engineering Graphics",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110014",
+    "name": "Calculus",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "110015",
+    "name": "Vector Calculus and Linear Algebra",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "130002",
+    "name": "Advanced Engineering Mathematics",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "130701",
+    "name": "Digital Logic Design",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "130702",
+    "name": "Data and File Structures",
+    "stream": "BE",
+    "sessions": [
+      "W2022",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "130704",
+    "name": "Computer Organization and Architecture",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "130901",
+    "name": "Circuits and Networks",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "130902",
+    "name": "Analog and Digital Electronics",
+    "stream": "BE",
+    "sessions": [
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "130903",
+    "name": "Electrical and Electronics Measuring Instruments",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "130904",
+    "name": "Electrical Machines-I",
+    "stream": "BE",
+    "sessions": [
+      "W2018"
+    ]
+  },
+  {
+    "code": "131101",
+    "name": "Basic Electronics",
+    "stream": "BE",
+    "sessions": [
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "140001",
+    "name": "Mathematics-IV",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "140002",
+    "name": "Management-I",
+    "stream": "BE",
+    "sessions": [
+      "W2022",
+      "S2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "140701",
+    "name": "Microprocessor And Interfacing",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "140702",
+    "name": "Operating System",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "140703",
+    "name": "Object Oriented Analysis Design And Uml",
+    "stream": "BE",
+    "sessions": [
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "140704",
+    "name": "Object Oriented Concepts And Programming",
+    "stream": "BE",
+    "sessions": [
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "140705",
+    "name": "Object Oriented Programming with C++",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "140902",
+    "name": "Electrical Power",
+    "stream": "BE",
+    "sessions": [
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "140904",
+    "name": "Energy Systems",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2018"
+    ]
+  },
+  {
+    "code": "141701",
+    "name": "Control Theory",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "150001",
+    "name": "Management - II",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150701",
+    "name": "Advance Processors",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150702",
+    "name": "Computer Network",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150703",
+    "name": "Design and Analysis of Algorithms",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150704",
+    "name": "Object Oriented Programming With Java",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "S2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150706",
+    "name": "Visual Basic Applications and Programming",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150901",
+    "name": "Electrical Machine - II",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150902",
+    "name": "Power System Analysis and Simulation",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150903",
+    "name": "Power Electronics - I",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150904",
+    "name": "Elements of Electrical Design",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150905",
+    "name": "Switchgear",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "150906",
+    "name": "Electrical Power Utilization And Traction",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160701",
+    "name": "Software Engineering",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "160702",
+    "name": "Information Security",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160703",
+    "name": "Computer Graphics",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160704",
+    "name": "Theory Of Computation",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160705",
+    "name": "Web Application Development",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160706",
+    "name": "System Programming",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160901",
+    "name": "Electrical Machines - III",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "160902",
+    "name": "Power Electronics - II",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160903",
+    "name": "Microcontroller",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160904",
+    "name": "High Voltage Engineering",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160905",
+    "name": "Electrical and ElectronicMeasurement",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "160906",
+    "name": "Theory of Electromagnetics",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "170701",
+    "name": "Compiler Design",
+    "stream": "BE",
+    "sessions": [
+      "S2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "170703",
+    "name": "Advance Java Technology",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "170704",
+    "name": "Advance Computing",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "170707",
+    "name": "Advance .Net Technology",
+    "stream": "BE",
+    "sessions": [
+      "S2025",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "170708",
+    "name": "Web Data Management",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "170901",
+    "name": "Inter Connected Power System",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "170902",
+    "name": "Electrical Machine Design-I",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "170903",
+    "name": "Power System Protection",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "170904",
+    "name": "Industrial Instrumentation",
+    "stream": "BE",
+    "sessions": [
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "170905",
+    "name": "Advanced Power System - I",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "170906",
+    "name": "Advanced Power Electronics - I",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "180701",
+    "name": "Distributed Systems",
+    "stream": "BE",
+    "sessions": [
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "180702",
+    "name": "Parallel Processing",
+    "stream": "BE",
+    "sessions": [
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "180703",
+    "name": "Artificial Intelligence",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "180704",
+    "name": "Advance Computer Networks",
+    "stream": "BE",
+    "sessions": [
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "180708",
+    "name": "Android Programming",
+    "stream": "BE",
+    "sessions": [
+      "S2021",
+      "W2020",
+      "S2018"
+    ]
+  },
+  {
+    "code": "180901",
+    "name": "Commissioning of Electrical Equipments",
+    "stream": "BE",
+    "sessions": [
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "180902",
+    "name": "Electrical Power Utilization",
+    "stream": "BE",
+    "sessions": [
+      "S2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "180903",
+    "name": "Power System Practice and Design",
+    "stream": "BE",
+    "sessions": [
+      "S2021",
+      "W2020",
+      "S2019",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "180904",
+    "name": "Electrical Machine Design II",
+    "stream": "BE",
+    "sessions": [
+      "S2021",
+      "W2020",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "180906",
+    "name": "Advanced Power System -II",
+    "stream": "BE",
+    "sessions": [
+      "W2020",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "180907",
+    "name": "Advanced Power Electronics -II",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "181605",
+    "name": "Service Oriented Computing",
+    "stream": "BE",
+    "sessions": [
+      "S2018"
+    ]
+  },
+  {
+    "code": "1990001",
+    "name": "Contributor Personality Development",
+    "stream": "BE",
+    "sessions": [
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "1990001",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "S2019"
+    ]
+  },
+  {
+    "code": "1990002",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "2110002",
+    "name": "Communication Skills",
+    "stream": "BE",
+    "sessions": [
+      "W2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2110003",
+    "name": "Computer Programming And Utilization",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2110005",
+    "name": "Elements of Electrical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2110006",
+    "name": "Elements of Mechanical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "W2022",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2110007",
+    "name": "Environmental Studies",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2110011",
+    "name": "Physics",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "W2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2110013",
+    "name": "Engineering Graphics",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2110014",
+    "name": "Calculus",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "W2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2110015",
+    "name": "Vector Calculus And Linear Algebra",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "W2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2110016",
+    "name": "Basic Electronics",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2130002",
+    "name": "Advance Engineering Mathematics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2130004",
+    "name": "Engineering Economics and Management",
+    "stream": "BE",
+    "sessions": [
+      "W2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2130702",
+    "name": "Data structures",
+    "stream": "BE",
+    "sessions": [
+      "W2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2130703",
+    "name": "Database Management Systems",
+    "stream": "BE",
+    "sessions": [
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2130901",
+    "name": "Circuits and Networks",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2130902",
+    "name": "Analog Electronics",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2130903",
+    "name": "Electrical Measurement and Measuring Instruments",
+    "stream": "BE",
+    "sessions": [
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2130904",
+    "name": "DC Machines and Transformer",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2131004",
+    "name": "Digital Electronics",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2140702",
+    "name": "Operating System",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "2140705",
+    "name": "Object Oriented Programming With C++",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2140706",
+    "name": "Numerical and Statistical Methods for Computer Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2140707",
+    "name": "Computer Organization",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2140709",
+    "name": "Computer Networks",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2140906",
+    "name": "AC Machines",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2140907",
+    "name": "Applied Thermal and Hydraulic Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2140908",
+    "name": "Electrical Power Generation",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2140909",
+    "name": "Field Theory",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "2140910",
+    "name": "Digital Electronics",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2141005",
+    "name": "Signals and Systems",
+    "stream": "BE",
+    "sessions": [
+      "S2025",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2150003",
+    "name": "Institute Elective - Diaster Management",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2150703",
+    "name": "Analysis and Design of Algorithms",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2150704",
+    "name": "Object Oriented Programming using JAVA",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2150707",
+    "name": "Microprocessor and Interfacing",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2150708",
+    "name": "System Programming",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2150903",
+    "name": "Power Electronics – I",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "2150904",
+    "name": "Elements of Electrical Design",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2150907",
+    "name": "Microprocessor and Microcontroller Architecture & Interfacing",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2150908",
+    "name": "Electrical Power System – I",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2150909",
+    "name": "Control System Engineering",
+    "stream": "BE",
+    "sessions": [
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160701",
+    "name": "Software Engineering",
+    "stream": "BE",
+    "sessions": [
+      "W2025",
+      "S2025",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160703",
+    "name": "Computer Graphics",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160704",
+    "name": "Theory of Computation",
+    "stream": "BE",
+    "sessions": [
+      "S2025",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160707",
+    "name": "Advanced Java",
+    "stream": "BE",
+    "sessions": [
+      "W2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160708",
+    "name": "Web Technology",
+    "stream": "BE",
+    "sessions": [
+      "W2025",
+      "S2025",
+      "S2024",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160709",
+    "name": "Embedded & VLSI Design",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160710",
+    "name": "Distributed operating system",
+    "stream": "BE",
+    "sessions": [
+      "W2025",
+      "S2024",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160711",
+    "name": ".Net Technology",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160902",
+    "name": "Power Electronics – II",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160904",
+    "name": "High Voltage Engineering",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160907",
+    "name": "Utilization of Electrical Energy and Traction",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160908",
+    "name": "Electrical Power system – II",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160909",
+    "name": "Advance Microcontrollers",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160911",
+    "name": "Computer Aided Analysis and Design for Electrical Engg.",
+    "stream": "BE",
+    "sessions": [
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160912",
+    "name": "Design of DC Machines and Transformer",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2160913",
+    "name": "Control of Electrical Drives",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170701",
+    "name": "Compiler Design",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170709",
+    "name": "Information and Network Security",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170710",
+    "name": "Mobile Computing and Wireless Communication",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170712",
+    "name": "Image Processing",
+    "stream": "BE",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170713",
+    "name": "Service Oriented Computing",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170714",
+    "name": "Distributed DBMS",
+    "stream": "BE",
+    "sessions": [
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170715",
+    "name": "Data Mining and Business Intelligence",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170901",
+    "name": "Interconnected Power System",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170906",
+    "name": "Advanced Power Electronics",
+    "stream": "BE",
+    "sessions": [
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170908",
+    "name": "Switch Gear and Protection",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170913",
+    "name": "Industrial Instrumentation",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2170914",
+    "name": "Digital Signal Processing",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180703",
+    "name": "Artificial Intelligence",
+    "stream": "BE",
+    "sessions": [
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180709",
+    "name": "IOT and Applications",
+    "stream": "BE",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180710",
+    "name": "Big Data Analytics",
+    "stream": "BE",
+    "sessions": [
+      "S2022",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180711",
+    "name": "Python Programming",
+    "stream": "BE",
+    "sessions": [
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180712",
+    "name": "Cloud Infrastructure and Services",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180713",
+    "name": "Web data Management",
+    "stream": "BE",
+    "sessions": [
+      "W2022",
+      "S2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180714",
+    "name": "iOS Programming",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180715",
+    "name": "Android Programming",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180901",
+    "name": "Testing and Commissioning of Electrical Equipments",
+    "stream": "BE",
+    "sessions": [
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180903",
+    "name": "Power System Planning and Design",
+    "stream": "BE",
+    "sessions": [
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180909",
+    "name": "Power System Operation and Control",
+    "stream": "BE",
+    "sessions": [
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180910",
+    "name": "Energy Conservation and Audit",
+    "stream": "BE",
+    "sessions": [
+      "W2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180911",
+    "name": "Power Quality and Management",
+    "stream": "BE",
+    "sessions": [
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2180912",
+    "name": "Condition Monitoring",
+    "stream": "BE",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "2180913",
+    "name": "Advanced Control Systems",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2350701",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2021",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2350702",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2350703",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2350704",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2021",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2360701",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2022",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2360702",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2360703",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2022",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "2360705",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2017"
+    ]
+  },
+  {
+    "code": "2360707",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2022",
+      "S2018"
+    ]
+  },
+  {
+    "code": "2990001",
+    "name": "Contributor Personality Development",
+    "stream": "BE",
+    "sessions": [
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "310002",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2021",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "310023",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2023",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "310029",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "310030",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2023",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "310031",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2018"
+    ]
+  },
+  {
+    "code": "310034",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2024",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "310036",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3110001",
+    "name": "Chemistry",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018"
+    ]
+  },
+  {
+    "code": "3110002",
+    "name": "English",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018"
+    ]
+  },
+  {
+    "code": "3110003",
+    "name": "Programming for Problem Solving",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018"
+    ]
+  },
+  {
+    "code": "3110005",
+    "name": "Basic Electrical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018"
+    ]
+  },
+  {
+    "code": "3110006",
+    "name": "Basic Mechanical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018"
+    ]
+  },
+  {
+    "code": "3110007",
+    "name": "Environmental Sciences",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "S2020",
+      "W2019",
+      "S2019"
+    ]
+  },
+  {
+    "code": "3110013",
+    "name": "Engineering Graphics & Design",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018"
+    ]
+  },
+  {
+    "code": "3110014",
+    "name": "Mathematics - 1",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018"
+    ]
+  },
+  {
+    "code": "3110015",
+    "name": "Mathematics - 2",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019"
+    ]
+  },
+  {
+    "code": "3110016",
+    "name": "Basic Electronics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2019",
+      "S2019",
+      "W2018"
+    ]
+  },
+  {
+    "code": "3110018",
+    "name": "Physics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018"
+    ]
+  },
+  {
+    "code": "3130004",
+    "name": "Effective Technical Communication",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019"
+    ]
+  },
+  {
+    "code": "3130006",
+    "name": "Probability and Statistics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019"
+    ]
+  },
+  {
+    "code": "3130007",
+    "name": "Indian Constitution",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019"
+    ]
+  },
+  {
+    "code": "3130702",
+    "name": "Data Structures",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019"
+    ]
+  },
+  {
+    "code": "3130703",
+    "name": "Database Management Systems",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019"
+    ]
+  },
+  {
+    "code": "3130704",
+    "name": "Digital Fundamentals",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019"
+    ]
+  },
+  {
+    "code": "3130905",
+    "name": "Control System Theory",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019"
+    ]
+  },
+  {
+    "code": "3130906",
+    "name": "Electrical Circuit Analysis",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019"
+    ]
+  },
+  {
+    "code": "3130907",
+    "name": "Analog & Digital Electronics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3130908",
+    "name": "Applied Mathematics for Electrical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019"
+    ]
+  },
+  {
+    "code": "3140702",
+    "name": "Operating System",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3140705",
+    "name": "Object Oriented Programming -I",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020"
+    ]
+  },
+  {
+    "code": "3140707",
+    "name": "Computer Organization & Architecture",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020"
+    ]
+  },
+  {
+    "code": "3140708",
+    "name": "Discrete Mathematics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020"
+    ]
+  },
+  {
+    "code": "3140709",
+    "name": "Principles of Economics and Management",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020"
+    ]
+  },
+  {
+    "code": "3140911",
+    "name": "Economics for Engineers",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3140912",
+    "name": "Electromagnetic Fields",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3140913",
+    "name": "Electrical Machine- I",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3140914",
+    "name": "Power System- I",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3140915",
+    "name": "Power Electronics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020"
+    ]
+  },
+  {
+    "code": "3150004",
+    "name": "Contributor Personality Development Program",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150005",
+    "name": "Integrated Personality Development Course",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150703",
+    "name": "Analysis and Design of Algorithms",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150709",
+    "name": "Professional Ethics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150710",
+    "name": "Computer Networks",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150711",
+    "name": "Software Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150712",
+    "name": "Computer Graphics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150713",
+    "name": "Python for Data Science",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150714",
+    "name": "Cyber Security",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150910",
+    "name": "Electrical Machine- II",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150911",
+    "name": "Power System- II",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150912",
+    "name": "Signals and Systems",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3150913",
+    "name": "Disaster Management",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3151108",
+    "name": "Python Programming",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3151910",
+    "name": "Operation Research",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020"
+    ]
+  },
+  {
+    "code": "3160002",
+    "name": "Contributor Personality Development Program",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160003",
+    "name": "Integrated Personality Development Course",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160004",
+    "name": "Fundamental of Semiconductor Package Manufacturing and Test",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025"
+    ]
+  },
+  {
+    "code": "3160704",
+    "name": "Theory of Computation",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160707",
+    "name": "Advanced Java Programming",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160712",
+    "name": "Microprocessor and Interfacing",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160713",
+    "name": "Web Programming",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160714",
+    "name": "Data Mining",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160715",
+    "name": "System Software",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022"
+    ]
+  },
+  {
+    "code": "3160716",
+    "name": "IOT and applications",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160717",
+    "name": "Data Visualization",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022"
+    ]
+  },
+  {
+    "code": "3160914",
+    "name": "Microprocessors and Microcontrollers",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160915",
+    "name": "Electrical Measurement and Measuring Instruments",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160916",
+    "name": "Energy Conservation",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160917",
+    "name": "Wind And Solar Energy",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160918",
+    "name": "Element of Electrical Design",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160919",
+    "name": "Electric Drives",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160920",
+    "name": "Inter Connected Power System",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160921",
+    "name": "HVDC Transmission Systems",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3160922",
+    "name": "Object Oriented Programming",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "S2023",
+      "W2022",
+      "S2022"
+    ]
+  },
+  {
+    "code": "3160923",
+    "name": "Electrical Materials",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3161925",
+    "name": "Cyber Laws and Ethics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170701",
+    "name": "Compiler Design",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170710",
+    "name": "Mobile Computing and Wireless Communication",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170716",
+    "name": "Artificial Intelligence",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170717",
+    "name": "Cloud Computing",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170718",
+    "name": "Information Retrieval",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170719",
+    "name": "Distributed System",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170720",
+    "name": "Information security",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170721",
+    "name": "Parallel and Distributed Computing",
+    "stream": "BE",
+    "sessions": [
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170722",
+    "name": "Big Data Analytics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170723",
+    "name": "Natural Language Processing",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170724",
+    "name": "Machine Learning",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170725",
+    "name": "Digital forensics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170726",
+    "name": "Mobile Application Development",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170906",
+    "name": "Advanced Power Electronics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170908",
+    "name": "Switchgear And Protection",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170909",
+    "name": "AC Machine Design",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170914",
+    "name": "Advanced Microcontrollers",
+    "stream": "BE",
+    "sessions": [
+      "W2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170915",
+    "name": "Power System Dynamics and Control",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170916",
+    "name": "Advanced Electric Drives",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170917",
+    "name": "High Voltage Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170918",
+    "name": "Digital Signal Processors",
+    "stream": "BE",
+    "sessions": [
+      "W2025"
+    ]
+  },
+  {
+    "code": "3170919",
+    "name": "Power System Operation and Control",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170920",
+    "name": "Industrial Electrical Systems",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170921",
+    "name": "Power Quality and FACTS",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170922",
+    "name": "Smart Grids",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170923",
+    "name": "Electrical and Hybrid Vehicle",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170924",
+    "name": "AI and Machine Learning",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3170925",
+    "name": "Industrial Automation",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "3171108",
+    "name": "Internet of Things",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021"
+    ]
+  },
+  {
+    "code": "320001",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320002",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320003",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320004",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320005",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320006",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320007",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2021",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320008",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320009",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320010",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320011",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320013",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320016",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2023",
+      "S2022",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320017",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "320024",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3300001",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3300002",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3300003",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3300005",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "330701",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "330702",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "330703",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2021",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3310701",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3310702",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "331102",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2022",
+      "W2021",
+      "S2021",
+      "S2020",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3320002",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3320701",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3320702",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3330701",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3330702",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3330703",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3330704",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3330705",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3340701",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3340702",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020"
+    ]
+  },
+  {
+    "code": "3341603",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3350501",
+    "name": "Industrial Management",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023"
+    ]
+  },
+  {
+    "code": "3350701",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3350702",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3350703",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3350704",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3350705",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3360502",
+    "name": "Chemical Engineering Plant Economics",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "3360701",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3360703",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "3360704",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019"
+    ]
+  },
+  {
+    "code": "4300021",
+    "name": "Entrepreneurship & Start-ups",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4320002",
+    "name": "Engineering Mathematics",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023"
+    ]
+  },
+  {
+    "code": "4330502",
+    "name": "Fluid Flow Operation",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "4331902",
+    "name": "Engineering Thermodynamics",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4331904",
+    "name": "Strength of Materials",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4340903",
+    "name": "Electrical Wiring Estimating, Costing and Contracting",
+    "stream": "DI",
+    "sessions": [
+      "W2017"
+    ]
+  },
+  {
+    "code": "4341901",
+    "name": "Estimating, Costing and Engineering Contracting",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4341903",
+    "name": "Fluid Mechanics and Hydraulic Machinery",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4341905",
+    "name": "Thermal Engineering-I",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023"
+    ]
+  },
+  {
+    "code": "4350901",
+    "name": "Switchgear & Protection",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4350907",
+    "name": "Electrical Traction & Control",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4351902",
+    "name": "Manufacturing Engineering-III",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4360901",
+    "name": "Electrical Installation, Commissioning and Maintenance",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024"
+    ]
+  },
+  {
+    "code": "4360902",
+    "name": "Microprocessor and Controller Applications",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024"
+    ]
+  },
+  {
+    "code": "4361601",
+    "name": "Cyber Security and Digital Forensics",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024"
+    ]
+  },
+  {
+    "code": "4361602",
+    "name": "Cloud and Data Center Technologies",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024"
+    ]
+  },
+  {
+    "code": "4361901",
+    "name": "Industrial Engineering and Management",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024"
+    ]
+  },
+  {
+    "code": "4361907",
+    "name": "Fabrication Technology",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024"
+    ]
+  },
+  {
+    "code": "BE01000021",
+    "name": "Physics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000031",
+    "name": "Chemistry",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000041",
+    "name": "Mathematics-I",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000051",
+    "name": "Basic Electrical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000061",
+    "name": "Engineering Graphics & Design",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000081",
+    "name": "Basic Mechanical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000111",
+    "name": "Basic Electronics Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000121",
+    "name": "Programming for Problem Solving",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000141",
+    "name": "Universal Human Values",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000151",
+    "name": "Contributor Personality Development Program",
+    "stream": "BE",
+    "sessions": [
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01000161",
+    "name": "Integrated Personality Development Course",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE01R00021",
+    "name": "Physics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00031",
+    "name": "Chemistry",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00041",
+    "name": "Mathematics-I",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00051",
+    "name": "Basic Electrical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00061",
+    "name": "Engineering Graphics & Design",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00081",
+    "name": "Basic Mechanical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00111",
+    "name": "Basic Electronics Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00121",
+    "name": "Programming for Problem Solving",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00141",
+    "name": "Universal Human Values",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00151",
+    "name": "Contributor Personality Development Program",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE01R00161",
+    "name": "Integrated Personality Development Course",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE02000011",
+    "name": "Mathematics – 2",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025"
+    ]
+  },
+  {
+    "code": "BE02000021",
+    "name": "English for Technical Communication",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025"
+    ]
+  },
+  {
+    "code": "BE02000031",
+    "name": "Intellectual Property Rights",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025"
+    ]
+  },
+  {
+    "code": "BE02000041",
+    "name": "Fundamental of AI",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025"
+    ]
+  },
+  {
+    "code": "BE02000061",
+    "name": "Industrial Safety and Standards",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025"
+    ]
+  },
+  {
+    "code": "BE02R00011",
+    "name": "Mathematics – 2",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE02R00021",
+    "name": "English for Technical Communication",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE02R00031",
+    "name": "Intellectual Property Rights",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE02R00041",
+    "name": "Fundamental of AI",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE02R00061",
+    "name": "Industrial Safety and Standards",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE03000051",
+    "name": "Professional Communication and Ethics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE03000061",
+    "name": "Indian Constitution",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE03000191",
+    "name": "Numerical Methods for Electrical Engineering",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE03009011",
+    "name": "Analog and Digital Electronics",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE03009021",
+    "name": "Electrical Machines I",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "BE03009031",
+    "name": "Electrical Circuit Analysis",
+    "stream": "BE",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024"
+    ]
+  },
+  {
+    "code": "BE04000101",
+    "name": "Environmental Science, Sustainability and Renewable Energy",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE04009011",
+    "name": "Electrical Machines-II",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE04009021",
+    "name": "Engineering Electromagnetics",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE04009031",
+    "name": "Power Electronics",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE04009041",
+    "name": "Power Systems l",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "BE04009051",
+    "name": "Signals and Systems",
+    "stream": "BE",
+    "sessions": [
+      "S2026"
+    ]
+  },
+  {
+    "code": "C300001",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C300002",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C300003",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C300004",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C300005",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "C300006",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C300007",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2020",
+      "W2018",
+      "S2018"
+    ]
+  },
+  {
+    "code": "C300008",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C300009",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "W2021",
+      "W2020",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C300011",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C300014",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C300015",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2025",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C320002",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C320003",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C320901",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2022",
+      "W2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C320903",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2025",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022",
+      "S2022",
+      "W2021",
+      "S2020",
+      "W2019",
+      "S2019",
+      "W2018",
+      "S2018",
+      "W2017"
+    ]
+  },
+  {
+    "code": "C4300001",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300002",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300003",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300004",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300005",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300006",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300007",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300008",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023"
+    ]
+  },
+  {
+    "code": "C4300009",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300011",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300013",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300018",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4300020",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023"
+    ]
+  },
+  {
+    "code": "C4310901",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023",
+      "W2022"
+    ]
+  },
+  {
+    "code": "C4320001",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023"
+    ]
+  },
+  {
+    "code": "C4320002",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023"
+    ]
+  },
+  {
+    "code": "C4320901",
+    "name": "",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023",
+      "S2023"
+    ]
+  },
+  {
+    "code": "DI03000091",
+    "name": "Electrical Instrumentation",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "DI03009011",
+    "name": "Electrical Wiring Estimating & Contracting",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025"
+    ]
+  },
+  {
+    "code": "4351601",
+    "name": "Foundation of AI and ML",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4351603",
+    "name": "Advanced Java Programming",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  },
+  {
+    "code": "4350501",
+    "name": "Mass Transfer - II",
+    "stream": "DI",
+    "sessions": [
+      "S2026",
+      "W2025",
+      "S2025",
+      "W2024",
+      "S2024",
+      "W2023"
+    ]
+  }
 ]
