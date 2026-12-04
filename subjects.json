@@ -1,188 +1,194 @@
 [
-  {
-    "code": "3140911",
-    "name": "Economics for Engineers",
-    "group": "BE Semester 4, Electrical Engineering",
-    "file": "3140911-economics-for-engineers"
-  },
-  {
-    "code": "3140912",
-    "name": "Electromagnetic Fields",
-    "group": "BE Semester 4, Electrical Engineering",
-    "file": "3140912-electromagnetic-fields"
-  },
-  {
-    "code": "3140913",
-    "name": "Electrical Machine-I",
-    "group": "BE Semester 4, Electrical Engineering",
-    "file": "3140913-electrical-machine-1"
-  },
-  {
-    "code": "3140914",
-    "name": "Power System-I",
-    "group": "BE Semester 4, Electrical Engineering",
-    "file": "3140914-power-system-1"
-  },
-  {
-    "code": "3140915",
-    "name": "Power Electronics",
-    "group": "BE Semester 4, Electrical Engineering",
-    "file": "3140915-power-electronics"
-  },
-  {
-    "code": "BE03009031",
-    "name": "Electrical Circuit Analysis",
-    "group": "BE Semester 3, Electrical Engineering (new syllabus, w.e.f. 2024-25)",
-    "file": "be03009031-electrical-circuit-analysis"
-  },
-  {
-    "code": "DI03000091",
-    "name": "Electrical Instrumentation",
-    "group": "Diploma Semester 3, Electrical Engineering (new syllabus, w.e.f. 2024-25)",
-    "file": "di03000091-electrical-instrumentation"
-  },
-  {
-    "code": "DI03009011",
-    "name": "Electrical Wiring Estimating & Contracting",
-    "group": "Diploma Semester 3, Electrical Engineering (new syllabus, w.e.f. 2024-25)",
-    "file": "di03009011-electrical-wiring-estimating-and-contracting"
-  },
-  {
-    "code": "4330502",
-    "name": "Fluid Flow Operation",
-    "group": "Diploma Semester 3, Chemical Engineering",
-    "file": "4330502-fluid-flow-operation"
-  },
-  {
-    "code": "3360502",
-    "name": "Chemical Engineering Plant Economics",
-    "group": "Diploma Semester 6, Chemical Engineering",
-    "file": "3360502-chemical-engineering-plant-economics"
-  },
-  {
-    "code": "4340903",
-    "name": "Electrical Wiring Estimating, Costing and Contracting",
-    "group": "Diploma Semester 4, Electrical Engineering",
-    "file": "4340903-electrical-wiring-estimating-costing-contracting"
-  },
-  {
-    "code": "4350901",
-    "name": "Switchgear and Protection",
-    "group": "Diploma Semester 5, Electrical Engineering",
-    "file": "4350901-switchgear-and-protection"
-  },
-  {
-    "code": "4350907",
-    "name": "Electrical Traction & Control",
-    "group": "Diploma Semester 5, Electrical Engineering",
-    "file": "4350907-electric-traction-and-control"
-  },
-  {
-    "code": "4360901",
-    "name": "Electrical Installation, Commissioning and Maintenance",
-    "group": "Diploma Semester 6, Electrical Engineering",
-    "file": "4360901-electrical-installation-commissioning-maintenance"
-  },
-  {
-    "code": "4360902",
-    "name": "Microprocessor and Controller Applications",
-    "group": "Diploma Semester 6, Electrical Engineering",
-    "file": "4360902-microprocessor-and-controller-applications"
-  },
-  {
-    "code": "4361601",
-    "name": "Cyber Security and Digital Forensics",
-    "group": "Diploma Semester 6, Computer Engineering",
-    "file": "4361601-cyber-security-and-digital-forensics"
-  },
-  {
-    "code": "4361602",
-    "name": "Cloud and Data Center Technologies",
-    "group": "Diploma Semester 6, Computer Engineering",
-    "file": "4361602-cloud-and-data-center-technologies"
-  },
-  {
-    "code": "4320002",
-    "name": "Engineering Mathematics",
-    "group": "Diploma Semester 2, Common (All Branches)",
-    "file": "4320002-engineering-mathematics"
-  },
-  {
-    "code": "3350501",
-    "name": "Industrial Management",
-    "group": "Diploma Semester 5, Common Subject",
-    "file": "3350501-industrial-management"
-  },
-  {
-    "code": "4331902",
-    "name": "Engineering Thermodynamics",
-    "group": "Diploma Semester 3, Mechanical Engineering",
-    "file": "4331902-engineering-thermodynamics"
-  },
-  {
-    "code": "4331904",
-    "name": "Strength of Materials",
-    "group": "Diploma Semester 3, Mechanical Engineering",
-    "file": "4331904-strength-of-materials"
-  },
-  {
-    "code": "4341901",
-    "name": "Estimating, Costing and Engineering Contracting",
-    "group": "Diploma Semester 4, Mechanical Engineering",
-    "file": "4341901-estimating-costing-and-engineering-contracting"
-  },
-  {
-    "code": "4341903",
-    "name": "Fluid Mechanics and Hydraulic Machinery",
-    "group": "Diploma Semester 4, Mechanical Engineering",
-    "file": "4341903-fluid-mechanics-and-hydraulic-machinery"
-  },
-  {
-    "code": "4341905",
-    "name": "Thermal Engineering-I",
-    "group": "Diploma Semester 4, Mechanical Engineering",
-    "file": "4341905-thermal-engineering-1"
-  },
-  {
-    "code": "4351902",
-    "name": "Manufacturing Engineering-III",
-    "group": "Diploma Semester 5, Mechanical Engineering",
-    "file": "4351902-manufacturing-engineering-3"
-  },
-  {
-    "code": "4300021",
-    "name": "Entrepreneurship & Start-ups",
-    "group": "Diploma Semester 5, Mechanical Engineering",
-    "file": "4300021-entrepreneurship-and-start-ups"
-  },
-  {
-    "code": "4361901",
-    "name": "Industrial Engineering and Management",
-    "group": "Diploma Semester 6, Mechanical Engineering",
-    "file": "4361901-industrial-engineering-and-management"
-  },
-  {
-    "code": "4361907",
-    "name": "Fabrication Technology",
-    "group": "Diploma Semester 6, Mechanical Engineering",
-    "file": "4361907-fabrication-technology"
-  },
-  {
-    "code": "4351601",
-    "name": "Foundation of AI and ML",
-    "group": "Diploma Semester 5, Information Technology",
-    "file": "4351601-foundation-of-ai-and-ml"
-  },
-  {
-    "code": "4351603",
-    "name": "Advanced Java Programming",
-    "group": "Diploma Semester 5, Information Technology",
-    "file": "4351603-advanced-java-programming"
-  },
-  {
-    "code": "4350501",
-    "name": "Mass Transfer - II",
-    "group": "Diploma Semester 5, Chemical Engineering",
-    "file": "4350501-mass-transfer-ii"
-  }
+ {
+  "code": "3140911",
+  "name": "Economics for Engineers",
+  "group": "BE Semester 4, Electrical Engineering",
+  "file": "3140911-economics-for-engineers"
+ },
+ {
+  "code": "3140912",
+  "name": "Electromagnetic Fields",
+  "group": "BE Semester 4, Electrical Engineering",
+  "file": "3140912-electromagnetic-fields"
+ },
+ {
+  "code": "3140913",
+  "name": "Electrical Machine-I",
+  "group": "BE Semester 4, Electrical Engineering",
+  "file": "3140913-electrical-machine-1"
+ },
+ {
+  "code": "3140914",
+  "name": "Power System-I",
+  "group": "BE Semester 4, Electrical Engineering",
+  "file": "3140914-power-system-1"
+ },
+ {
+  "code": "3140915",
+  "name": "Power Electronics",
+  "group": "BE Semester 4, Electrical Engineering",
+  "file": "3140915-power-electronics"
+ },
+ {
+  "code": "BE03009031",
+  "name": "Electrical Circuit Analysis",
+  "group": "BE Semester 3, Electrical Engineering (new syllabus, w.e.f. 2024-25)",
+  "file": "be03009031-electrical-circuit-analysis"
+ },
+ {
+  "code": "DI03000091",
+  "name": "Electrical Instrumentation",
+  "group": "Diploma Semester 3, Electrical Engineering (new syllabus, w.e.f. 2024-25)",
+  "file": "di03000091-electrical-instrumentation"
+ },
+ {
+  "code": "DI03009011",
+  "name": "Electrical Wiring Estimating & Contracting",
+  "group": "Diploma Semester 3, Electrical Engineering (new syllabus, w.e.f. 2024-25)",
+  "file": "di03009011-electrical-wiring-estimating-and-contracting"
+ },
+ {
+  "code": "4330502",
+  "name": "Fluid Flow Operation",
+  "group": "Diploma Semester 3, Chemical Engineering",
+  "file": "4330502-fluid-flow-operation"
+ },
+ {
+  "code": "3360502",
+  "name": "Chemical Engineering Plant Economics",
+  "group": "Diploma Semester 6, Chemical Engineering",
+  "file": "3360502-chemical-engineering-plant-economics"
+ },
+ {
+  "code": "4340903",
+  "name": "Electrical Wiring Estimating, Costing and Contracting",
+  "group": "Diploma Semester 4, Electrical Engineering",
+  "file": "4340903-electrical-wiring-estimating-costing-contracting"
+ },
+ {
+  "code": "4350901",
+  "name": "Switchgear and Protection",
+  "group": "Diploma Semester 5, Electrical Engineering",
+  "file": "4350901-switchgear-and-protection"
+ },
+ {
+  "code": "4350907",
+  "name": "Electrical Traction & Control",
+  "group": "Diploma Semester 5, Electrical Engineering",
+  "file": "4350907-electric-traction-and-control"
+ },
+ {
+  "code": "4360901",
+  "name": "Electrical Installation, Commissioning and Maintenance",
+  "group": "Diploma Semester 6, Electrical Engineering",
+  "file": "4360901-electrical-installation-commissioning-maintenance"
+ },
+ {
+  "code": "4360902",
+  "name": "Microprocessor and Controller Applications",
+  "group": "Diploma Semester 6, Electrical Engineering",
+  "file": "4360902-microprocessor-and-controller-applications"
+ },
+ {
+  "code": "4361601",
+  "name": "Cyber Security and Digital Forensics",
+  "group": "Diploma Semester 6, Computer Engineering",
+  "file": "4361601-cyber-security-and-digital-forensics"
+ },
+ {
+  "code": "4361602",
+  "name": "Cloud and Data Center Technologies",
+  "group": "Diploma Semester 6, Computer Engineering",
+  "file": "4361602-cloud-and-data-center-technologies"
+ },
+ {
+  "code": "4320002",
+  "name": "Engineering Mathematics",
+  "group": "Diploma Semester 2, Common (All Branches)",
+  "file": "4320002-engineering-mathematics"
+ },
+ {
+  "code": "3350501",
+  "name": "Industrial Management",
+  "group": "Diploma Semester 5, Common Subject",
+  "file": "3350501-industrial-management"
+ },
+ {
+  "code": "4331902",
+  "name": "Engineering Thermodynamics",
+  "group": "Diploma Semester 3, Mechanical Engineering",
+  "file": "4331902-engineering-thermodynamics"
+ },
+ {
+  "code": "4331904",
+  "name": "Strength of Materials",
+  "group": "Diploma Semester 3, Mechanical Engineering",
+  "file": "4331904-strength-of-materials"
+ },
+ {
+  "code": "4341901",
+  "name": "Estimating, Costing and Engineering Contracting",
+  "group": "Diploma Semester 4, Mechanical Engineering",
+  "file": "4341901-estimating-costing-and-engineering-contracting"
+ },
+ {
+  "code": "4341903",
+  "name": "Fluid Mechanics and Hydraulic Machinery",
+  "group": "Diploma Semester 4, Mechanical Engineering",
+  "file": "4341903-fluid-mechanics-and-hydraulic-machinery"
+ },
+ {
+  "code": "4341905",
+  "name": "Thermal Engineering-I",
+  "group": "Diploma Semester 4, Mechanical Engineering",
+  "file": "4341905-thermal-engineering-1"
+ },
+ {
+  "code": "4351902",
+  "name": "Manufacturing Engineering-III",
+  "group": "Diploma Semester 5, Mechanical Engineering",
+  "file": "4351902-manufacturing-engineering-3"
+ },
+ {
+  "code": "4300021",
+  "name": "Entrepreneurship & Start-ups",
+  "group": "Diploma Semester 5, Mechanical Engineering",
+  "file": "4300021-entrepreneurship-and-start-ups"
+ },
+ {
+  "code": "4361901",
+  "name": "Industrial Engineering and Management",
+  "group": "Diploma Semester 6, Mechanical Engineering",
+  "file": "4361901-industrial-engineering-and-management"
+ },
+ {
+  "code": "4361907",
+  "name": "Fabrication Technology",
+  "group": "Diploma Semester 6, Mechanical Engineering",
+  "file": "4361907-fabrication-technology"
+ },
+ {
+  "code": "4351601",
+  "name": "Foundation of AI and ML",
+  "group": "Diploma Semester 5, Information Technology",
+  "file": "4351601-foundation-of-ai-and-ml"
+ },
+ {
+  "code": "4351603",
+  "name": "Advanced Java Programming",
+  "group": "Diploma Semester 5, Information Technology",
+  "file": "4351603-advanced-java-programming"
+ },
+ {
+  "code": "4350501",
+  "name": "Mass Transfer - II",
+  "group": "Diploma Semester 5, Chemical Engineering",
+  "file": "4350501-mass-transfer-ii"
+ },
+ {
+  "code": "4335801",
+  "name": "Engineering Mechanics",
+  "group": "Diploma Semester 3, Printing Technology",
+  "file": "4335801-engineering-mechanics"
+ }
 ]
