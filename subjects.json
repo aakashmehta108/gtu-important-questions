@@ -190,5 +190,11 @@
   "name": "Engineering Mechanics",
   "group": "Diploma Semester 3, Printing Technology",
   "file": "4335801-engineering-mechanics"
+ },
+ {
+  "code": "4360903",
+  "name": "Energy Conservation & Audit",
+  "group": "Diploma Semester 6, Electrical Engineering",
+  "file": "4360903-energy-conservation-and-audit"
  }
 ]

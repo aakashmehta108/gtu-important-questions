@@ -6542,5 +6542,17 @@
    "S2023",
    "W2022"
   ]
+ },
+ {
+  "code": "4360903",
+  "name": "Energy Conservation & Audit",
+  "stream": "DI",
+  "sessions": [
+   "S2026",
+   "W2025",
+   "S2025",
+   "W2024",
+   "S2024"
+  ]
  }
 ]
