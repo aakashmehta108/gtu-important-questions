@@ -6572,5 +6572,17 @@
    "S2026",
    "W2025"
   ]
+ },
+ {
+  "code": "4360501",
+  "name": "Chemical Reaction Engineering",
+  "stream": "DI",
+  "sessions": [
+   "S2026",
+   "W2025",
+   "S2025",
+   "W2024",
+   "S2024"
+  ]
  }
 ]

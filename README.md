@@ -50,6 +50,7 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | Subject Code | Subject | Question Set |
 |---|---|---|
 | 3360502 | Chemical Engineering Plant Economics | [Open questions](subjects/3360502-chemical-engineering-plant-economics.md) |
+| 4360501 | Chemical Reaction Engineering | [Open questions](subjects/4360501-chemical-reaction-engineering.md) |
 
 ## Diploma Semester 4, Electrical Engineering
 
