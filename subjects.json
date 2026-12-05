@@ -202,5 +202,11 @@
   "name": "Electrical Power Generation",
   "group": "Diploma Semester 3, Electrical Engineering",
   "file": "di03009021-electrical-power-generation"
+ },
+ {
+  "code": "DI03000101",
+  "name": "Electrical Power Transmission & Distribution",
+  "group": "Diploma Semester 3, Electrical Engineering",
+  "file": "di03000101-electrical-power-transmission-and-distribution"
  }
 ]

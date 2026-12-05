@@ -6563,5 +6563,14 @@
    "S2026",
    "W2025"
   ]
+ },
+ {
+  "code": "DI03000101",
+  "name": "Electrical Power Transmission & Distribution",
+  "stream": "DI",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
  }
 ]

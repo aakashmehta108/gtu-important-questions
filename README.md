@@ -84,6 +84,7 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | Subject Code | Subject | Question Set |
 |---|---|---|
 | DI03009021 | Electrical Power Generation | [Open questions](subjects/di03009021-electrical-power-generation.md) |
+| DI03000101 | Electrical Power Transmission & Distribution | [Open questions](subjects/di03000101-electrical-power-transmission-and-distribution.md) |
 
 ## Diploma Semester 6, Electrical Engineering
 
