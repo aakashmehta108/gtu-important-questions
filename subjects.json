@@ -208,5 +208,11 @@
   "name": "Electrical Power Transmission & Distribution",
   "group": "Diploma Semester 3, Electrical Engineering",
   "file": "di03000101-electrical-power-transmission-and-distribution"
+ },
+ {
+  "code": "DI05019031",
+  "name": "Computer Aided Design and Manufacturing",
+  "group": "Diploma Semester 5, Mechanical Engineering",
+  "file": "di05019031-computer-aided-design-and-manufacturing"
  }
 ]

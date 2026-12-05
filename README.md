@@ -86,6 +86,12 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | DI03009021 | Electrical Power Generation | [Open questions](subjects/di03009021-electrical-power-generation.md) |
 | DI03000101 | Electrical Power Transmission & Distribution | [Open questions](subjects/di03000101-electrical-power-transmission-and-distribution.md) |
 
+## Diploma Semester 5, Mechanical Engineering
+
+| Subject Code | Subject | Question Set |
+|---|---|---|
+| DI05019031 | Computer Aided Design and Manufacturing | [Open questions](subjects/di05019031-computer-aided-design-and-manufacturing.md) |
+
 ## Diploma Semester 6, Electrical Engineering
 
 | Subject Code | Subject | Question Set |
