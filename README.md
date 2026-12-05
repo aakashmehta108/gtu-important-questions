@@ -79,6 +79,12 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | 4335801 | Engineering Mechanics | [Open questions](subjects/4335801-engineering-mechanics.md) |
 | 4360903 | Energy Conservation & Audit | [Open questions](subjects/4360903-energy-conservation-and-audit.md) |
 
+## Diploma Semester 3, Electrical Engineering
+
+| Subject Code | Subject | Question Set |
+|---|---|---|
+| DI03009021 | Electrical Power Generation | [Open questions](subjects/di03009021-electrical-power-generation.md) |
+
 ## Diploma Semester 6, Electrical Engineering
 
 | Subject Code | Subject | Question Set |

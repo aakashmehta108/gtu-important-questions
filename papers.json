@@ -6554,5 +6554,14 @@
    "W2024",
    "S2024"
   ]
+ },
+ {
+  "code": "DI03009021",
+  "name": "Electrical Power Generation",
+  "stream": "DI",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
  }
 ]

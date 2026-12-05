@@ -196,5 +196,11 @@
   "name": "Energy Conservation & Audit",
   "group": "Diploma Semester 6, Electrical Engineering",
   "file": "4360903-energy-conservation-and-audit"
+ },
+ {
+  "code": "DI03009021",
+  "name": "Electrical Power Generation",
+  "group": "Diploma Semester 3, Electrical Engineering",
+  "file": "di03009021-electrical-power-generation"
  }
 ]
