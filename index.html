@@ -109,7 +109,7 @@
   }
 
   box.addEventListener('input', search);
-  fetch('subjects.json')
+  fetch('subjects.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) { subjects = data; render(subjects, ''); })
     .catch(function () { count.textContent = 'Could not load the subject list. Please check your internet and refresh.'; });

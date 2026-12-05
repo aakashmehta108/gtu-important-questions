@@ -118,7 +118,7 @@
   }
 
   box.addEventListener('input', search);
-  fetch('c2d.json')
+  fetch('c2d.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) { subjects = data; count.textContent = subjects.length + ' C2D subjects indexed. Type a code to search.'; })
     .catch(function () { count.textContent = 'Could not load the paper list. Please check your internet and refresh.'; });
