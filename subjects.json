@@ -220,5 +220,11 @@
   "name": "Chemical Reaction Engineering",
   "group": "Diploma Semester 6, Chemical Engineering",
   "file": "4360501-chemical-reaction-engineering"
+ },
+ {
+  "code": "4360904",
+  "name": "Green Technology",
+  "group": "Diploma Semester 6, Electrical Engineering",
+  "file": "4360904-green-technology"
  }
 ]

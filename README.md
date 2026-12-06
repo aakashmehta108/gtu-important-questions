@@ -99,6 +99,7 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 |---|---|---|
 | 4360901 | Electrical Installation, Commissioning and Maintenance | [Open questions](subjects/4360901-electrical-installation-commissioning-maintenance.md) |
 | 4360902 | Microprocessor and Controller Applications | [Open questions](subjects/4360902-microprocessor-and-controller-applications.md) |
+| 4360904 | Green Technology | [Open questions](subjects/4360904-green-technology.md) |
 
 ## Diploma Semester 6, Computer Engineering
 
