@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electro Tutor — Student Portal</title>
+<meta name="theme-color" content="#123c69">
+<style>
+  :root {
+    --ink: #0b1a2e; --navy: #123c69; --navy2: #0d2c4f; --gold: #e8871e; --gold2: #f5b942;
+    --txt: #1c2733; --mut: #5a6a7a; --line: rgba(18,60,105,.10);
+    --card-sh: 0 12px 32px rgba(11,26,46,.09), 0 2px 6px rgba(11,26,46,.05);
+    --r-lg: 20px; --r-md: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--txt); background: #edf0f5; background-image: radial-gradient(1100px 480px at 50% -160px, #d7e4f5 0%, rgba(215,228,245,0) 70%); -webkit-font-smoothing: antialiased; }
+  header { background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 55%, #17608f 100%); color: #fff; padding: 26px 16px 22px; text-align: center; border-radius: 0 0 26px 26px; box-shadow: 0 14px 34px rgba(11,26,46,.28); position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 180px at 82% -40px, rgba(245,185,66,.28), rgba(245,185,66,0) 70%); pointer-events: none; }
+  header h1 { font-size: 25px; letter-spacing: .3px; font-weight: 800; position: relative; z-index: 1; }
+  header p { font-size: 13px; opacity: .82; margin-top: 5px; line-height: 1.5; position: relative; z-index: 1; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px 14px 6px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; margin-bottom: 14px; box-shadow: var(--card-sh); }
+  .card h2 { font-size: 17px; color: var(--navy); margin-bottom: 10px; font-weight: 800; letter-spacing: .2px; }
+  .card h2::after { content: ""; display: block; width: 36px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--gold2)); margin-top: 7px; }
+  .card h3 { font-size: 14.5px; color: var(--navy); margin: 14px 0 6px; font-weight: 800; }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: #44536a; margin: 12px 0 5px; letter-spacing: .4px; text-transform: uppercase; }
+  input, select, textarea { width: 100%; font-size: 15.5px; padding: 13px 14px; border: 1.5px solid #d3dce5; border-radius: var(--r-md); background: #f7f9fc; outline: none; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; font-family: inherit; }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 4px rgba(232,135,30,.16); }
+  textarea { min-height: 74px; resize: vertical; }
+  .btn { display: inline-block; background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; font-weight: 700; font-size: 15.5px; padding: 14px 20px; border: none; border-radius: var(--r-md); cursor: pointer; margin-top: 14px; width: 100%; text-align: center; text-decoration: none; box-shadow: 0 8px 20px rgba(18,60,105,.28); letter-spacing: .2px; transition: transform .08s ease, filter .15s ease; }
+  .btn:active { transform: scale(.97); filter: brightness(1.12); }
+  .btn.orange { background: linear-gradient(135deg, var(--gold2) 0%, var(--gold) 100%); color: #231303; box-shadow: 0 8px 20px rgba(232,135,30,.35); }
+  .btn.green { background: linear-gradient(135deg, #27ae60, #1e8e3e); box-shadow: 0 8px 20px rgba(30,142,62,.30); }
+  .btn.red { background: linear-gradient(135deg, #d43a31, #b3261e); box-shadow: 0 8px 20px rgba(179,38,30,.28); }
+  .btn.small { width: auto; padding: 9px 16px; font-size: 13.5px; margin-top: 6px; border-radius: 11px; }
+  .btn.ghost { background: #fff; color: var(--navy); border: 1.5px solid rgba(18,60,105,.35); box-shadow: none; }
+  .btnrow { display: flex; gap: 9px; flex-wrap: wrap; }
+  .btnrow .btn { flex: 1; min-width: 110px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px; box-shadow: var(--card-sh); }
+  .tab { flex: 1; min-width: 58px; text-align: center; padding: 11px 4px; background: transparent; border: none; border-radius: 999px; font-weight: 700; font-size: 13px; color: var(--mut); cursor: pointer; transition: background .2s ease, color .2s ease; }
+  .tab.on { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; box-shadow: 0 6px 16px rgba(18,60,105,.30); }
+  .hero { background: linear-gradient(140deg, var(--navy2) 0%, var(--navy) 52%, #17608f 100%); border: none; color: #fff; box-shadow: 0 18px 38px rgba(11,26,46,.32); position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(360px 170px at 88% -30px, rgba(245,185,66,.35), rgba(245,185,66,0) 70%); pointer-events: none; }
+  .hero .who { font-size: 19px; font-weight: 800; position: relative; z-index: 1; }
+  .hero .sub { font-size: 13px; color: rgba(255,255,255,.78); margin-top: 3px; position: relative; z-index: 1; }
+  .hero .btn.ghost { background: rgba(255,255,255,.10); color: #fff; border: 1.5px solid rgba(255,255,255,.45); position: relative; z-index: 1; }
+  .stats { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 4px; }
+  .stat { flex: 1; min-width: 100px; background: #f7f9fc; border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px; text-align: center; }
+  .stat .v { font-size: 22px; font-weight: 800; color: var(--navy); }
+  .stat .k { font-size: 11.5px; color: var(--mut); text-transform: uppercase; letter-spacing: .4px; font-weight: 700; margin-top: 2px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 11px 2px; border-top: 1px solid #eef1f5; gap: 8px; }
+  .row:first-of-type { border-top: none; }
+  .row .t { font-size: 14.5px; font-weight: 600; }
+  .row .s { font-size: 12.5px; color: var(--mut); margin-top: 1px; line-height: 1.45; }
+  .msg { font-size: 13.5px; text-align: center; min-height: 18px; margin: 8px 0; color: #37475a; }
+  .err { color: #b3261e; }
+  .ok { color: #1e8e3e; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #fdf3e3; color: #8a6d1e; white-space: nowrap; }
+  .pill.done { background: #e2f2e5; color: #1e8e3e; }
+  .pill.no { background: #fbe7e5; color: #b3261e; }
+  .note { font-size: 12.5px; color: var(--mut); line-height: 1.55; }
+  footer { text-align: center; font-size: 12px; color: #5a6a7a; padding: 10px 16px 26px; }
+  .hidden { display: none; }
+  .iconbtn { display: inline-block; font-size: 13px; font-weight: 700; padding: 8px 13px; border-radius: 11px; border: 1px solid #d3dce5; background: #fff; color: var(--navy); cursor: pointer; text-decoration: none; margin: 2px 2px 2px 0; transition: transform .08s ease, background .15s ease; }
+  .iconbtn:active { transform: scale(.96); }
+  .iconbtn.danger { background: #fbe7e5; border-color: #b3261e; color: #b3261e; }
+  .attbtn { flex: 1; padding: 10px 4px; border-radius: 11px; border: 1.5px solid #d3dce5; background: #f7f9fc; font-weight: 700; font-size: 13.5px; cursor: pointer; color: var(--mut); }
+  .attbtn.p.on { background: #e2f2e5; border-color: #1e8e3e; color: #1e8e3e; }
+  .attbtn.a.on { background: #fbe7e5; border-color: #b3261e; color: #b3261e; }
+  :focus-visible { outline: 3px solid rgba(232,135,30,.55); outline-offset: 2px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .card { animation: fadeUp .35s ease both; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="appTitle">Electro Tutor</h1>
+  <p id="appSubtitle">Student Portal</p>
+</header>
+<div class="wrap">
+
+  <div id="loginView">
+    <div class="card">
+      <h2>Login</h2>
+      <label>I am a</label>
+      <select id="loginRole">
+        <option value="student">Student</option>
+        <option value="parent">Parent</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Admin</option>
+      </select>
+      <label id="loginIdLabel">Mobile Number</label>
+      <input type="text" id="loginId" placeholder="e.g. 9876543210" autocomplete="off">
+      <label>PIN</label>
+      <input type="password" id="loginPin" placeholder="Your PIN" inputmode="numeric">
+      <button class="btn" id="loginBtn">Login</button>
+      <div class="msg" id="loginMsg"></div>
+      <p class="note">Accounts are created by the class admin only. If you do not have an account or forgot your PIN, ask in class.</p>
+    </div>
+
+    <div class="card">
+      <h2>Employers: Post a Job</h2>
+      <p class="note">Hiring? Post a vacancy for our students. No account needed. The job appears to students after admin approval.</p>
+      <label>Company Name</label>
+      <input type="text" id="jobCompany" placeholder="Company name">
+      <label>Contact Person</label>
+      <input type="text" id="jobContact" placeholder="Your name">
+      <label>Mobile Number</label>
+      <input type="text" id="jobMobile" placeholder="e.g. 9876543210" inputmode="numeric">
+      <label>Job Title</label>
+      <input type="text" id="jobTitle" placeholder="e.g. Electrician Trainee">
+      <label>Location</label>
+      <input type="text" id="jobLocation" placeholder="e.g. Vadodara">
+      <label>Salary</label>
+      <input type="text" id="jobSalary" placeholder="e.g. 12000 per month">
+      <label>Who Can Apply</label>
+      <input type="text" id="jobWho" placeholder="e.g. ITI / Diploma / BE students">
+      <label>Job Description</label>
+      <textarea id="jobDesc" placeholder="Work details, timing, requirements"></textarea>
+      <button class="btn orange" id="postJobBtn">Submit Job for Approval</button>
+      <div class="msg" id="jobMsg"></div>
+    </div>
+  </div>
+
+  <div id="appView" class="hidden">
+    <div class="card hero">
+      <div class="who" id="whoLine">Welcome</div>
+      <div class="sub" id="whoSub"></div>
+      <button class="btn ghost small" id="logoutBtn" style="float:right">Logout</button>
+      <div style="clear:both"></div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="msg" id="appMsg"></div>
+
+    <div id="tab-home"></div>
+    <div id="tab-accounts" class="hidden"></div>
+    <div id="tab-attendance" class="hidden"></div>
+    <div id="tab-fees" class="hidden"></div>
+    <div id="tab-tests" class="hidden"></div>
+    <div id="tab-homework" class="hidden"></div>
+    <div id="tab-jobs" class="hidden"></div>
+    <div id="tab-students" class="hidden"></div>
+    <div id="tab-settings" class="hidden"></div>
+  </div>
+
+</div>
+<footer id="appFooter">Prepared by Electro Tutor.</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ================= CONFIG ================= */
+var APP_NAME = 'Electro Tutor';            /* <-- rename the app here, one place */
+var APP_SUBTITLE = 'Student Portal';
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB2lUglPKMLamxdV2G5bnuM5un9xHNzk54",
+  authDomain: "et-coins.firebaseapp.com",
+  projectId: "et-coins",
+  storageBucket: "et-coins.firebasestorage.app",
+  messagingSenderId: "627924470957",
+  appId: "1:627924470957:web:71249493cdb08e90e28a24"
+};
+var DEFAULT_ADMIN_ID = 'admin01';
+var DEFAULT_ADMIN_PIN = '1234';
+
+document.title = APP_NAME + ' — ' + APP_SUBTITLE;
+$('appTitle').textContent = APP_NAME;
+$('appSubtitle').textContent = APP_SUBTITLE;
+$('appFooter').textContent = 'Prepared by ' + APP_NAME + '.';
+
+function $(id) { return document.getElementById(id); }
+async function sha256(text) {
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+}
+function nowStr() { return new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function setMsg(el, text, ok) { el.textContent = text || ''; el.className = 'msg ' + (ok === true ? 'ok' : ok === false ? 'err' : ''); }
+function appMsg(text, ok) { setMsg($('appMsg'), text, ok); }
+function vibrate(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
+
+/* ================= STORE (Firestore, portal_ collections only) ================= */
+var Store = (function () {
+  firebase.initializeApp(FIREBASE_CONFIG);
+  var db = firebase.firestore();
+  return {
+    async get(coll, id) {
+      var s = await db.collection(coll).doc(id).get();
+      return s.exists ? Object.assign({ _id: s.id }, s.data()) : null;
+    },
+    async set(coll, id, obj) { await db.collection(coll).doc(id).set(obj); },
+    async add(coll, obj) { var r = await db.collection(coll).add(obj); return r.id; },
+    async del(coll, id) { await db.collection(coll).doc(id).delete(); },
+    async all(coll) {
+      var s = await db.collection(coll).get();
+      var out = []; s.forEach(function (doc) { out.push(Object.assign({ _id: doc.id }, doc.data())); });
+      return out;
+    }
+  };
+})();
+
+var C = {
+  meta: 'portal_meta', admins: 'portal_admins', teachers: 'portal_teachers',
+  students: 'portal_students', parents: 'portal_parents', attendance: 'portal_attendance',
+  fees: 'portal_fees', tests: 'portal_tests', homework: 'portal_homework',
+  jobs: 'portal_jobs', applications: 'portal_applications'
+};
+
+async function seed() {
+  var settings = await Store.get(C.meta, 'settings');
+  if (!settings) {
+    await Store.set(C.meta, 'settings', { adminPinHash: await sha256(DEFAULT_ADMIN_PIN), createdAt: nowStr() });
+  }
+}
+</script>
+<script>
+/* ================= APP ================= */
+var me = null;         // { id, role, name }
+var SESSION_KEY = 'etportal_session_v1';
+var cache = { teachers: [], students: [], parents: [], attendance: [], fees: [], tests: [], homework: [], jobs: [], applications: [] };
+var editing = { kind: null, id: null };
+var attDraft = {};     // studentId -> 'present'|'absent' while marking
+
+function saveSession(pinHash) { try { localStorage.setItem(SESSION_KEY, JSON.stringify({ id: me.id, role: me.role, name: me.name, pinHash: pinHash })); } catch (e) {} }
+function clearSession() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+function studentName(id) { var s = cache.students.find(function (x) { return x._id === id; }); return s ? s.name : id; }
+function feeOf(studentId) { return cache.fees.find(function (f) { return f.studentId === studentId; }) || null; }
+function feeStatus(f) {
+  if (!f) return { label: 'Not set', cls: '' };
+  var total = Number(f.total) || 0, paid = Number(f.paid) || 0;
+  if (total > 0 && paid >= total) return { label: 'Paid', cls: 'done' };
+  if (paid > 0) return { label: 'Part paid', cls: '' };
+  return { label: 'Pending', cls: 'no' };
+}
+function attStats(studentId) {
+  var mine = cache.attendance.filter(function (a) { return a.studentId === studentId; });
+  var present = mine.filter(function (a) { return a.status === 'present'; }).length;
+  return { total: mine.length, present: present, pct: mine.length ? Math.round(present * 100 / mine.length) : null };
+}
+
+async function refreshAll() {
+  cache.teachers = (await Store.all(C.teachers)).sort(function (a, b) { return a.name.localeCompare(b.name); });
+  cache.students = (await Store.all(C.students)).sort(function (a, b) { return a.name.localeCompare(b.name); });
+  cache.parents = (await Store.all(C.parents)).sort(function (a, b) { return a.name.localeCompare(b.name); });
+  cache.attendance = (await Store.all(C.attendance)).sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+  cache.fees = await Store.all(C.fees);
+  cache.tests = (await Store.all(C.tests)).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.homework = (await Store.all(C.homework)).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.jobs = (await Store.all(C.jobs)).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.applications = (await Store.all(C.applications)).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+}
+
+/* ---------- Login ---------- */
+$('loginRole').addEventListener('change', function () {
+  var admin = $('loginRole').value === 'admin';
+  $('loginIdLabel').textContent = admin ? 'Admin ID' : 'Mobile Number';
+  $('loginId').placeholder = admin ? 'e.g. ' + DEFAULT_ADMIN_ID : 'e.g. 9876543210';
+});
+
+async function checkLogin(role, id, hash) {
+  if (role === 'admin') {
+    var settings = await Store.get(C.meta, 'settings');
+    var adminDoc = await Store.get(C.admins, id);
+    var okLegacy = id === DEFAULT_ADMIN_ID && settings && settings.adminPinHash === hash;
+    var okMulti = adminDoc && adminDoc.pinHash === hash;
+    if (!okLegacy && !okMulti) return null;
+    return { id: id, role: 'admin', name: adminDoc && adminDoc.name ? adminDoc.name : 'Admin' };
+  }
+  var coll = role === 'teacher' ? C.teachers : role === 'parent' ? C.parents : C.students;
+  var doc = await Store.get(coll, id);
+  if (!doc || doc.pinHash !== hash) return null;
+  var m = { id: id, role: role, name: doc.name };
+  if (role === 'parent') m.studentId = doc.studentId;
+  return m;
+}
+
+$('loginBtn').addEventListener('click', async function () {
+  var role = $('loginRole').value, id = $('loginId').value.trim(), pin = $('loginPin').value;
+  if (!id || !pin) { setMsg($('loginMsg'), 'Enter ID and PIN.', false); return; }
+  setMsg($('loginMsg'), 'Checking...');
+  try {
+    await seed();
+    var hash = await sha256(pin);
+    var found = await checkLogin(role, id, hash);
+    if (!found) { setMsg($('loginMsg'), 'Wrong ID or PIN, or account not found.', false); return; }
+    me = found;
+    saveSession(hash);
+    enterApp();
+    appMsg('Welcome, ' + me.name + '!', true);
+  } catch (e) {
+    setMsg($('loginMsg'), 'Something went wrong. Check internet and try again.', false);
+  }
+});
+$('logoutBtn').addEventListener('click', function () { clearSession(); location.reload(); });
+
+async function enterApp() {
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  var roleLabel = { admin: 'Admin', teacher: 'Teacher', student: 'Student', parent: 'Parent' }[me.role];
+  $('whoLine').textContent = me.name;
+  $('whoSub').textContent = roleLabel + ' account (' + me.id + ')' + (me.role === 'parent' ? ' · Child: ' + studentName(me.studentId) : '');
+  buildTabs();
+  await refreshAll();
+  showTab('home');
+  renderAll();
+}
+
+async function restoreSession() {
+  var raw;
+  try { raw = localStorage.getItem(SESSION_KEY); } catch (e) { return; }
+  if (!raw) return;
+  var s;
+  try { s = JSON.parse(raw); } catch (e) { return; }
+  if (!s || !s.id || !s.pinHash || !s.role) return;
+  try {
+    await seed();
+    var found = await checkLogin(s.role, s.id, s.pinHash);
+    if (!found) { clearSession(); return; }
+    me = found;
+    enterApp();
+  } catch (e) { /* stay on the login screen */ }
+}
+restoreSession();
+
+/* ---------- Public job posting (no account) ---------- */
+$('postJobBtn').addEventListener('click', async function () {
+  var company = $('jobCompany').value.trim(), contact = $('jobContact').value.trim(),
+      mobile = $('jobMobile').value.trim(), title = $('jobTitle').value.trim(),
+      loc = $('jobLocation').value.trim(), salary = $('jobSalary').value.trim(),
+      who = $('jobWho').value.trim(), desc = $('jobDesc').value.trim();
+  if (!company || !contact || !mobile || !title) { setMsg($('jobMsg'), 'Company, contact person, mobile and job title are required.', false); return; }
+  setMsg($('jobMsg'), 'Submitting...');
+  try {
+    await Store.add(C.jobs, {
+      company: company, contactPerson: contact, mobile: mobile, title: title,
+      location: loc, salary: salary, description: desc, whoCanApply: who,
+      status: 'pending', date: todayStr(), ts: Date.now()
+    });
+    ['jobCompany', 'jobContact', 'jobMobile', 'jobTitle', 'jobLocation', 'jobSalary', 'jobWho', 'jobDesc'].forEach(function (i) { $(i).value = ''; });
+    setMsg($('jobMsg'), 'Job submitted. It will appear to students after admin approval.', true);
+  } catch (e) {
+    setMsg($('jobMsg'), 'Could not submit. Check internet and try again.', false);
+  }
+});
+
+/* ---------- Tabs ---------- */
+var TAB_DEFS = {
+  admin:   [['home', 'Home'], ['accounts', 'Accounts'], ['attendance', 'Attendance'], ['fees', 'Fees'], ['tests', 'Tests'], ['homework', 'Homework'], ['jobs', 'Jobs'], ['settings', 'Settings']],
+  teacher: [['home', 'Home'], ['attendance', 'Attendance'], ['tests', 'Tests'], ['homework', 'Homework'], ['students', 'Students']],
+  student: [['home', 'Home'], ['tests', 'My Marks'], ['homework', 'Homework'], ['jobs', 'Jobs']],
+  parent:  [['home', 'Home'], ['tests', 'Marks'], ['homework', 'Homework']]
+};
+var curTab = 'home';
+function buildTabs() {
+  var defs = TAB_DEFS[me.role] || [];
+  $('tabs').innerHTML = defs.map(function (d) {
+    return '<button class="tab' + (d[0] === curTab ? ' on' : '') + '" data-tab="' + d[0] + '">' + d[1] + '</button>';
+  }).join('');
+  Array.prototype.forEach.call($('tabs').querySelectorAll('.tab'), function (b) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); });
+  });
+}
+function showTab(t) {
+  curTab = t;
+  ['home', 'accounts', 'attendance', 'fees', 'tests', 'homework', 'jobs', 'students', 'settings'].forEach(function (x) {
+    var el = $('tab-' + x); if (el) el.classList.toggle('hidden', x !== t);
+  });
+  buildTabs();
+  renderAll();
+}
+function renderAll() {
+  if (!me) return;
+  renderHome(); renderAccounts(); renderAttendance(); renderFees(); renderTests(); renderHomework(); renderJobs(); renderStudents(); renderSettings();
+}
+
+/* ---------- Home ---------- */
+function renderHome() {
+  var el = $('tab-home'); if (!el || curTab !== 'home') return;
+  var html = '';
+  if (me.role === 'admin') {
+    var pending = cache.jobs.filter(function (j) { return j.status === 'pending'; }).length;
+    html = '<div class="card"><h2>Class Overview</h2><div class="stats">' +
+      '<div class="stat"><div class="v">' + cache.students.length + '</div><div class="k">Students</div></div>' +
+      '<div class="stat"><div class="v">' + cache.teachers.length + '</div><div class="k">Teachers</div></div>' +
+      '<div class="stat"><div class="v">' + cache.parents.length + '</div><div class="k">Parents</div></div>' +
+      '<div class="stat"><div class="v">' + pending + '</div><div class="k">Jobs waiting approval</div></div>' +
+      '<div class="stat"><div class="v">' + cache.applications.length + '</div><div class="k">Job applications</div></div>' +
+      '</div><p class="note" style="margin-top:10px">Use the tabs above to manage accounts, attendance, fees, tests, homework and jobs.</p></div>';
+  } else if (me.role === 'teacher') {
+    html = '<div class="card"><h2>Welcome</h2><p class="note">' + cache.students.length + ' students in the class. Mark attendance, enter test marks and add homework from the tabs above.</p></div>' + homeworkListHtml();
+  } else {
+    var sid = me.role === 'parent' ? me.studentId : me.id;
+    var st = attStats(sid), f = feeOf(sid), fs = feeStatus(f);
+    var myTests = cache.tests.filter(function (t) { return t.studentId === sid; });
+    var lastTest = myTests.length ? myTests[0] : null;
+    html = '<div class="card"><h2>' + (me.role === 'parent' ? esc(studentName(sid)) + ' — Overview' : 'My Overview') + '</h2><div class="stats">' +
+      '<div class="stat"><div class="v">' + (st.pct === null ? '—' : st.pct + '%') + '</div><div class="k">Attendance (' + st.present + '/' + st.total + ')</div></div>' +
+      '<div class="stat"><div class="v">' + fs.label + '</div><div class="k">Fees' + (f ? ' (₹' + (Number(f.paid) || 0) + ' / ₹' + (Number(f.total) || 0) + ')' : '') + '</div></div>' +
+      '<div class="stat"><div class="v">' + (lastTest ? lastTest.marks + '/' + lastTest.maxMarks : '—') + '</div><div class="k">' + (lastTest ? esc(lastTest.testName) : 'No tests yet') + '</div></div>' +
+      '</div></div>' + homeworkListHtml();
+  }
+  el.innerHTML = html;
+}
+
+/* ---------- Accounts (admin) ---------- */
+function accountFormHtml(kind) {
+  var isEdit = editing.kind === kind && editing.id;
+  var doc = isEdit ? (kind === 'teacher' ? cache.teachers : kind === 'student' ? cache.students : cache.parents).find(function (x) { return x._id === editing.id; }) : null;
+  var studentOptions = cache.students.map(function (s) {
+    return '<option value="' + esc(s._id) + '"' + (doc && doc.studentId === s._id ? ' selected' : '') + '>' + esc(s.name) + ' (' + esc(s._id) + ')</option>';
+  }).join('');
+  return '<h3>' + (isEdit ? 'Edit ' : 'Add ') + kind + '</h3>' +
+    '<label>Name</label><input type="text" id="accName_' + kind + '" value="' + (doc ? esc(doc.name) : '') + '">' +
+    '<label>Mobile Number (login ID)</label><input type="text" id="accId_' + kind + '" value="' + (doc ? esc(doc._id) : '') + '"' + (isEdit ? ' disabled' : '') + ' inputmode="numeric">' +
+    (kind === 'teacher' ? '<label>Subject</label><input type="text" id="accExtra_' + kind + '" value="' + (doc ? esc(doc.subject || '') : '') + '">' : '') +
+    (kind === 'student' ? '<label>Class / Batch</label><input type="text" id="accExtra_' + kind + '" value="' + (doc ? esc(doc.std || '') : '') + '" placeholder="e.g. Sem 3 Electrical">' : '') +
+    (kind === 'parent' ? '<label>Linked Student</label><select id="accExtra_' + kind + '">' + studentOptions + '</select>' : '') +
+    '<label>' + (isEdit ? 'New PIN (leave blank to keep)' : 'PIN') + '</label><input type="text" id="accPin_' + kind + '" inputmode="numeric" placeholder="4 to 6 digits">' +
+    '<div class="btnrow"><button class="btn small" onclick="saveAccount(\'' + kind + '\')">' + (isEdit ? 'Save changes' : 'Create account') + '</button>' +
+    (isEdit ? '<button class="btn ghost small" onclick="cancelEdit()">Cancel</button>' : '') + '</div>';
+}
+function accountListHtml(kind, list, extraFn) {
+  if (!list.length) return '<p class="note">No ' + kind + ' accounts yet.</p>';
+  return list.map(function (a) {
+    return '<div class="row"><div><div class="t">' + esc(a.name) + '</div><div class="s">' + esc(a._id) + (extraFn ? ' · ' + extraFn(a) : '') + '</div></div>' +
+      '<div><button class="iconbtn" onclick="editAccount(\'' + kind + '\',\'' + esc(a._id) + '\')">Edit</button>' +
+      '<button class="iconbtn danger" onclick="deleteAccount(\'' + kind + '\',\'' + esc(a._id) + '\')">Delete</button></div></div>';
+  }).join('');
+}
+function renderAccounts() {
+  var el = $('tab-accounts'); if (!el || curTab !== 'accounts' || me.role !== 'admin') return;
+  el.innerHTML = '<div class="card"><h2>Teachers</h2>' + accountFormHtml('teacher') + accountListHtml('teacher', cache.teachers, function (a) { return esc(a.subject || ''); }) + '</div>' +
+    '<div class="card"><h2>Students</h2>' + accountFormHtml('student') + accountListHtml('student', cache.students, function (a) { return esc(a.std || ''); }) + '</div>' +
+    '<div class="card"><h2>Parents</h2>' + accountFormHtml('parent') + accountListHtml('parent', cache.parents, function (a) { return 'child: ' + esc(studentName(a.studentId)); }) + '</div>';
+}
+window.editAccount = function (kind, id) { editing = { kind: kind, id: id }; renderAccounts(); window.scrollTo(0, 0); };
+window.cancelEdit = function () { editing = { kind: null, id: null }; renderAccounts(); };
+window.saveAccount = async function (kind) {
+  var isEdit = editing.kind === kind && editing.id;
+  var name = $('accName_' + kind).value.trim();
+  var id = isEdit ? editing.id : $('accId_' + kind).value.trim();
+  var pin = $('accPin_' + kind).value.trim();
+  var extraEl = $('accExtra_' + kind);
+  var extra = extraEl ? extraEl.value.trim() : '';
+  if (!name || !id) { appMsg('Name and mobile number are required.', false); return; }
+  if (!isEdit && !pin) { appMsg('Set a PIN for the new account.', false); return; }
+  var coll = kind === 'teacher' ? C.teachers : kind === 'student' ? C.students : C.parents;
+  var list = kind === 'teacher' ? cache.teachers : kind === 'student' ? cache.students : cache.parents;
+  var old = list.find(function (x) { return x._id === id; });
+  if (!isEdit && old) { appMsg('An account with this mobile number already exists.', false); return; }
+  try {
+    var pinHash = pin ? await sha256(pin) : old.pinHash;
+    var createdAt = old && old.createdAt ? old.createdAt : nowStr();
+    var doc;
+    if (kind === 'teacher') doc = { name: name, pinHash: pinHash, subject: extra, createdAt: createdAt };
+    else if (kind === 'student') doc = { name: name, pinHash: pinHash, std: extra, createdAt: createdAt };
+    else doc = { name: name, pinHash: pinHash, studentId: extra, createdAt: createdAt };
+    await Store.set(coll, id, doc);
+    editing = { kind: null, id: null };
+    await refreshAll(); renderAll();
+    appMsg(kind + ' account ' + (isEdit ? 'updated' : 'created') + ' for ' + name + ' (' + id + ').' + (pin ? ' PIN set as entered.' : ''), true);
+  } catch (e) { appMsg('Could not save. Check internet and try again.', false); }
+};
+window.deleteAccount = async function (kind, id) {
+  if (!confirm('Delete this ' + kind + ' account (' + id + ')? This cannot be undone.')) return;
+  var coll = kind === 'teacher' ? C.teachers : kind === 'student' ? C.students : C.parents;
+  try {
+    await Store.del(coll, id);
+    if (editing.id === id) editing = { kind: null, id: null };
+    await refreshAll(); renderAll();
+    appMsg('Account deleted.', true);
+  } catch (e) { appMsg('Could not delete. Check internet and try again.', false); }
+};
+
+/* ---------- Attendance ---------- */
+function renderAttendance() {
+  var el = $('tab-attendance'); if (!el || curTab !== 'attendance') return;
+  var canMark = me.role === 'teacher' || me.role === 'admin';
+  var html = '';
+  if (canMark) {
+    var date = $('attDateVal') ? $('attDateVal').value : todayStr();
+    html += '<div class="card"><h2>Mark Attendance</h2>' +
+      '<label>Date</label><input type="date" id="attDateVal" value="' + date + '" onchange="attDraft={};renderAttendance()">';
+    if (!cache.students.length) html += '<p class="note">No students yet. Admin must create student accounts first.</p>';
+    cache.students.forEach(function (s) {
+      var existing = cache.attendance.find(function (a) { return a.studentId === s._id && a.date === date; });
+      var cur = attDraft[s._id] || (existing ? existing.status : 'present');
+      attDraft[s._id] = cur;
+      html += '<div class="row"><div><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s._id) + (existing ? ' · saved: ' + existing.status : '') + '</div></div>' +
+        '<div style="display:flex;gap:6px;min-width:150px"><button class="attbtn p' + (cur === 'present' ? ' on' : '') + '" onclick="setAtt(\'' + esc(s._id) + '\',\'present\')">Present</button>' +
+        '<button class="attbtn a' + (cur === 'absent' ? ' on' : '') + '" onclick="setAtt(\'' + esc(s._id) + '\',\'absent\')">Absent</button></div></div>';
+    });
+    if (cache.students.length) html += '<button class="btn" onclick="saveAttendance()">Save Attendance</button>';
+    html += '</div>';
+  }
+  if (me.role === 'admin') {
+    html += '<div class="card"><h2>Attendance Records</h2>';
+    if (!cache.attendance.length) html += '<p class="note">No attendance marked yet.</p>';
+    cache.attendance.slice(0, 200).forEach(function (a) {
+      html += '<div class="row"><div><div class="t">' + esc(studentName(a.studentId)) + '</div><div class="s">' + esc(a.date) + ' · by ' + esc(a.by || '') + '</div></div><span class="pill ' + (a.status === 'present' ? 'done' : 'no') + '">' + a.status + '</span></div>';
+    });
+    html += '</div>';
+  }
+  el.innerHTML = html;
+}
+window.setAtt = function (sid, status) { attDraft[sid] = status; renderAttendance(); };
+window.saveAttendance = async function () {
+  var date = $('attDateVal').value;
+  if (!date) { appMsg('Pick a date first.', false); return; }
+  try {
+    for (var i = 0; i < cache.students.length; i++) {
+      var s = cache.students[i];
+      var status = attDraft[s._id] || 'present';
+      var existing = cache.attendance.find(function (a) { return a.studentId === s._id && a.date === date; });
+      var doc = { studentId: s._id, date: date, status: status, by: me.id, ts: existing && existing.ts ? existing.ts : Date.now() };
+      if (existing) await Store.set(C.attendance, existing._id, doc);
+      else await Store.add(C.attendance, doc);
+    }
+    attDraft = {};
+    await refreshAll(); renderAll();
+    appMsg('Attendance saved for ' + date + '.', true);
+  } catch (e) { appMsg('Could not save attendance. Check internet and try again.', false); }
+};
+
+/* ---------- Fees ---------- */
+function renderFees() {
+  var el = $('tab-fees'); if (!el || curTab !== 'fees' || me.role !== 'admin') return;
+  var html = '<div class="card"><h2>Fees (Admin)</h2>';
+  if (!cache.students.length) html += '<p class="note">No students yet.</p>';
+  cache.students.forEach(function (s) {
+    var f = feeOf(s._id), fs = feeStatus(f);
+    html += '<div class="row"><div><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s._id) + (f && f.note ? ' · ' + esc(f.note) : '') + (f && f.updatedAt ? ' · updated ' + esc(f.updatedAt) : '') + '</div></div><span class="pill ' + fs.cls + '">' + fs.label + (f ? ' ₹' + (Number(f.paid) || 0) + '/' + (Number(f.total) || 0) : '') + '</span></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px"><input type="number" id="feeTotal_' + esc(s._id) + '" placeholder="Total fees" value="' + (f ? (f.total || '') : '') + '" style="flex:1;min-width:100px"><input type="number" id="feePaid_' + esc(s._id) + '" placeholder="Paid" value="' + (f ? (f.paid || '') : '') + '" style="flex:1;min-width:90px"><input type="text" id="feeNote_' + esc(s._id) + '" placeholder="Note" value="' + (f ? esc(f.note || '') : '') + '" style="flex:1;min-width:100px"><button class="btn small" style="margin-top:0" onclick="saveFee(\'' + esc(s._id) + '\')">Save</button></div>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+window.saveFee = async function (sid) {
+  var total = Number($('feeTotal_' + sid).value) || 0;
+  var paid = Number($('feePaid_' + sid).value) || 0;
+  var note = $('feeNote_' + sid).value.trim();
+  try {
+    await Store.set(C.fees, sid, { studentId: sid, total: total, paid: paid, note: note, updatedAt: nowStr(), updatedBy: me.id });
+    await refreshAll(); renderAll();
+    appMsg('Fees updated for ' + studentName(sid) + '.', true);
+  } catch (e) { appMsg('Could not save fees. Check internet and try again.', false); }
+};
+
+/* ---------- Tests ---------- */
+function testsForHtml(sid) {
+  var list = cache.tests.filter(function (t) { return t.studentId === sid; });
+  if (!list.length) return '<p class="note">No test marks yet.</p>';
+  return list.map(function (t) {
+    return '<div class="row"><div><div class="t">' + esc(t.testName) + (t.subject ? ' · ' + esc(t.subject) : '') + '</div><div class="s">' + esc(t.date || '') + '</div></div><span class="amt-neutral" style="color:var(--navy);font-weight:800">' + t.marks + '/' + t.maxMarks + '</span></div>';
+  }).join('');
+}
+function renderTests() {
+  var el = $('tab-tests'); if (!el || curTab !== 'tests') return;
+  var html = '';
+  if (me.role === 'teacher' || me.role === 'admin') {
+    var opts = cache.students.map(function (s) { return '<option value="' + esc(s._id) + '">' + esc(s.name) + ' (' + esc(s._id) + ')</option>'; }).join('');
+    html += '<div class="card"><h2>Enter Test Marks</h2>' +
+      '<label>Student</label><select id="testStudent">' + opts + '</select>' +
+      '<label>Test Name</label><input type="text" id="testName" placeholder="e.g. Unit Test 1">' +
+      '<label>Subject</label><input type="text" id="testSubject" placeholder="e.g. Maths">' +
+      '<label>Date</label><input type="date" id="testDate" value="' + todayStr() + '">' +
+      '<div style="display:flex;gap:8px"><div style="flex:1"><label>Marks</label><input type="number" id="testMarks"></div><div style="flex:1"><label>Out of</label><input type="number" id="testMax" value="30"></div></div>' +
+      '<button class="btn" onclick="saveTest()">Save Marks</button></div>';
+    html += '<div class="card"><h2>All Test Marks</h2>';
+    if (!cache.tests.length) html += '<p class="note">No marks entered yet.</p>';
+    cache.tests.slice(0, 200).forEach(function (t) {
+      html += '<div class="row"><div><div class="t">' + esc(studentName(t.studentId)) + ' — ' + esc(t.testName) + '</div><div class="s">' + esc(t.subject || '') + ' · ' + esc(t.date || '') + '</div></div><div><span style="font-weight:800;color:var(--navy)">' + t.marks + '/' + t.maxMarks + '</span> <button class="iconbtn danger" onclick="deleteTest(\'' + esc(t._id) + '\')">Delete</button></div></div>';
+    });
+    html += '</div>';
+  } else {
+    var sid = me.role === 'parent' ? me.studentId : me.id;
+    html = '<div class="card"><h2>' + (me.role === 'parent' ? esc(studentName(sid)) + ' — Test Marks' : 'My Test Marks') + '</h2>' + testsForHtml(sid) + '</div>';
+  }
+  el.innerHTML = html;
+}
+window.saveTest = async function () {
+  var sid = $('testStudent').value, name = $('testName').value.trim(), subj = $('testSubject').value.trim(),
+      date = $('testDate').value, marks = Number($('testMarks').value), max = Number($('testMax').value);
+  if (!sid || !name || isNaN(marks) || isNaN(max) || max <= 0) { appMsg('Pick a student, test name and valid marks.', false); return; }
+  try {
+    await Store.add(C.tests, { studentId: sid, testName: name, subject: subj, marks: marks, maxMarks: max, date: date, by: me.id, ts: Date.now() });
+    await refreshAll(); renderAll();
+    appMsg('Marks saved for ' + studentName(sid) + '.', true);
+  } catch (e) { appMsg('Could not save marks. Check internet and try again.', false); }
+};
+window.deleteTest = async function (id) {
+  if (!confirm('Delete this marks entry?')) return;
+  try { await Store.del(C.tests, id); await refreshAll(); renderAll(); appMsg('Marks entry deleted.', true); }
+  catch (e) { appMsg('Could not delete. Check internet and try again.', false); }
+};
+
+/* ---------- Homework ---------- */
+function homeworkListHtml() {
+  var html = '<div class="card"><h2>Homework</h2>';
+  if (!cache.homework.length) html += '<p class="note">No homework yet.</p>';
+  cache.homework.slice(0, 50).forEach(function (h) {
+    html += '<div class="row"><div><div class="t">' + esc(h.title) + (h.subject ? ' · ' + esc(h.subject) : '') + '</div><div class="s">' + esc(h.detail || '') + (h.dueDate ? '<br>Due: ' + esc(h.dueDate) : '') + ' · ' + esc(h.date || '') + '</div></div>' +
+      ((me.role === 'teacher' || me.role === 'admin') ? '<button class="iconbtn danger" onclick="deleteHomework(\'' + esc(h._id) + '\')">Delete</button>' : '') + '</div>';
+  });
+  return html + '</div>';
+}
+function renderHomework() {
+  var el = $('tab-homework'); if (!el || curTab !== 'homework') return;
+  var html = '';
+  if (me.role === 'teacher' || me.role === 'admin') {
+    html += '<div class="card"><h2>Add Homework</h2>' +
+      '<label>Title</label><input type="text" id="hwTitle" placeholder="e.g. Chapter 4 exercises">' +
+      '<label>Subject</label><input type="text" id="hwSubject" placeholder="e.g. Maths">' +
+      '<label>Details</label><textarea id="hwDetail" placeholder="What to do"></textarea>' +
+      '<label>Due Date</label><input type="date" id="hwDue">' +
+      '<button class="btn" onclick="saveHomework()">Add Homework</button></div>';
+  }
+  html += homeworkListHtml();
+  el.innerHTML = html;
+}
+window.saveHomework = async function () {
+  var title = $('hwTitle').value.trim(), subj = $('hwSubject').value.trim(), detail = $('hwDetail').value.trim(), due = $('hwDue').value;
+  if (!title) { appMsg('Homework title is required.', false); return; }
+  try {
+    await Store.add(C.homework, { title: title, detail: detail, subject: subj, dueDate: due, date: todayStr(), by: me.id, byRole: me.role, ts: Date.now() });
+    await refreshAll(); renderAll();
+    appMsg('Homework added.', true);
+  } catch (e) { appMsg('Could not add homework. Check internet and try again.', false); }
+};
+window.deleteHomework = async function (id) {
+  if (!confirm('Delete this homework?')) return;
+  try { await Store.del(C.homework, id); await refreshAll(); renderAll(); appMsg('Homework deleted.', true); }
+  catch (e) { appMsg('Could not delete. Check internet and try again.', false); }
+};
+
+/* ---------- Jobs ---------- */
+function jobCardHtml(j, showStatus) {
+  var applied = me && me.role === 'student' && cache.applications.some(function (a) { return a.jobId === j._id && a.studentId === me.id; });
+  var html = '<div class="row"><div><div class="t">' + esc(j.title) + ' — ' + esc(j.company) + '</div>' +
+    '<div class="s">' + (j.location ? '📍 ' + esc(j.location) + ' · ' : '') + (j.salary ? '₹ ' + esc(j.salary) + '<br>' : '') +
+    (j.whoCanApply ? 'Who can apply: ' + esc(j.whoCanApply) + '<br>' : '') + esc(j.description || '') +
+    '<br>Contact: ' + esc(j.contactPerson || '') + ' (' + esc(j.mobile || '') + ') · Posted ' + esc(j.date || '') + '</div></div>' +
+    (showStatus ? '<span class="pill ' + (j.status === 'approved' ? 'done' : j.status === 'rejected' ? 'no' : '') + '">' + j.status + '</span>' : '') +
+    (me && me.role === 'student' ? (applied ? '<span class="pill done">Applied</span>' : '<button class="btn small orange" style="margin-top:0" onclick="applyJob(\'' + esc(j._id) + '\')">Apply</button>') : '') +
+    '</div>';
+  return html;
+}
+function renderJobs() {
+  var el = $('tab-jobs'); if (!el || curTab !== 'jobs') return;
+  var html = '';
+  if (me.role === 'admin') {
+    var pending = cache.jobs.filter(function (j) { return j.status === 'pending'; });
+    html += '<div class="card"><h2>Job Approvals</h2>';
+    if (!pending.length) html += '<p class="note">No jobs waiting for approval.</p>';
+    pending.forEach(function (j) {
+      html += jobCardHtml(j, true) + '<div class="btnrow"><button class="btn green small" onclick="setJobStatus(\'' + esc(j._id) + '\',\'approved\')">Approve</button><button class="btn red small" onclick="setJobStatus(\'' + esc(j._id) + '\',\'rejected\')">Reject</button></div>';
+    });
+    html += '</div><div class="card"><h2>All Jobs & Applications</h2>';
+    if (!cache.jobs.length) html += '<p class="note">No jobs posted yet.</p>';
+    cache.jobs.forEach(function (j) {
+      var apps = cache.applications.filter(function (a) { return a.jobId === j._id; });
+      html += jobCardHtml(j, true);
+      if (apps.length) {
+        html += '<div style="margin:2px 0 10px 8px">' + apps.map(function (a) {
+          return '<div class="s" style="font-size:12.5px;color:var(--mut)">↳ ' + esc(a.name) + ' (' + esc(a.mobile) + ') · ' + esc(a.date) + '</div>';
+        }).join('') + '</div>';
+      }
+    });
+    html += '</div>';
+  } else if (me.role === 'student') {
+    var approved = cache.jobs.filter(function (j) { return j.status === 'approved'; });
+    html += '<div class="card"><h2>Jobs for You</h2>';
+    if (!approved.length) html += '<p class="note">No jobs available right now. Check again later.</p>';
+    approved.forEach(function (j) { html += jobCardHtml(j, false); });
+    html += '</div>';
+    var mine = cache.applications.filter(function (a) { return a.studentId === me.id; });
+    html += '<div class="card"><h2>My Applications</h2>';
+    if (!mine.length) html += '<p class="note">You have not applied to any job yet.</p>';
+    mine.forEach(function (a) {
+      var j = cache.jobs.find(function (x) { return x._id === a.jobId; });
+      html += '<div class="row"><div><div class="t">' + (j ? esc(j.title) + ' — ' + esc(j.company) : 'Job') + '</div><div class="s">Applied on ' + esc(a.date) + '</div></div><span class="pill done">Applied</span></div>';
+    });
+    html += '</div>';
+  }
+  el.innerHTML = html;
+}
+window.setJobStatus = async function (id, status) {
+  var j = cache.jobs.find(function (x) { return x._id === id; });
+  if (!j) return;
+  try {
+    await Store.set(C.jobs, id, {
+      company: j.company, contactPerson: j.contactPerson, mobile: j.mobile, title: j.title,
+      location: j.location, salary: j.salary, description: j.description, whoCanApply: j.whoCanApply,
+      status: status, date: j.date, ts: j.ts
+    });
+    await refreshAll(); renderAll();
+    appMsg('Job ' + status + '.', true);
+  } catch (e) { appMsg('Could not update job. Check internet and try again.', false); }
+};
+window.applyJob = async function (jobId) {
+  if (cache.applications.some(function (a) { return a.jobId === jobId && a.studentId === me.id; })) { appMsg('You already applied to this job.', false); return; }
+  try {
+    await Store.add(C.applications, { jobId: jobId, studentId: me.id, name: me.name, mobile: me.id, date: todayStr(), ts: Date.now() });
+    await refreshAll(); renderAll();
+    appMsg('Applied successfully. Best of luck!', true);
+  } catch (e) { appMsg('Could not apply. Check internet and try again.', false); }
+};
+
+/* ---------- Students list (teacher) ---------- */
+function renderStudents() {
+  var el = $('tab-students'); if (!el || curTab !== 'students' || me.role !== 'teacher') return;
+  var html = '<div class="card"><h2>Students</h2>';
+  if (!cache.students.length) html += '<p class="note">No students yet.</p>';
+  cache.students.forEach(function (s) {
+    var st = attStats(s._id), f = feeOf(s._id), fs = feeStatus(f);
+    html += '<div class="row"><div><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s._id) + (s.std ? ' · ' + esc(s.std) : '') + ' · Attendance ' + (st.pct === null ? '—' : st.pct + '%') + '</div></div><span class="pill ' + fs.cls + '">Fees: ' + fs.label + '</span></div>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+/* ---------- Settings (admin: own PIN) ---------- */
+function renderSettings() {
+  var el = $('tab-settings'); if (!el || curTab !== 'settings' || me.role !== 'admin') return;
+  el.innerHTML = '<div class="card"><h2>Admin Settings</h2>' +
+    '<label>Current PIN</label><input type="password" id="setCurPin" inputmode="numeric">' +
+    '<label>New PIN</label><input type="password" id="setNewPin" inputmode="numeric">' +
+    '<button class="btn" onclick="changeAdminPin()">Change My PIN</button>' +
+    '<p class="note" style="margin-top:10px">App name and data are shared with the same secure database as ET Coins, in separate portal records. Nothing from ET Coins or ET Manager is touched by this app.</p></div>';
+}
+window.changeAdminPin = async function () {
+  var cur = $('setCurPin').value, nw = $('setNewPin').value;
+  if (!cur || !nw) { appMsg('Enter current and new PIN.', false); return; }
+  try {
+    var curHash = await sha256(cur);
+    var okUser = await checkLogin('admin', me.id, curHash);
+    if (!okUser) { appMsg('Current PIN is wrong.', false); return; }
+    var newHash = await sha256(nw);
+    if (me.id === DEFAULT_ADMIN_ID) {
+      await Store.set(C.admins, me.id, { pinHash: newHash, name: me.name, createdAt: nowStr() });
+      var settings = await Store.get(C.meta, 'settings');
+      await Store.set(C.meta, 'settings', { adminPinHash: newHash, createdAt: settings && settings.createdAt ? settings.createdAt : nowStr() });
+    } else {
+      var doc = await Store.get(C.admins, me.id);
+      await Store.set(C.admins, me.id, { pinHash: newHash, name: doc && doc.name ? doc.name : me.name, createdAt: doc && doc.createdAt ? doc.createdAt : nowStr() });
+    }
+    saveSession(newHash);
+    appMsg('PIN changed. Use the new PIN next login.', true);
+  } catch (e) { appMsg('Could not change PIN. Check internet and try again.', false); }
+};
+</script>
+</body>
+</html>
