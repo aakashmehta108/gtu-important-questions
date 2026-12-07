@@ -57,6 +57,7 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | Subject Code | Subject | Question Set |
 |---|---|---|
 | 4340903 | Electrical Wiring Estimating, Costing and Contracting | [Open questions](subjects/4340903-electrical-wiring-estimating-costing-contracting.md) |
+| 4340904 | Digital Electronics & Digital Instruments | [Open questions](subjects/4340904-digital-electronics-and-digital-instruments.md) |
 
 ## Diploma Semester 5, Electrical Engineering
 

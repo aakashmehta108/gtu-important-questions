@@ -1609,7 +1609,7 @@
  },
  {
   "code": "2150903",
-  "name": "Power Electronics – I",
+  "name": "Power Electronics \u2013 I",
   "stream": "BE",
   "sessions": [
    "W2023",
@@ -1663,7 +1663,7 @@
  },
  {
   "code": "2150908",
-  "name": "Electrical Power System – I",
+  "name": "Electrical Power System \u2013 I",
   "stream": "BE",
   "sessions": [
    "S2023",
@@ -1860,7 +1860,7 @@
  },
  {
   "code": "2160902",
-  "name": "Power Electronics – II",
+  "name": "Power Electronics \u2013 II",
   "stream": "BE",
   "sessions": [
    "W2023",
@@ -1915,7 +1915,7 @@
  },
  {
   "code": "2160908",
-  "name": "Electrical Power system – II",
+  "name": "Electrical Power system \u2013 II",
   "stream": "BE",
   "sessions": [
    "W2023",
@@ -5731,7 +5731,7 @@
  },
  {
   "code": "BE02000011",
-  "name": "Mathematics – 2",
+  "name": "Mathematics \u2013 2",
   "stream": "BE",
   "sessions": [
    "S2026",
@@ -5781,7 +5781,7 @@
  },
  {
   "code": "BE02R00011",
-  "name": "Mathematics – 2",
+  "name": "Mathematics \u2013 2",
   "stream": "BE",
   "sessions": [
    "S2026"
@@ -6588,6 +6588,18 @@
  {
   "code": "4360904",
   "name": "Green Technology",
+  "stream": "DI",
+  "sessions": [
+   "S2026",
+   "W2025",
+   "S2025",
+   "W2024",
+   "S2024"
+  ]
+ },
+ {
+  "code": "4340904",
+  "name": "Digital Electronics & Digital Instruments",
   "stream": "DI",
   "sessions": [
    "S2026",

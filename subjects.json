@@ -232,5 +232,11 @@
   "name": "Power Plant Engineering",
   "group": "Diploma Semester 5, Mechanical Engineering",
   "file": "di05019041-power-plant-engineering"
+ },
+ {
+  "code": "4340904",
+  "name": "Digital Electronics & Digital Instruments",
+  "group": "Diploma Semester 4, Electrical Engineering",
+  "file": "4340904-digital-electronics-and-digital-instruments"
  }
 ]
