@@ -140,6 +140,9 @@
     <div id="tab-fees" class="hidden"></div>
     <div id="tab-tests" class="hidden"></div>
     <div id="tab-homework" class="hidden"></div>
+    <div id="tab-notices" class="hidden"></div>
+    <div id="tab-materials" class="hidden"></div>
+    <div id="tab-schedule" class="hidden"></div>
     <div id="tab-jobs" class="hidden"></div>
     <div id="tab-students" class="hidden"></div>
     <div id="tab-settings" class="hidden"></div>
@@ -148,6 +151,7 @@
 </div>
 <footer id="appFooter">Prepared by Electro Tutor.</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -206,7 +210,8 @@ var C = {
   meta: 'portal_meta', admins: 'portal_admins', teachers: 'portal_teachers',
   students: 'portal_students', parents: 'portal_parents', attendance: 'portal_attendance',
   fees: 'portal_fees', tests: 'portal_tests', homework: 'portal_homework',
-  jobs: 'portal_jobs', applications: 'portal_applications'
+  jobs: 'portal_jobs', applications: 'portal_applications',
+  notices: 'portal_notices', materials: 'portal_materials', schedule: 'portal_schedule'
 };
 
 async function seed() {
@@ -220,7 +225,7 @@ async function seed() {
 /* ================= APP ================= */
 var me = null;         // { id, role, name }
 var SESSION_KEY = 'etportal_session_v1';
-var cache = { teachers: [], students: [], parents: [], attendance: [], fees: [], tests: [], homework: [], jobs: [], applications: [] };
+var cache = { teachers: [], students: [], parents: [], attendance: [], fees: [], tests: [], homework: [], jobs: [], applications: [], notices: [], materials: [], schedule: [] };
 var editing = { kind: null, id: null };
 var attDraft = {};     // studentId -> 'present'|'absent' while marking
 
@@ -251,6 +256,9 @@ async function refreshAll() {
   cache.homework = (await Store.all(C.homework)).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
   cache.jobs = (await Store.all(C.jobs)).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
   cache.applications = (await Store.all(C.applications)).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.notices = (await Store.all(C.notices)).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.materials = (await Store.all(C.materials)).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  cache.schedule = await Store.all(C.schedule);
 }
 
 /* ---------- Login ---------- */
@@ -348,10 +356,10 @@ $('postJobBtn').addEventListener('click', async function () {
 
 /* ---------- Tabs ---------- */
 var TAB_DEFS = {
-  admin:   [['home', 'Home'], ['accounts', 'Accounts'], ['attendance', 'Attendance'], ['fees', 'Fees'], ['tests', 'Tests'], ['homework', 'Homework'], ['jobs', 'Jobs'], ['settings', 'Settings']],
-  teacher: [['home', 'Home'], ['attendance', 'Attendance'], ['tests', 'Tests'], ['homework', 'Homework'], ['students', 'Students']],
-  student: [['home', 'Home'], ['tests', 'My Marks'], ['homework', 'Homework'], ['jobs', 'Jobs']],
-  parent:  [['home', 'Home'], ['tests', 'Marks'], ['homework', 'Homework']]
+  admin:   [['home', 'Home'], ['accounts', 'Accounts'], ['attendance', 'Attendance'], ['fees', 'Fees'], ['tests', 'Tests'], ['homework', 'Homework'], ['notices', 'Notices'], ['materials', 'Materials'], ['schedule', 'Schedule'], ['jobs', 'Jobs'], ['settings', 'Settings']],
+  teacher: [['home', 'Home'], ['attendance', 'Attendance'], ['tests', 'Tests'], ['homework', 'Homework'], ['notices', 'Notices'], ['materials', 'Materials'], ['schedule', 'Schedule'], ['students', 'Students']],
+  student: [['home', 'Home'], ['tests', 'My Marks'], ['homework', 'Homework'], ['notices', 'Notices'], ['materials', 'Materials'], ['schedule', 'Schedule'], ['jobs', 'Jobs']],
+  parent:  [['home', 'Home'], ['tests', 'Marks'], ['homework', 'Homework'], ['notices', 'Notices'], ['materials', 'Materials'], ['schedule', 'Schedule']]
 };
 var curTab = 'home';
 function buildTabs() {
@@ -365,7 +373,7 @@ function buildTabs() {
 }
 function showTab(t) {
   curTab = t;
-  ['home', 'accounts', 'attendance', 'fees', 'tests', 'homework', 'jobs', 'students', 'settings'].forEach(function (x) {
+  ['home', 'accounts', 'attendance', 'fees', 'tests', 'homework', 'notices', 'materials', 'schedule', 'jobs', 'students', 'settings'].forEach(function (x) {
     var el = $('tab-' + x); if (el) el.classList.toggle('hidden', x !== t);
   });
   buildTabs();
@@ -373,7 +381,7 @@ function showTab(t) {
 }
 function renderAll() {
   if (!me) return;
-  renderHome(); renderAccounts(); renderAttendance(); renderFees(); renderTests(); renderHomework(); renderJobs(); renderStudents(); renderSettings();
+  renderHome(); renderAccounts(); renderAttendance(); renderFees(); renderTests(); renderHomework(); renderNotices(); renderMaterials(); renderSchedule(); renderJobs(); renderStudents(); renderSettings();
 }
 
 /* ---------- Home ---------- */
@@ -497,7 +505,7 @@ function renderAttendance() {
     html += '</div>';
   }
   if (me.role === 'admin') {
-    html += '<div class="card"><h2>Attendance Records</h2>';
+    html += '<div class="card"><h2>Attendance Records</h2><button class="btn small" onclick="exportAttendanceExcel()">Export Attendance (Excel)</button>';
     if (!cache.attendance.length) html += '<p class="note">No attendance marked yet.</p>';
     cache.attendance.slice(0, 200).forEach(function (a) {
       html += '<div class="row"><div><div class="t">' + esc(studentName(a.studentId)) + '</div><div class="s">' + esc(a.date) + ' · by ' + esc(a.by || '') + '</div></div><span class="pill ' + (a.status === 'present' ? 'done' : 'no') + '">' + a.status + '</span></div>';
@@ -533,9 +541,10 @@ function renderFees() {
   cache.students.forEach(function (s) {
     var f = feeOf(s._id), fs = feeStatus(f);
     html += '<div class="row"><div><div class="t">' + esc(s.name) + '</div><div class="s">' + esc(s._id) + (f && f.note ? ' · ' + esc(f.note) : '') + (f && f.updatedAt ? ' · updated ' + esc(f.updatedAt) : '') + '</div></div><span class="pill ' + fs.cls + '">' + fs.label + (f ? ' ₹' + (Number(f.paid) || 0) + '/' + (Number(f.total) || 0) : '') + '</span></div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px"><input type="number" id="feeTotal_' + esc(s._id) + '" placeholder="Total fees" value="' + (f ? (f.total || '') : '') + '" style="flex:1;min-width:100px"><input type="number" id="feePaid_' + esc(s._id) + '" placeholder="Paid" value="' + (f ? (f.paid || '') : '') + '" style="flex:1;min-width:90px"><input type="text" id="feeNote_' + esc(s._id) + '" placeholder="Note" value="' + (f ? esc(f.note || '') : '') + '" style="flex:1;min-width:100px"><button class="btn small" style="margin-top:0" onclick="saveFee(\'' + esc(s._id) + '\')">Save</button></div>';
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px"><input type="number" id="feeTotal_' + esc(s._id) + '" placeholder="Total fees" value="' + (f ? (f.total || '') : '') + '" style="flex:1;min-width:100px"><input type="number" id="feePaid_' + esc(s._id) + '" placeholder="Paid" value="' + (f ? (f.paid || '') : '') + '" style="flex:1;min-width:90px"><input type="text" id="feeNote_' + esc(s._id) + '" placeholder="Note" value="' + (f ? esc(f.note || '') : '') + '" style="flex:1;min-width:100px"><button class="btn small" style="margin-top:0" onclick="saveFee(\'' + esc(s._id) + '\')">Save</button><button class="btn ghost small" style="margin-top:0" onclick="printFeeReceipt(\'' + esc(s._id) + '\')">Receipt</button></div>';
   });
   html += '</div>';
+  html += '<div class="card"><h2>Exports & Backup</h2><div class="btnrow"><button class="btn small" onclick="exportFeesExcel()">Fees (Excel)</button><button class="btn small" onclick="exportBackupExcel()">Full Backup (Excel)</button></div><p class="note" style="margin-top:8px">Attendance export is in the Attendance tab and test marks export is in the Tests tab.</p></div>';
   el.innerHTML = html;
 }
 window.saveFee = async function (sid) {
@@ -569,7 +578,7 @@ function renderTests() {
       '<label>Date</label><input type="date" id="testDate" value="' + todayStr() + '">' +
       '<div style="display:flex;gap:8px"><div style="flex:1"><label>Marks</label><input type="number" id="testMarks"></div><div style="flex:1"><label>Out of</label><input type="number" id="testMax" value="30"></div></div>' +
       '<button class="btn" onclick="saveTest()">Save Marks</button></div>';
-    html += '<div class="card"><h2>All Test Marks</h2>';
+    html += '<div class="card"><h2>All Test Marks</h2>' + (me.role === 'admin' ? '<button class="btn small" onclick="exportMarksExcel()">Export Marks (Excel)</button>' : '');
     if (!cache.tests.length) html += '<p class="note">No marks entered yet.</p>';
     cache.tests.slice(0, 200).forEach(function (t) {
       html += '<div class="row"><div><div class="t">' + esc(studentName(t.studentId)) + ' — ' + esc(t.testName) + '</div><div class="s">' + esc(t.subject || '') + ' · ' + esc(t.date || '') + '</div></div><div><span style="font-weight:800;color:var(--navy)">' + t.marks + '/' + t.maxMarks + '</span> <button class="iconbtn danger" onclick="deleteTest(\'' + esc(t._id) + '\')">Delete</button></div></div>';
@@ -721,6 +730,245 @@ function renderStudents() {
   html += '</div>';
   el.innerHTML = html;
 }
+
+/* ---------- Exports & print (same SheetJS + print-window approach as ET Coins) ---------- */
+function downloadXlsx(filename, sheets) {
+  if (typeof XLSX === 'undefined') { appMsg('Excel library not loaded. Check internet and try again.', false); return; }
+  var wb = XLSX.utils.book_new();
+  sheets.forEach(function (sh) {
+    var ws = XLSX.utils.aoa_to_sheet(sh.rows);
+    XLSX.utils.book_append_sheet(wb, ws, sh.name.substring(0, 31));
+  });
+  XLSX.writeFile(wb, filename);
+}
+function printDoc(title, subtitle, bodyHtml) {
+  var w = window.open('', '_blank');
+  if (!w) { appMsg('Popup blocked. Allow popups to print.', false); return; }
+  var css = 'body{font-family:Arial,sans-serif;padding:24px;color:#1c2733}h1{font-size:19px;color:#123c69;margin:0 0 2px}h2{font-size:13px;color:#5a6a7a;font-weight:400;margin:0 0 14px}table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#123c69;color:#fff;text-align:left;padding:7px 8px}td{border-bottom:1px solid #ddd;padding:6px 8px}.r{text-align:right}.foot{margin-top:16px;font-size:11px;color:#8b98a5}';
+  w.document.write('<!DOCTYPE html><html><head><title>' + esc(title) + '</title><style>' + css + '</style></head><body><h1>' + esc(title) + '</h1><h2>' + esc(subtitle) + '</h2>' + bodyHtml + '<div class="foot">Prepared by ' + esc(APP_NAME) + '. Generated ' + nowStr() + '</div></body></html>');
+  w.document.close();
+  setTimeout(function () { w.focus(); w.print(); }, 450);
+}
+window.exportAttendanceExcel = function () {
+  var rows = [['Student ID', 'Student Name', 'Present', 'Total Days', 'Attendance %']];
+  cache.students.forEach(function (s) {
+    var st = attStats(s._id);
+    rows.push([s._id, s.name, st.present, st.total, st.pct === null ? '' : st.pct]);
+  });
+  var det = [['Date', 'Student ID', 'Student Name', 'Status', 'Marked By']];
+  cache.attendance.forEach(function (a) { det.push([a.date || '', a.studentId, studentName(a.studentId), a.status, a.by || '']); });
+  downloadXlsx('Portal_Attendance.xlsx', [{ name: 'Summary', rows: rows }, { name: 'Details', rows: det }]);
+  appMsg('Attendance Excel downloaded.', true);
+};
+window.exportFeesExcel = function () {
+  var rows = [['Student ID', 'Student Name', 'Total Fees', 'Paid', 'Pending', 'Status', 'Note', 'Last Updated']];
+  cache.students.forEach(function (s) {
+    var f = feeOf(s._id);
+    var total = f ? (Number(f.total) || 0) : 0, paid = f ? (Number(f.paid) || 0) : 0;
+    rows.push([s._id, s.name, total, paid, total - paid, feeStatus(f).label, f ? (f.note || '') : '', f ? (f.updatedAt || '') : '']);
+  });
+  downloadXlsx('Portal_Fees.xlsx', [{ name: 'Fees', rows: rows }]);
+  appMsg('Fees Excel downloaded.', true);
+};
+window.exportMarksExcel = function () {
+  var rows = [['Date', 'Student ID', 'Student Name', 'Test', 'Subject', 'Marks', 'Out of']];
+  cache.tests.forEach(function (t) { rows.push([t.date || '', t.studentId, studentName(t.studentId), t.testName, t.subject || '', t.marks, t.maxMarks]); });
+  downloadXlsx('Portal_Test_Marks.xlsx', [{ name: 'Marks', rows: rows }]);
+  appMsg('Test marks Excel downloaded.', true);
+};
+window.exportBackupExcel = function () {
+  var stu = [['Student ID', 'Name', 'Class / Batch', 'Created']];
+  cache.students.forEach(function (s) { stu.push([s._id, s.name, s.std || '', s.createdAt || '']); });
+  var tea = [['Teacher ID', 'Name', 'Subject', 'Created']];
+  cache.teachers.forEach(function (t) { tea.push([t._id, t.name, t.subject || '', t.createdAt || '']); });
+  var par = [['Parent ID', 'Name', 'Linked Student ID', 'Linked Student', 'Created']];
+  cache.parents.forEach(function (p) { par.push([p._id, p.name, p.studentId || '', studentName(p.studentId), p.createdAt || '']); });
+  var att = [['Date', 'Student ID', 'Student Name', 'Status', 'Marked By']];
+  cache.attendance.forEach(function (a) { att.push([a.date || '', a.studentId, studentName(a.studentId), a.status, a.by || '']); });
+  var fee = [['Student ID', 'Student Name', 'Total Fees', 'Paid', 'Pending', 'Status', 'Note', 'Last Updated']];
+  cache.students.forEach(function (s) {
+    var f = feeOf(s._id);
+    var total = f ? (Number(f.total) || 0) : 0, paid = f ? (Number(f.paid) || 0) : 0;
+    fee.push([s._id, s.name, total, paid, total - paid, feeStatus(f).label, f ? (f.note || '') : '', f ? (f.updatedAt || '') : '']);
+  });
+  var mrk = [['Date', 'Student ID', 'Student Name', 'Test', 'Subject', 'Marks', 'Out of']];
+  cache.tests.forEach(function (t) { mrk.push([t.date || '', t.studentId, studentName(t.studentId), t.testName, t.subject || '', t.marks, t.maxMarks]); });
+  var hw = [['Date', 'Title', 'Subject', 'Details', 'Due Date', 'Added By']];
+  cache.homework.forEach(function (h) { hw.push([h.date || '', h.title, h.subject || '', h.detail || '', h.dueDate || '', h.by || '']); });
+  var job = [['Date', 'Title', 'Company', 'Contact Person', 'Mobile', 'Location', 'Salary', 'Who Can Apply', 'Status']];
+  cache.jobs.forEach(function (j) { job.push([j.date || '', j.title, j.company, j.contactPerson || '', j.mobile || '', j.location || '', j.salary || '', j.whoCanApply || '', j.status]); });
+  var app = [['Date', 'Job ID', 'Student ID', 'Student Name', 'Mobile']];
+  cache.applications.forEach(function (a) { app.push([a.date || '', a.jobId, a.studentId, a.name, a.mobile || '']); });
+  var not = [['Date', 'Title', 'Details', 'Posted By']];
+  cache.notices.forEach(function (n) { not.push([n.date || '', n.title, n.text || '', n.by || '']); });
+  var mat = [['Title', 'Subject', 'Link', 'Note', 'Added By']];
+  cache.materials.forEach(function (m) { mat.push([m.title, m.subject || '', m.link || '', m.note || '', m.by || '']); });
+  var sch = [['Type', 'Day / Date', 'Time', 'Subject', 'Teacher / Note']];
+  cache.schedule.forEach(function (e) {
+    if (e.type === 'exam') sch.push(['Exam', e.date || '', e.time || '', e.subject || '', e.note || '']);
+    else sch.push(['Class', e.day || '', e.time || '', e.subject || '', e.teacher || '']);
+  });
+  downloadXlsx('Portal_Full_Backup.xlsx', [
+    { name: 'Students', rows: stu }, { name: 'Teachers', rows: tea }, { name: 'Parents', rows: par },
+    { name: 'Attendance', rows: att }, { name: 'Fees', rows: fee }, { name: 'Marks', rows: mrk },
+    { name: 'Homework', rows: hw }, { name: 'Jobs', rows: job }, { name: 'Applications', rows: app },
+    { name: 'Notices', rows: not }, { name: 'Materials', rows: mat }, { name: 'Schedule', rows: sch }
+  ]);
+  appMsg('Full backup Excel downloaded.', true);
+};
+window.printFeeReceipt = function (sid) {
+  var s = cache.students.find(function (x) { return x._id === sid; });
+  var f = feeOf(sid);
+  if (!s || !f) { appMsg('No fees record for this student yet. Save fees first.', false); return; }
+  var total = Number(f.total) || 0, paid = Number(f.paid) || 0, pending = total - paid;
+  var html = '<table>' +
+    '<tr><td><b>Student Name</b></td><td>' + esc(s.name) + '</td></tr>' +
+    '<tr><td><b>Student ID (Mobile)</b></td><td>' + esc(s._id) + '</td></tr>' +
+    (s.std ? '<tr><td><b>Class / Batch</b></td><td>' + esc(s.std) + '</td></tr>' : '') +
+    '<tr><td><b>Total Fees</b></td><td>₹' + total + '</td></tr>' +
+    '<tr><td><b>Amount Paid</b></td><td>₹' + paid + '</td></tr>' +
+    '<tr><td><b>Pending</b></td><td>₹' + pending + '</td></tr>' +
+    (f.note ? '<tr><td><b>Note</b></td><td>' + esc(f.note) + '</td></tr>' : '') +
+    '<tr><td><b>Last Updated</b></td><td>' + esc(f.updatedAt || todayStr()) + '</td></tr>' +
+    '<tr><td><b>Receipt Date</b></td><td>' + esc(todayStr()) + '</td></tr></table>' +
+    '<p style="margin-top:14px;font-size:12.5px">Thank you for the payment.</p>';
+  printDoc(APP_NAME + ' — Fees Receipt', s.name + ' (' + s._id + ')', html);
+};
+
+/* ---------- Notices ---------- */
+function renderNotices() {
+  var el = $('tab-notices'); if (!el || curTab !== 'notices') return;
+  var html = '';
+  if (me.role === 'admin' || me.role === 'teacher') {
+    html += '<div class="card"><h2>Post a Notice</h2>' +
+      '<label>Title</label><input type="text" id="noticeTitle" placeholder="e.g. Holiday on Monday">' +
+      '<label>Details</label><textarea id="noticeText" placeholder="Notice details"></textarea>' +
+      '<button class="btn" onclick="saveNotice()">Post Notice</button></div>';
+  }
+  html += '<div class="card"><h2>Notices</h2>';
+  if (!cache.notices.length) html += '<p class="note">No notices yet.</p>';
+  cache.notices.forEach(function (n) {
+    html += '<div class="row"><div><div class="t">' + esc(n.title) + '</div><div class="s">' + esc(n.text || '') + '<br>' + esc(n.date || '') + (n.by ? ' · posted by ' + esc(n.by) : '') + '</div></div>' +
+      (me.role === 'admin' ? '<button class="iconbtn danger" onclick="deleteNotice(\'' + esc(n._id) + '\')">Delete</button>' : '') + '</div>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+window.saveNotice = async function () {
+  var title = $('noticeTitle').value.trim(), text = $('noticeText').value.trim();
+  if (!title) { appMsg('Notice title is required.', false); return; }
+  try {
+    await Store.add(C.notices, { title: title, text: text, date: todayStr(), by: me.id, byRole: me.role, ts: Date.now() });
+    await refreshAll(); renderAll();
+    appMsg('Notice posted.', true);
+  } catch (e) { appMsg('Could not post notice. Check internet and try again.', false); }
+};
+window.deleteNotice = async function (id) {
+  if (!confirm('Delete this notice?')) return;
+  try { await Store.del(C.notices, id); await refreshAll(); renderAll(); appMsg('Notice deleted.', true); }
+  catch (e) { appMsg('Could not delete. Check internet and try again.', false); }
+};
+
+/* ---------- Study Material ---------- */
+function escA(t) { return esc(t).replace(/"/g, '&quot;'); }
+function renderMaterials() {
+  var el = $('tab-materials'); if (!el || curTab !== 'materials') return;
+  var html = '';
+  if (me.role === 'admin' || me.role === 'teacher') {
+    html += '<div class="card"><h2>Add Study Material</h2>' +
+      '<label>Title</label><input type="text" id="matTitle" placeholder="e.g. Unit 1 Notes">' +
+      '<label>Subject</label><input type="text" id="matSubject" placeholder="e.g. Maths">' +
+      '<label>Link (URL)</label><input type="text" id="matLink" placeholder="https://...">' +
+      '<label>Note (optional)</label><input type="text" id="matNote" placeholder="Short note">' +
+      '<button class="btn" onclick="saveMaterial()">Add Material</button></div>';
+  }
+  html += '<div class="card"><h2>Study Material</h2>';
+  if (!cache.materials.length) html += '<p class="note">No study material yet.</p>';
+  cache.materials.forEach(function (m) {
+    html += '<div class="row"><div><div class="t">' + esc(m.title) + (m.subject ? ' · ' + esc(m.subject) : '') + '</div><div class="s">' + esc(m.note || '') + (m.date ? (m.note ? '<br>' : '') + esc(m.date) : '') + '</div></div>' +
+      '<div>' + (m.link ? '<a class="iconbtn" href="' + escA(m.link) + '" target="_blank" rel="noopener">Open</a>' : '') +
+      (me.role === 'admin' ? '<button class="iconbtn danger" onclick="deleteMaterial(\'' + esc(m._id) + '\')">Delete</button>' : '') + '</div></div>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+window.saveMaterial = async function () {
+  var title = $('matTitle').value.trim(), subj = $('matSubject').value.trim(), link = $('matLink').value.trim(), note = $('matNote').value.trim();
+  if (!title || !link) { appMsg('Title and link are required.', false); return; }
+  try {
+    await Store.add(C.materials, { title: title, subject: subj, link: link, note: note, date: todayStr(), by: me.id, byRole: me.role, ts: Date.now() });
+    await refreshAll(); renderAll();
+    appMsg('Study material added.', true);
+  } catch (e) { appMsg('Could not add material. Check internet and try again.', false); }
+};
+window.deleteMaterial = async function (id) {
+  if (!confirm('Delete this material entry?')) return;
+  try { await Store.del(C.materials, id); await refreshAll(); renderAll(); appMsg('Material deleted.', true); }
+  catch (e) { appMsg('Could not delete. Check internet and try again.', false); }
+};
+
+/* ---------- Timetable & Exam Schedule ---------- */
+var DAY_ORDER = { Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Friday: 5, Saturday: 6, Sunday: 7 };
+function renderSchedule() {
+  var el = $('tab-schedule'); if (!el || curTab !== 'schedule') return;
+  var classes = cache.schedule.filter(function (e) { return e.type !== 'exam'; }).sort(function (a, b) {
+    return ((DAY_ORDER[a.day] || 99) - (DAY_ORDER[b.day] || 99)) || String(a.time || '').localeCompare(String(b.time || ''));
+  });
+  var exams = cache.schedule.filter(function (e) { return e.type === 'exam'; }).sort(function (a, b) { return String(a.date || '').localeCompare(String(b.date || '')); });
+  var html = '';
+  if (me.role === 'admin') {
+    var dayOpts = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(function (d) { return '<option value="' + d + '">' + d + '</option>'; }).join('');
+    html += '<div class="card"><h2>Add Class (Timetable)</h2>' +
+      '<label>Day</label><select id="schDay">' + dayOpts + '</select>' +
+      '<label>Time</label><input type="text" id="schTime" placeholder="e.g. 9:00 AM to 10:00 AM">' +
+      '<label>Subject</label><input type="text" id="schSubject" placeholder="e.g. Maths">' +
+      '<label>Teacher</label><input type="text" id="schTeacher" placeholder="Teacher name">' +
+      '<button class="btn" onclick="saveClassEntry()">Add Class</button></div>' +
+      '<div class="card"><h2>Add Exam</h2>' +
+      '<label>Date</label><input type="date" id="examDate" value="' + todayStr() + '">' +
+      '<label>Subject</label><input type="text" id="examSubject" placeholder="e.g. Maths">' +
+      '<label>Time</label><input type="text" id="examTime" placeholder="e.g. 10:00 AM">' +
+      '<label>Note</label><input type="text" id="examNote" placeholder="e.g. Chapter 1 to 4">' +
+      '<button class="btn" onclick="saveExamEntry()">Add Exam</button></div>';
+  }
+  html += '<div class="card"><h2>Weekly Timetable</h2>';
+  if (!classes.length) html += '<p class="note">No timetable entries yet.</p>';
+  classes.forEach(function (e) {
+    html += '<div class="row"><div><div class="t">' + esc(e.day || '') + ' · ' + esc(e.subject || '') + '</div><div class="s">' + esc(e.time || '') + (e.teacher ? ' · ' + esc(e.teacher) : '') + '</div></div>' +
+      (me.role === 'admin' ? '<button class="iconbtn danger" onclick="deleteSchedule(\'' + esc(e._id) + '\')">Delete</button>' : '') + '</div>';
+  });
+  html += '</div><div class="card"><h2>Exam Schedule</h2>';
+  if (!exams.length) html += '<p class="note">No exams scheduled yet.</p>';
+  exams.forEach(function (e) {
+    html += '<div class="row"><div><div class="t">' + esc(e.subject || '') + '</div><div class="s">' + esc(e.date || '') + (e.time ? ' · ' + esc(e.time) : '') + (e.note ? '<br>' + esc(e.note) : '') + '</div></div>' +
+      (me.role === 'admin' ? '<button class="iconbtn danger" onclick="deleteSchedule(\'' + esc(e._id) + '\')">Delete</button>' : '') + '</div>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+window.saveClassEntry = async function () {
+  var day = $('schDay').value, time = $('schTime').value.trim(), subj = $('schSubject').value.trim(), teacher = $('schTeacher').value.trim();
+  if (!subj) { appMsg('Subject is required.', false); return; }
+  try {
+    await Store.add(C.schedule, { type: 'class', day: day, time: time, subject: subj, teacher: teacher, ts: Date.now() });
+    await refreshAll(); renderAll();
+    appMsg('Timetable entry added.', true);
+  } catch (e) { appMsg('Could not add entry. Check internet and try again.', false); }
+};
+window.saveExamEntry = async function () {
+  var date = $('examDate').value, subj = $('examSubject').value.trim(), time = $('examTime').value.trim(), note = $('examNote').value.trim();
+  if (!date || !subj) { appMsg('Exam date and subject are required.', false); return; }
+  try {
+    await Store.add(C.schedule, { type: 'exam', date: date, subject: subj, time: time, note: note, ts: Date.now() });
+    await refreshAll(); renderAll();
+    appMsg('Exam added.', true);
+  } catch (e) { appMsg('Could not add exam. Check internet and try again.', false); }
+};
+window.deleteSchedule = async function (id) {
+  if (!confirm('Delete this schedule entry?')) return;
+  try { await Store.del(C.schedule, id); await refreshAll(); renderAll(); appMsg('Entry deleted.', true); }
+  catch (e) { appMsg('Could not delete. Check internet and try again.', false); }
+};
 
 /* ---------- Settings (admin: own PIN) ---------- */
 function renderSettings() {
