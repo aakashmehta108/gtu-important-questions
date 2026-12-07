@@ -78,6 +78,7 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | Subject Code | Subject | Question Set |
 |---|---|---|
 | 4350501 | Mass Transfer - II | [Open questions](subjects/4350501-mass-transfer-ii.md) |
+| 4350505 | Fertilizer Technology | [Open questions](subjects/4350505-fertilizer-technology.md) |
 | 4335801 | Engineering Mechanics | [Open questions](subjects/4335801-engineering-mechanics.md) |
 | 4360903 | Energy Conservation & Audit | [Open questions](subjects/4360903-energy-conservation-and-audit.md) |
 
