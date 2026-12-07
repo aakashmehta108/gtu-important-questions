@@ -92,6 +92,7 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | Subject Code | Subject | Question Set |
 |---|---|---|
 | DI05019031 | Computer Aided Design and Manufacturing | [Open questions](subjects/di05019031-computer-aided-design-and-manufacturing.md) |
+| DI05019041 | Power Plant Engineering | [Open questions](subjects/di05019041-power-plant-engineering.md) |
 
 ## Diploma Semester 6, Electrical Engineering
 
