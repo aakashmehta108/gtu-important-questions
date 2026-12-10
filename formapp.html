@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FormApp - Our Own Form App</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6fb; color: #1c2440; }
+  header { background: #14245c; color: #fff; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  header .logo { font-size: 20px; font-weight: 700; }
+  header .logo span { color: #ff8c1a; }
+  header .tag { font-size: 12px; opacity: .85; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px; }
+  .btn { background: #ff8c1a; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: 600; }
+  .btn:hover { background: #e67a0d; }
+  .btn.blue { background: #14245c; } .btn.blue:hover { background: #1e3478; }
+  .btn.grey { background: #e3e7f2; color: #1c2440; } .btn.grey:hover { background: #d2d9ec; }
+  .btn.red { background: #d33; } .btn.green { background: #1d9e57; } .btn.wa { background: #25d366; }
+  .btn.small { padding: 5px 10px; font-size: 12px; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(20,36,92,.08); }
+  .formcard { display: flex; align-items: center; gap: 12px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid rgba(0,0,0,.12); }
+  .formcard .info { flex: 1; min-width: 0; }
+  .formcard .info b { font-size: 16px; }
+  .meta { font-size: 12px; color: #667; margin-top: 2px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #e8f7ee; color: #177245; font-weight: 700; }
+  .badge.closed { background: #fdeaea; color: #b02a2a; }
+  input[type=text], input[type=number], input[type=email], input[type=tel], input[type=date], input[type=datetime-local], textarea, select {
+    width: 100%; padding: 9px 10px; border: 1.5px solid #c9d2e8; border-radius: 8px; font-size: 14px; margin-top: 4px; background: #fff; }
+  label { font-size: 13px; font-weight: 600; display: block; margin-top: 12px; }
+  label .req { color: #d33; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; } .row > div { flex: 1; min-width: 150px; }
+  .qbox { border: 1.5px dashed #c9d2e8; border-radius: 10px; padding: 12px; margin-top: 12px; background: #fbfcff; }
+  .qbox .qhead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .qbox .qhead select { flex: 1; min-width: 140px; } .qbox .qhead input { flex: 2; min-width: 160px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tabs button { border: none; padding: 8px 14px; border-radius: 20px; background: #e3e7f2; cursor: pointer; font-weight: 600; font-size: 13px; }
+  .tabs button.on { background: #14245c; color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #dde3f2; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eef1fa; }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.25); display: none; z-index: 99; max-width: 92vw; text-align: center; }
+  .empty { text-align: center; color: #778; padding: 26px 10px; font-size: 14px; }
+  .swatches { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .sw { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; }
+  .sw.on { border-color: #14245c; }
+  .opt { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; font-weight: 400; }
+  .opt input { width: auto; margin: 0; }
+  h2 { font-size: 18px; margin-bottom: 6px; }
+  .small-note { font-size: 12px; color: #667; margin-top: 6px; }
+  a { color: #14245c; }
+  .loading { text-align: center; color: #667; padding: 30px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">Form<span>App</span></div>
+    <div class="tag">Our own form app. Data stays with us. No ads.</div>
+  </div>
+  <button class="btn" onclick="eodReport()">Today's EOD Report</button>
+</header>
+<div class="wrap" id="app"><div class="loading">Loading...</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Firebase config: same free project as ET Coins */
+const FB = {
+  apiKey: "AIzaSyB2lUglPKMLamxdV2G5bnuM5un9xHNzk54",
+  projectId: "et-coins"
+};
+const FS = "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents";
+const FORMS = "formapp_forms";
+
+let forms = [];        // all forms incl trashed flag
+let counts = {};       // formId -> response count
+let draft = null;
+let pollTimer = null;
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+/* Firestore REST value conversion */
+function toFs(v){
+  if(v===null||v===undefined) return {nullValue:null};
+  if(typeof v==='boolean') return {booleanValue:v};
+  if(typeof v==='number') return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+  if(typeof v==='string') return {stringValue:v};
+  if(Array.isArray(v)) return {arrayValue:{values:v.map(toFs)}};
+  const f={}; for(const k in v) f[k]=toFs(v[k]); return {mapValue:{fields:f}};
+}
+function fromFs(v){
+  if(!v) return null;
+  if('stringValue' in v) return v.stringValue;
+  if('booleanValue' in v) return v.booleanValue;
+  if('integerValue' in v) return parseInt(v.integerValue,10);
+  if('doubleValue' in v) return v.doubleValue;
+  if('nullValue' in v) return null;
+  if('arrayValue' in v) return (v.arrayValue.values||[]).map(fromFs);
+  if('mapValue' in v){const o={};const f=v.mapValue.fields||{};for(const k in f)o[k]=fromFs(f[k]);return o;}
+  return null;
+}
+function docToObj(doc){
+  const o={};const f=doc.fields||{};for(const k in f)o[k]=fromFs(f[k]);
+  o._id=doc.name.split('/').pop();return o;
+}
+async function fsGet(path){
+  const r=await fetch(FS+'/'+path+'?key='+FB.apiKey+'&pageSize=300');
+  if(!r.ok) throw new Error('load failed '+r.status);
+  return r.json();
+}
+async function fsPatch(path,obj){
+  const r=await fetch(FS+'/'+path+'?key='+FB.apiKey,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,toFs(v)]))})});
+  if(!r.ok) throw new Error('save failed '+r.status);
+  return r.json();
+}
+async function fsPost(path,obj){
+  const r=await fetch(FS+'/'+path+'?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,toFs(v)]))})});
+  if(!r.ok) throw new Error('save failed '+r.status);
+  return r.json();
+}
+async function fsDelete(path){
+  const r=await fetch(FS+'/'+path+'?key='+FB.apiKey,{method:'DELETE'});
+  if(!r.ok) throw new Error('delete failed '+r.status);
+}
+
+const COLORS=['#ff8c1a','#1d9e57','#2563eb','#d33682','#7c3aed','#0891b2','#dc2626','#4d7c0f'];
+const TONES={'Default beep':[880,.15],'Soft chime':[1320,.25],'Double ring':[1046,.12,1046,.12],'Low alert':[440,.3],'High alert':[1568,.2]};
+const QTYPES=[['short','Short Answer'],['long','Long Answer'],['phone','Mobile Number'],['email','Email'],['number','Number'],['mcq','Multiple Choice (one)'],['check','Checkboxes (many)'],['dropdown','Dropdown'],['date','Date'],['rating','Star Rating']];
+
+function toast(msg,color){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.background=color||'#14245c';t.style.display='block';
+  clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',4000);
+}
+function playTone(name){
+  const spec=TONES[name]||TONES['Default beep'];
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    let t=ctx.currentTime;
+    for(let i=0;i<spec.length;i+=2){
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.frequency.value=spec[i];o.connect(g);g.connect(ctx.destination);
+      g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+spec[i+1]);
+      o.start(t);o.stop(t+spec[i+1]);t+=spec[i+1]+.08;
+    }
+  }catch(e){}
+}
+function formStatus(f){
+  const n=counts[f._id]||0;
+  if(f.closeAfterCount && n>=f.closeAfterCount) return {closed:true,why:'Response limit reached ('+f.closeAfterCount+')'};
+  if(f.closeAt && new Date(f.closeAt)<=new Date()) return {closed:true,why:'Closing time passed'};
+  return {closed:false};
+}
+
+async function loadAll(){
+  const data=await fsGet(FORMS);
+  forms=(data.documents||[]).map(docToObj);
+  counts={};
+  await Promise.all(forms.map(async f=>{
+    try{const r=await fsGet(FORMS+'/'+f._id+'/responses');counts[f._id]=(r.documents||[]).length;}
+    catch(e){counts[f._id]=0;}
+  }));
+}
+/* ---------------- HOME ---------------- */
+function activeForms(){return forms.filter(f=>!f.trashed);}
+function trashedForms(){return forms.filter(f=>f.trashed);}
+
+async function renderHome(keepCounts){
+  stopPoll();
+  document.getElementById('app').innerHTML='<div class="loading">Loading forms...</div>';
+  try{ await loadAll(); }catch(e){ document.getElementById('app').innerHTML='<div class="card empty">Could not load. Check internet and refresh.</div>'; return; }
+  const list=activeForms();
+  let h='<div class="tabs"><button class="on">My Forms ('+list.length+')</button>'+
+    '<button onclick="renderTrash()">Trash ('+trashedForms().length+')</button></div>'+
+    '<button class="btn" onclick="newForm()">+ Create New Form</button>';
+  if(!list.length) h+='<div class="card empty" style="margin-top:14px">No forms yet. Create your first form.</div>';
+  list.forEach(f=>{
+    const st=formStatus(f),n=counts[f._id]||0;
+    h+='<div class="card formcard"><div class="dot" style="background:'+f.color+'"></div>'+
+      '<div class="info"><b>'+esc(f.title)+'</b> '+(st.closed?'<span class="badge closed">CLOSED</span>':'<span class="badge">OPEN</span>')+
+      '<div class="meta">'+n+' responses · Ringtone: '+esc(f.tone)+(f.gps?' · GPS on':'')+
+      (f.closeAfterCount?' · Auto close at '+f.closeAfterCount:'')+(f.closeAt?' · Closes '+esc(String(f.closeAt).replace('T',' ')):'')+'</div></div></div>'+
+      '<div class="card" style="margin-top:-8px"><div class="actions" style="margin-top:0">'+
+      '<button class="btn small blue" onclick="openFill(\''+f._id+'\')">Open / Fill</button>'+
+      '<button class="btn small" onclick="copyLink(\''+f._id+'\')">Copy Fill Link</button>'+
+      '<button class="btn small grey" onclick="editForm(\''+f._id+'\')">Edit</button>'+
+      '<button class="btn small green" onclick="renderResponses(\''+f._id+'\')">Responses ('+n+')</button>'+
+      '<button class="btn small wa" onclick="waReport(\''+f._id+'\')">WhatsApp Report</button>'+
+      '<button class="btn small red" onclick="trashForm(\''+f._id+'\')">Delete</button>'+
+      '</div></div>';
+  });
+  document.getElementById('app').innerHTML=h;
+  startPoll();
+}
+
+function startPoll(){
+  stopPoll();
+  const before={...counts};
+  pollTimer=setInterval(async()=>{
+    try{
+      const data=await fsGet(FORMS);
+      const fresh=(data.documents||[]).map(docToObj).filter(f=>!f.trashed);
+      for(const f of fresh){
+        const r=await fsGet(FORMS+'/'+f._id+'/responses');
+        const n=(r.documents||[]).length;
+        if(before[f._id]!==undefined && n>before[f._id]){
+          playTone(f.tone);
+          toast('New response on "'+f.title+'" ('+n+' total)',f.color);
+          renderHome(); return;
+        }
+        before[f._id]=n;
+      }
+    }catch(e){}
+  },20000);
+}
+function stopPoll(){ if(pollTimer){clearInterval(pollTimer);pollTimer=null;} }
+
+function renderTrash(){
+  stopPoll();
+  const list=trashedForms();
+  let h='<div class="tabs"><button onclick="renderHome()">My Forms ('+activeForms().length+')</button>'+
+    '<button class="on">Trash ('+list.length+')</button></div>';
+  if(!list.length) h+='<div class="card empty">Trash is empty. Deleted forms come here and can be restored.</div>';
+  list.forEach(f=>{
+    h+='<div class="card formcard"><div class="dot" style="background:'+f.color+'"></div>'+
+      '<div class="info"><b>'+esc(f.title)+'</b><div class="meta">Deleted form, '+(counts[f._id]||0)+' responses kept</div></div>'+
+      '<button class="btn small green" onclick="restoreForm(\''+f._id+'\')">Restore</button>'+
+      '<button class="btn small red" onclick="deleteForever(\''+f._id+'\')">Delete Forever</button></div>';
+  });
+  document.getElementById('app').innerHTML=h;
+}
+async function trashForm(id){
+  const f=forms.find(x=>x._id===id); if(!f)return;
+  f.trashed=true;
+  try{ await saveFormDoc(f); renderHome(); toast('Moved to Trash. You can restore it anytime.'); }
+  catch(e){ toast('Could not delete. Try again.','#d33'); }
+}
+async function restoreForm(id){
+  const f=forms.find(x=>x._id===id); if(!f)return;
+  f.trashed=false;
+  try{ await saveFormDoc(f); renderTrash(); toast('Form restored.'); }
+  catch(e){ toast('Could not restore. Try again.','#d33'); }
+}
+async function deleteForever(id){
+  if(!confirm('Delete this form and all its responses forever?'))return;
+  try{
+    const r=await fsGet(FORMS+'/'+id+'/responses');
+    for(const d of (r.documents||[])) await fsDelete(FORMS+'/'+id+'/responses/'+d.name.split('/').pop());
+    await fsDelete(FORMS+'/'+id);
+    forms=forms.filter(f=>f._id!==id); delete counts[id];
+    renderTrash(); toast('Deleted forever.');
+  }catch(e){ toast('Could not delete. Try again.','#d33'); }
+}
+function formDoc(f){
+  return {title:f.title||'',desc:f.desc||'',color:f.color||COLORS[0],tone:f.tone||'Default beep',
+    gps:!!f.gps,closeAfterCount:f.closeAfterCount?parseInt(f.closeAfterCount,10):0,
+    closeAt:f.closeAt||'',trashed:!!f.trashed,questions:f.questions||[],createdAt:f.createdAt||new Date().toISOString()};
+}
+async function saveFormDoc(f){ await fsPatch(FORMS+'/'+f._id,formDoc(f)); }
+
+/* ---------------- BUILDER ---------------- */
+function newForm(){
+  draft={_id:uid(),title:'',desc:'',color:COLORS[0],tone:'Default beep',gps:false,closeAfterCount:'',closeAt:'',trashed:false,
+    questions:[{id:uid(),type:'short',label:'',required:true,options:''}]};
+  renderBuilder();
+}
+function editForm(id){
+  const f=forms.find(x=>x._id===id); if(!f)return;
+  draft=JSON.parse(JSON.stringify(f));
+  if(!draft.closeAfterCount) draft.closeAfterCount='';
+  renderBuilder();
+}
+function addQ(){ draft.questions.push({id:uid(),type:'short',label:'',required:false,options:''}); renderBuilder(); }
+function delQ(qid){ readDraft(); draft.questions=draft.questions.filter(q=>q.id!==qid); renderBuilder(); }
+function pickColor(c){ readDraft(); draft.color=c; renderBuilder(); }
+
+function renderBuilder(){
+  stopPoll();
+  const isNew=!forms.some(f=>f._id===draft._id);
+  let h='<div class="card"><h2>'+(isNew?'Create Form':'Edit Form')+'</h2>'+
+    '<label>Form Title <span class="req">*</span><input type="text" id="f_title" value="'+esc(draft.title)+'" placeholder="e.g. FGD Nomination Form"></label>'+
+    '<label>Description<input type="text" id="f_desc" value="'+esc(draft.desc)+'" placeholder="Shown at the top of the form"></label>'+
+    '<label>Form Colour (notification colour)</label><div class="swatches">'+
+    COLORS.map(c=>'<div class="sw'+(draft.color===c?' on':'')+'" style="background:'+c+'" onclick="pickColor(\''+c+'\')"></div>').join('')+'</div>'+
+    '<div class="row"><div><label>Notification Ringtone</label><select id="f_tone">'+
+    Object.keys(TONES).map(t=>'<option '+(draft.tone===t?'selected':'')+'>'+t+'</option>').join('')+
+    '</select></div><div><label>&nbsp;</label><button class="btn grey" style="width:100%" onclick="playTone(document.getElementById(\'f_tone\').value)">Test Ringtone</button></div></div>'+
+    '<label class="opt"><input type="checkbox" id="f_gps" '+(draft.gps?'checked':'')+'> Save GPS location with every response (asks permission)</label>'+
+    '<div class="row"><div><label>Auto close after this many responses<input type="number" id="f_count" min="1" value="'+esc(draft.closeAfterCount)+'" placeholder="e.g. 10"></label></div>'+
+    '<div><label>Auto close at date and time<input type="datetime-local" id="f_closeat" value="'+esc(draft.closeAt)+'"></label></div></div>';
+  draft.questions.forEach((q,i)=>{
+    h+='<div class="qbox"><div class="qhead"><b>Q'+(i+1)+'</b>'+
+      '<input type="text" id="q_label_'+q.id+'" value="'+esc(q.label)+'" placeholder="Type your question">'+
+      '<select id="q_type_'+q.id+'" onchange="readDraft();renderBuilder()">'+
+      QTYPES.map(([v,l])=>'<option value="'+v+'" '+(q.type===v?'selected':'')+'>'+l+'</option>').join('')+'</select>'+
+      '<button class="btn small red" onclick="delQ(\''+q.id+'\')">X</button></div>'+
+      '<div'+(['mcq','check','dropdown'].includes(q.type)?'':' style="display:none"')+'>'+
+      '<label>Options (one per line)<textarea id="q_options_'+q.id+'" rows="3">'+esc(q.options)+'</textarea></label></div>'+
+      '<label class="opt"><input type="checkbox" id="q_req_'+q.id+'" '+(q.required?'checked':'')+'> Required</label></div>';
+  });
+  h+='<div class="actions"><button class="btn grey" onclick="readDraft();addQ()">+ Add Question</button>'+
+    '<button class="btn blue" id="saveBtn" onclick="saveForm()">Save Form</button>'+
+    '<button class="btn grey" onclick="renderHome()">Cancel</button></div></div>';
+  document.getElementById('app').innerHTML=h;
+}
+function readDraft(){
+  if(!draft)return;
+  const g=id=>{const e=document.getElementById(id);return e?e.value:'';};
+  const gc=id=>{const e=document.getElementById(id);return e?e.checked:false;};
+  if(document.getElementById('f_title')){
+    draft.title=g('f_title');draft.desc=g('f_desc');draft.tone=g('f_tone');
+    draft.gps=gc('f_gps');draft.closeAfterCount=g('f_count');draft.closeAt=g('f_closeat');
+    draft.questions.forEach(q=>{
+      q.label=g('q_label_'+q.id);q.type=g('q_type_'+q.id)||q.type;
+      q.options=g('q_options_'+q.id);q.required=gc('q_req_'+q.id);
+    });
+  }
+}
+async function saveForm(){
+  readDraft();
+  if(!draft.title.trim()){toast('Give the form a title first','#d33');return;}
+  draft.questions=draft.questions.filter(q=>q.label.trim());
+  if(!draft.questions.length){toast('Add at least one question','#d33');return;}
+  const btn=document.getElementById('saveBtn');btn.disabled=true;btn.textContent='Saving...';
+  try{
+    await saveFormDoc(draft);
+    const id=draft._id;draft=null;
+    toast('Form saved.');
+    await loadAll();
+    openFill(id);
+  }catch(e){ btn.disabled=false;btn.textContent='Save Form'; toast('Could not save. Check internet.','#d33'); }
+}
+/* ---------------- FILL ---------------- */
+async function openFill(id){
+  stopPoll();
+  document.getElementById('app').innerHTML='<div class="loading">Loading form...</div>';
+  let f=forms.find(x=>x._id===id);
+  try{
+    await loadAll();
+    f=forms.find(x=>x._id===id);
+  }catch(e){}
+  if(!f){ document.getElementById('app').innerHTML='<div class="card empty">Form not found. It may have been deleted.</div>'; return; }
+  const st=formStatus(f);
+  let h='<button class="btn grey small" onclick="renderHome()">&larr; All Forms</button>'+
+    '<div class="card" style="margin-top:12px;border-top:6px solid '+f.color+'"><h2>'+esc(f.title)+'</h2>'+
+    (f.desc?'<div class="meta" style="font-size:13px">'+esc(f.desc)+'</div>':'');
+  if(st.closed){
+    h+='<div class="empty">This form is closed. '+esc(st.why)+'.</div></div>';
+  }else{
+    f.questions.forEach(q=>{ h+=fieldHtml(q); });
+    if(f.gps) h+='<div class="small-note">This form saves your location with the response (only if you allow it).</div>';
+    h+='<div class="actions"><button class="btn" id="submitBtn" onclick="submitForm(\''+f._id+'\')">Submit</button></div></div>';
+  }
+  document.getElementById('app').innerHTML=h;
+}
+function fieldHtml(q){
+  const req=q.required?' <span class="req">*</span>':'';
+  let inner='';
+  const opts=(q.options||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  if(q.type==='short') inner='<input type="text" id="a_'+q.id+'">';
+  else if(q.type==='long') inner='<textarea id="a_'+q.id+'" rows="3"></textarea>';
+  else if(q.type==='phone') inner='<input type="tel" id="a_'+q.id+'" inputmode="numeric" maxlength="15" placeholder="10 digit mobile number">';
+  else if(q.type==='email') inner='<input type="email" id="a_'+q.id+'">';
+  else if(q.type==='number') inner='<input type="number" id="a_'+q.id+'">';
+  else if(q.type==='date') inner='<input type="date" id="a_'+q.id+'">';
+  else if(q.type==='mcq') inner=opts.map(o=>'<label class="opt"><input type="radio" name="a_'+q.id+'" value="'+esc(o)+'"> '+esc(o)+'</label>').join('');
+  else if(q.type==='check') inner=opts.map(o=>'<label class="opt"><input type="checkbox" name="a_'+q.id+'" value="'+esc(o)+'"> '+esc(o)+'</label>').join('');
+  else if(q.type==='dropdown') inner='<select id="a_'+q.id+'"><option value="">Select</option>'+opts.map(o=>'<option>'+esc(o)+'</option>').join('')+'</select>';
+  else if(q.type==='rating') inner='<select id="a_'+q.id+'"><option value="">Select</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'">'+n+' star'+(n>1?'s':'')+'</option>').join('')+'</select>';
+  return '<label>'+esc(q.label)+req+'</label>'+inner;
+}
+function readAnswer(q){
+  if(q.type==='mcq'||q.type==='check'){
+    const els=document.querySelectorAll('input[name="a_'+q.id+'"]:checked');
+    return Array.from(els).map(e=>e.value).join(', ');
+  }
+  const e=document.getElementById('a_'+q.id);
+  return e?e.value.trim():'';
+}
+async function submitForm(id){
+  const f=forms.find(x=>x._id===id); if(!f)return;
+  if(formStatus(f).closed){toast('This form is now closed','#d33');return;}
+  const ans={};
+  for(const q of f.questions){
+    const v=readAnswer(q);
+    if(q.required&&!v){toast('Please answer: '+q.label,'#d33');return;}
+    if(q.type==='phone'&&v&&!/^[0-9+ ]{10,15}$/.test(v)){toast('Check the mobile number in: '+q.label,'#d33');return;}
+    ans[q.label]=v;
+  }
+  const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Submitting...';
+  const finish=async loc=>{
+    try{
+      await fsPost(FORMS+'/'+id+'/responses',{at:new Date().toISOString(),answers:ans,location:loc||''});
+      counts[id]=(counts[id]||0)+1;
+      playTone(f.tone);
+      toast('New response on "'+f.title+'"',f.color);
+      document.getElementById('app').innerHTML='<div class="card empty"><h2>Thank you!</h2><p style="margin-top:8px">Your response has been recorded.</p>'+
+        '<div class="actions" style="justify-content:center"><button class="btn grey" onclick="renderHome()">Back to Forms</button>'+
+        '<button class="btn green" onclick="renderResponses(\''+id+'\')">See Responses</button></div></div>';
+    }catch(e){ btn.disabled=false;btn.textContent='Submit'; toast('Could not submit. Check internet.','#d33'); }
+  };
+  if(f.gps&&navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      p=>finish(p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6)),
+      ()=>finish('Not shared'),{timeout:8000});
+  }else finish('');
+}
+function copyLink(id){
+  const link=location.href.split('#')[0]+'#fill='+id;
+  if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>toast('Fill link copied. Share it with anyone.'));
+  else prompt('Copy this fill link:',link);
+}
+
+/* ---------------- RESPONSES & REPORTS ---------------- */
+async function getResponses(id){
+  const r=await fsGet(FORMS+'/'+id+'/responses');
+  const list=(r.documents||[]).map(docToObj);
+  list.sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  return list;
+}
+async function renderResponses(id){
+  stopPoll();
+  document.getElementById('app').innerHTML='<div class="loading">Loading responses...</div>';
+  let f=forms.find(x=>x._id===id);
+  if(!f){ try{await loadAll();f=forms.find(x=>x._id===id);}catch(e){} }
+  if(!f){renderHome();return;}
+  let list=[];
+  try{ list=await getResponses(id); counts[id]=list.length; }catch(e){}
+  let h='<button class="btn grey small" onclick="renderHome()">&larr; All Forms</button>'+
+    '<div class="card" style="margin-top:12px"><h2>'+esc(f.title)+' - Responses ('+list.length+')</h2>'+
+    '<div class="actions"><button class="btn small green" onclick="exportCSV(\''+id+'\')">Download Excel (CSV)</button>'+
+    '<button class="btn small wa" onclick="waReport(\''+id+'\')">WhatsApp Report</button></div>';
+  if(!list.length) h+='<div class="empty">No responses yet.</div>';
+  else{
+    h+='<div style="overflow-x:auto;margin-top:10px"><table><tr><th>#</th><th>Date & Time</th>'+
+      f.questions.map(q=>'<th>'+esc(q.label)+'</th>').join('')+(f.gps?'<th>Location</th>':'')+'</tr>';
+    list.forEach((r,i)=>{
+      h+='<tr><td>'+(i+1)+'</td><td>'+new Date(r.at).toLocaleString()+'</td>'+
+        f.questions.map(q=>'<td>'+esc((r.answers||{})[q.label]||'')+'</td>').join('')+
+        (f.gps?'<td>'+(r.location&&r.location!=='Not shared'?'<a target="_blank" href="https://maps.google.com/?q='+encodeURIComponent(r.location)+'">'+esc(r.location)+'</a>':esc(r.location||''))+'</td>':'')+'</tr>';
+    });
+    h+='</table></div>';
+  }
+  h+='</div>';
+  document.getElementById('app').innerHTML=h;
+}
+async function exportCSV(id){
+  const f=forms.find(x=>x._id===id); if(!f)return;
+  const list=await getResponses(id);
+  const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  let csv=['Date & Time'].concat(f.questions.map(q=>q.label)).concat(f.gps?['Location']:[]).map(cell).join(',')+'\n';
+  list.forEach(r=>{csv+=[new Date(r.at).toLocaleString()].concat(f.questions.map(q=>(r.answers||{})[q.label]||'')).concat(f.gps?[r.location||'']:[]).map(cell).join(',')+'\n';});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=f.title.replace(/[^a-z0-9]+/gi,'_')+'_responses.csv';a.click();
+}
+function summaryText(f,list){
+  let s='*'+f.title+'*\nTotal responses: '+list.length;
+  const today=list.filter(r=>String(r.at).slice(0,10)===todayStr());
+  s+='\nToday: '+today.length;
+  const firstQ=f.questions[0];
+  if(firstQ&&list.length){
+    s+='\n\nLatest responses:';
+    list.slice(-5).reverse().forEach(r=>{s+='\n- '+((r.answers||{})[firstQ.label]||'')+' ('+new Date(r.at).toLocaleString()+')';});
+  }
+  return s;
+}
+async function waReport(id){
+  const f=forms.find(x=>x._id===id); if(!f)return;
+  let list=[]; try{list=await getResponses(id);}catch(e){}
+  window.open('https://wa.me/?text='+encodeURIComponent(summaryText(f,list)),'_blank');
+}
+async function eodReport(){
+  try{ await loadAll(); }catch(e){ toast('Could not load. Check internet.','#d33'); return; }
+  let total=0;const lines=['*FormApp - EOD Report '+todayStr()+'*'];
+  for(const f of activeForms()){
+    let list=[]; try{list=await getResponses(f._id);}catch(e){}
+    const today=list.filter(r=>String(r.at).slice(0,10)===todayStr());
+    total+=today.length;
+    lines.push('\n'+f.title+': '+today.length+' today, '+list.length+' total'+(formStatus(f).closed?' (CLOSED)':''));
+  }
+  lines.push('\nAll forms today: '+total);
+  window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank');
+}
+
+/* ---------------- INIT ---------------- */
+(async function init(){
+  const m=location.hash.match(/fill=([a-z0-9]+)/i);
+  if(m){ await openFill(m[1]); }
+  else{ await renderHome(); }
+})();
+</script>
+</body>
+</html>
