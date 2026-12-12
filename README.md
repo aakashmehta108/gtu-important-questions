@@ -39,6 +39,14 @@ Note: the new BE03 codes started in 2024-25, so they have almost no GTU papers o
 
 Note: the new DI03 codes started in 2024-25, so this subject has only two GTU papers so far (Winter 2025 and Summer 2026). The old-syllabus equivalent subject is **4340903 Electrical Wiring Estimating, Costing and Contracting** (Diploma Semester 4, listed below), whose papers students can also practise from.
 
+## Diploma Semester 3, Computer Engineering (new syllabus, w.e.f. 2024-25)
+
+| Subject Code | Subject | Question Set |
+|---|---|---|
+| DI03000041 | Fundamentals of Operating System | [Open questions](subjects/di03000041-fundamentals-of-operating-system.md) |
+
+Note: the new DI03 codes started in 2024-25, so this subject has only two GTU papers so far (Winter 2025 and Summer 2026).
+
 ## Diploma Semester 3, Chemical Engineering
 
 | Subject Code | Subject | Question Set |

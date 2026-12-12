@@ -244,5 +244,11 @@
   "name": "Fertilizer Technology",
   "group": "Diploma Semester 5, Chemical Engineering",
   "file": "4350505-fertilizer-technology"
+ },
+ {
+  "code": "DI03000041",
+  "name": "Fundamentals of Operating System",
+  "group": "Diploma Semester 3, Computer Engineering",
+  "file": "di03000041-fundamentals-of-operating-system"
  }
 ]
