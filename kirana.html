@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#102a43"><title>Kirana Bill</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff6ec;color:#111;padding-bottom:86px}
+header{background:#102a43;color:#fff;padding:14px 16px;font-size:20px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+.screen{display:none;padding:14px}.screen.active{display:block}
+.card{background:#fff;border:1px solid #ecdcc4;border-radius:14px;padding:14px;margin:12px 0}
+button{border:0;border-radius:10px;padding:14px 16px;font-size:17px;font-weight:bold;cursor:pointer}
+.green{background:#16a34a;color:#fff}.orange{background:#f97316;color:#fff}.beige{background:#fde68a;color:#111}.grey{background:#e5e7eb}.navy{background:#102a43;color:#fff}
+input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:17px;margin:6px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+video{width:100%;height:220px;background:#111;border-radius:14px;object-fit:cover}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 4px;border-bottom:1px solid #eee;text-align:left}
+.qty{width:64px!important;padding:8px!important}.price{width:82px!important;padding:8px!important}
+.totalbar{font-size:22px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+.pay{display:flex;gap:8px;margin-top:12px}.pay button{flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;display:flex;align-items:flex-end;padding:8px;gap:8px;z-index:5}
+nav button{flex:1;background:#fff;font-size:15px}nav .center{background:#16a34a;color:#fff;font-size:18px;padding:20px 8px;border-radius:16px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9;padding:18px}.modal.open{display:block}
+.modalbox{background:#fff;border-radius:16px;padding:18px;max-height:88vh;overflow:auto}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}.barwrap{flex:1;text-align:center;font-size:12px}.bar{background:#cbd5e1;border-radius:8px 8px 0 0;margin:auto;width:70%}.bar.today{background:#16a34a}
+.big{font-size:28px;font-weight:bold}.muted{color:#666}.billrow{cursor:pointer}
+@media print{body>*{display:none}#printArea{display:block!important}}
+#printArea{display:none;font-family:monospace;white-space:pre-wrap}
+</style></head><body>
+<header><span id="title">Kirana Bill</span><span>🛒</span></header>
+
+<section id="shop" class="screen">
+<div class="card"><h3>My Shop / मेरी दुकान</h3><label>Shop Name</label><input id="shopName"><button class="green" onclick="saveShop()">Save Shop Name</button></div>
+<div class="card"><h3>Add / Edit Product</h3>
+<input id="pName" placeholder="Product name"><input id="pBarcode" placeholder="Barcode">
+<div class="row"><input id="pPrice" type="number" placeholder="Selling price ₹"><input id="pCost" type="number" placeholder="Cost price ₹"></div>
+<div class="row"><select id="pType"><option value="packed">Packed</option><option value="loose">Loose</option></select>
+<select id="pUnit"><option>pc</option><option>kg</option><option>gram</option><option>litre</option></select></div>
+<button class="orange" style="width:100%" onclick="saveProduct()">Save Product</button></div>
+<div class="card"><h3>Products</h3><div id="productList"></div></div>
+</section>
+
+<section id="bill" class="screen active">
+<div class="tabs"><button class="grey" onclick="showBillTab()">Bill</button><button class="beige" onclick="openLoose()">Loose Item / खुला सामान</button></div>
+<video id="cam" playsinline muted></video>
+<div class="row" style="margin-top:8px"><button class="navy" onclick="startScan()">📷 Scan Barcode</button><button class="grey" onclick="stopScan()">Stop</button></div>
+<p class="muted" id="scanMsg">Camera scan works on supported phone browsers. Manual entry always works.</p>
+<div class="row"><input id="manualBarcode" placeholder="Enter barcode manually"><button class="orange" onclick="addByBarcode(document.getElementById('manualBarcode').value.trim())">Add</button></div>
+<button class="beige" style="width:100%" onclick="demoScan()">Demo Scan: Force10</button>
+<div class="card"><h3>Bill Items</h3><table><thead><tr><th>Item</th><th>Qty</th><th>Price ₹</th><th></th></tr></thead><tbody id="billItems"></tbody></table>
+<div class="totalbar"><span>Total</span><span id="totalAmt">₹0</span><button class="grey" onclick="openFinal()">✏️ Final Amount</button></div>
+<div class="pay"><button class="green" onclick="payBill('Online')">Online</button><button class="orange" onclick="payBill('Cash')">Cash</button><button class="beige" onclick="payBill('Udhaar')">Udhaar / उधार</button></div></div>
+</section>
+
+<section id="seeBill" class="screen"><div class="card" id="billCard"></div>
+<div class="row"><button class="beige" onclick="shareBill(currentBill)">Share</button><button class="beige" onclick="printBill(currentBill)">Print</button></div>
+<button class="green" style="width:100%;margin-top:12px" onclick="newBill()">Make New Bill</button></section>
+
+<section id="sales" class="screen">
+<div class="tabs"><button class="green" onclick="salesTab='sales';renderSales()">Sales</button><button class="beige" onclick="salesTab='udhaar';renderSales()">Udhaar / उधार</button></div>
+<div id="salesView"></div>
+</section>
+
+<nav><button onclick="showScreen('shop','My Shop')">🏪<br>My Shop</button><button class="center" onclick="showScreen('bill','Make Bill')">🧾 Make Bill</button><button onclick="showScreen('sales','My Sales');renderSales()">📊<br>My Sales</button></nav>
+
+<div class="modal" id="modal"><div class="modalbox" id="modalBox"></div></div>
+<div id="printArea"></div>
+
+<script>
+let products=JSON.parse(localStorage.getItem('kb_products')||'null');
+if(!products){products=[
+{name:'Force10',barcode:'8901001',price:110,cost:95,type:'packed',unit:'pc'},
+{name:'Patanjali Item',barcode:'8901002',price:10,cost:8,type:'packed',unit:'pc'},
+{name:'Fevi Gum',barcode:'8901003',price:50,cost:40,type:'packed',unit:'pc'},
+{name:'Sugar चीनी',barcode:'1794776497',price:60,cost:52,type:'loose',unit:'kg'}];saveProducts();}
+let bills=JSON.parse(localStorage.getItem('kb_bills')||'[]');
+let shop=localStorage.getItem('kb_shop')||'My Kirana Shop';
+let cart=[],currentBill=null,salesTab='sales',stream=null,scanTimer=null,looseMode='kg';
+function saveProducts(){localStorage.setItem('kb_products',JSON.stringify(products))}
+function saveBills(){localStorage.setItem('kb_bills',JSON.stringify(bills))}
+function money(n){return '₹'+(Math.round(n*10)/10)}
+function showScreen(id,t){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('title').textContent=t;if(id==='shop')renderShop();}
+function showBillTab(){}
+function renderShop(){document.getElementById('shopName').value=shop;document.getElementById('productList').innerHTML=products.map((p,i)=>`<p><b>${p.name}</b> ${money(p.price)}/${p.unit} <span class="muted">${p.barcode} ${p.type}</span> <button class="grey" onclick="editProduct(${i})">Edit</button> <button class="grey" onclick="products.splice(${i},1);saveProducts();renderShop()">Delete</button></p>`).join('')||'No products';}
+function saveShop(){shop=document.getElementById('shopName').value||shop;localStorage.setItem('kb_shop',shop);alert('Shop name saved');}
+function editProduct(i){let p=products[i];pName.value=p.name;pBarcode.value=p.barcode;pPrice.value=p.price;pCost.value=p.cost;pType.value=p.type;pUnit.value=p.unit;}
+function saveProduct(){let p={name:pName.value.trim(),barcode:pBarcode.value.trim(),price:+pPrice.value||0,cost:+pCost.value||0,type:pType.value,unit:pUnit.value};if(!p.name||!p.price)return alert('Enter name and price');let i=products.findIndex(x=>x.barcode&&x.barcode===p.barcode);if(i>=0)products[i]=p;else products.push(p);saveProducts();renderShop();alert('Product saved');}
+function addToCart(p,qty,amount){let price=amount!==undefined?amount:p.price*qty;let ex=cart.find(x=>x.name===p.name&&x.unit===p.unit&&amount===undefined);if(ex){ex.qty+=qty;ex.amount=ex.unitPrice*ex.qty;}else cart.push({name:p.name,qty:qty,unit:p.unit,unitPrice:p.price,cost:p.cost,amount:price});renderCart();}
+function addByBarcode(code){if(!code)return;let p=products.find(x=>x.barcode===code);if(!p){let name=prompt('Unknown barcode '+code+'\nProduct name?');if(!name)return;let price=+prompt('Selling price ₹?')||0;let cost=+prompt('Cost price ₹?')||0;p={name,barcode:code,price,cost,type:'packed',unit:'pc'};products.push(p);saveProducts();}
+if(p.type==='loose')openLoose(p);else addToCart(p,1);}
+function demoScan(){addByBarcode('8901001')}
+async function startScan(){let msg=document.getElementById('scanMsg');if(!('BarcodeDetector' in window)){msg.textContent='Barcode scanning not supported in this browser. Use manual barcode entry.';return;}
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});let v=document.getElementById('cam');v.srcObject=stream;await v.play();let det=new BarcodeDetector();msg.textContent='Scanning... point camera at barcode';
+scanTimer=setInterval(async()=>{try{let codes=await det.detect(v);if(codes.length){stopScan();addByBarcode(codes[0].rawValue);}}catch(e){}},700);}catch(e){msg.textContent='Camera permission denied or not available. Use manual entry.';}}
+function stopScan(){if(scanTimer)clearInterval(scanTimer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;}
+function renderCart(){billItems.innerHTML=cart.map((x,i)=>`<tr><td><b>${x.name}</b><br><span class="muted">${x.unit}</span></td><td><input class="qty" type="number" step="0.01" value="${x.qty}" onchange="cart[${i}].qty=+this.value;cart[${i}].amount=cart[${i}].unitPrice*cart[${i}].qty;renderCart()"></td><td><input class="price" type="number" step="0.1" value="${Math.round(x.amount*10)/10}" onchange="cart[${i}].amount=+this.value;renderCart()"></td><td><button class="grey" onclick="cart.splice(${i},1);renderCart()">✕</button></td></tr>`).join('')||'<tr><td colspan="4">No items. Scan or add barcode.</td></tr>';
+totalAmt.textContent=money(cart.reduce((s,x)=>s+x.amount,0));}
+function openModal(html){modalBox.innerHTML=html;modal.classList.add('open')}
+function closeModal(){modal.classList.remove('open')}
+function openLoose(pre){let loose=products.filter(p=>p.type==='loose');if(!loose.length)return alert('No loose product. Add in My Shop.');
+openModal(`<h3>Loose Item / खुला सामान</h3><select id="looseSel">${loose.map(p=>`<option value="${p.barcode}" ${pre&&pre.barcode===p.barcode?'selected':''}>${p.name} - ${money(p.price)}/kg</option>`).join('')}</select>
+<div class="row"><button class="grey" onclick="looseMode='kg';looseLabel.textContent='How many kilos?'">Kilogram</button><button class="grey" onclick="looseMode='gram';looseLabel.textContent='How many grams?'">Gram</button><button class="orange" onclick="looseMode='rs';looseLabel.textContent='Of how many rupees?'">Rupees ₹</button></div>
+<label id="looseLabel">How many kilos?</label><input id="looseVal" type="number" step="0.01"><div class="row"><button class="orange" onclick="addLoose()">OK</button><button class="grey" onclick="closeModal()">Cancel</button></div>`);}
+function addLoose(){let p=products.find(x=>x.barcode===looseSel.value);let v=+looseVal.value;if(!v)return;let qty,amt;if(looseMode==='kg'){qty=v;amt=v*p.price}else if(looseMode==='gram'){qty=v/1000;amt=qty*p.price}else{amt=v;qty=v/p.price}
+qty=Math.round(qty*100)/100;addToCart(p,qty,amt);closeModal();}
+function openFinal(){let total=cart.reduce((s,x)=>s+x.amount,0);if(!total)return alert('Add items first');
+openModal(`<h3>Final Amount</h3><label>Enter Final Amount</label><input id="finalVal" type="number" value="${Math.round(total)}"><div class="row"><button class="green" onclick="applyFinal()">Save</button><button class="grey" onclick="closeModal()">Cancel</button></div>`);}
+function applyFinal(){let total=cart.reduce((s,x)=>s+x.amount,0);let f=+finalVal.value;if(!f||!total)return;cart.forEach(x=>x.amount=x.amount*f/total);closeModal();renderCart();}
+function payBill(mode){if(!cart.length)return alert('Add items first');let customer='';if(mode==='Udhaar'){customer=prompt('Customer name for Udhaar?')||'';if(!customer)return;}
+let total=cart.reduce((s,x)=>s+x.amount,0);let profit=cart.reduce((s,x)=>s+(x.amount-x.cost*x.qty),0);
+currentBill={id:Date.now(),date:new Date().toISOString(),items:JSON.parse(JSON.stringify(cart)),total,profit,mode,customer,paid:mode!=='Udhaar'};
+bills.unshift(currentBill);saveBills();showSeeBill();}
+function billText(b){return `${shop}\n${new Date(b.date).toLocaleString('en-IN')}\n`+b.items.map(x=>`${x.name} ${x.qty} ${x.unit} - ${money(x.amount)}`).join('\n')+`\n${b.items.length} Items\nTotal: ${money(b.total)}\nPayment: ${b.mode}${b.customer?' ('+b.customer+')':''}`}
+function showSeeBill(){billCard.innerHTML=`<h3>See Bill</h3><p class="big">${shop}</p><p class="muted">${new Date(currentBill.date).toLocaleString('en-IN')}</p><table>${currentBill.items.map(x=>`<tr><td>${x.name}</td><td>${x.qty} ${x.unit}</td><td>${money(x.amount)}</td></tr>`).join('')}</table><div class="totalbar"><span>${currentBill.items.length} Items</span><span>${money(currentBill.total)}</span></div><p>Payment: <b>${currentBill.mode}</b> ${currentBill.customer||''}</p>`;showScreen('seeBill','See Bill');}
+function newBill(){cart=[];renderCart();showScreen('bill','Make Bill');}
+async function shareBill(b){if(!b)return;let text=billText(b);if(navigator.share){try{await navigator.share({title:'Bill',text});return}catch(e){}}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+function printBill(b){if(!b)return;printArea.textContent=billText(b);window.print();}
+function renderSales(){let today=new Date().toDateString();let todays=bills.filter(b=>new Date(b.date).toDateString()===today);
+if(salesTab==='udhaar'){let u=bills.filter(b=>b.mode==='Udhaar'&&!b.paid);salesView.innerHTML='<div class="card"><h3>Udhaar Pending</h3>'+(u.map(b=>`<p><b>${b.customer}</b> ${money(b.total)} <span class="muted">${new Date(b.date).toLocaleString('en-IN')}</span> <button class="green" onclick="markPaid(${b.id})">Mark Paid</button></p>`).join('')||'No pending udhaar')+'</div>';return;}
+let sales=todays.reduce((s,b)=>s+b.total,0),profit=todays.reduce((s,b)=>s+b.profit,0);
+let days=[];for(let i=5;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let amt=bills.filter(b=>new Date(b.date).toDateString()===d.toDateString()).reduce((s,b)=>s+b.total,0);days.push({label:i===0?'Today':d.getDate()+' '+d.toLocaleString('en',{month:'short'}),amt,today:i===0});}
+let max=Math.max(...days.map(d=>d.amt),1);
+salesView.innerHTML=`<div class="card"><label>View</label><select onchange="renderSales()"><option>Day</option><option>Month</option></select>
+<p>Sales of day<br><span class="big">${money(sales)}</span></p><p>Profit of day<br><span class="big" style="color:#16a34a">${money(profit)}</span></p>
+<div class="chart">${days.map(d=>`<div class="barwrap">${money(d.amt)}<div class="bar ${d.today?'today':''}" style="height:${Math.max(8,d.amt/max*100)}px"></div>${d.label}</div>`).join('')}</div></div>
+<div class="card"><h3>Bills of the day</h3>${todays.map(b=>`<p class="billrow" onclick="openBill(${b.id})"><b>${new Date(b.date).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</b> ${b.mode} ${b.items.length} Items <b>${money(b.total)}</b></p>`).join('')||'No bills today'}</div>`;}
+function markPaid(id){let b=bills.find(x=>x.id===id);if(b)b.paid=true;saveBills();renderSales();}
+function openBill(id){let b=bills.find(x=>x.id===id);currentBill=b;openModal(`<h3>${money(b.total)}</h3><p>Profit: ${money(b.profit)}<br>${b.mode} ${b.customer||''}<br><span class="muted">${new Date(b.date).toLocaleString('en-IN')}</span></p><table>${b.items.map(x=>`<tr><td>${x.name}</td><td>${x.qty} ${x.unit}</td><td>${money(x.amount)}</td></tr>`).join('')}</table><div class="row"><button class="beige" onclick="shareBill(currentBill)">Share</button><button class="beige" onclick="printBill(currentBill)">Print</button><button class="grey" onclick="closeModal()">Close</button></div>`);}
+renderCart();renderShop();
+</script></body></html>
