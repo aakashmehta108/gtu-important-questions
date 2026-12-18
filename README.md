@@ -27,6 +27,7 @@ Prepared by **Electro Tutor** (educational initiative), Vadodara.
 | Subject Code | Subject | Question Set |
 |---|---|---|
 | BE03009031 | Electrical Circuit Analysis | [Open questions](subjects/be03009031-electrical-circuit-analysis.md) |
+| 3130906 | Electrical Circuit Analysis (old syllabus, same set) | [Open questions](subjects/be03009031-electrical-circuit-analysis.md) |
 
 Note: the new BE03 codes started in 2024-25, so they have almost no GTU papers of their own yet. This set is selected from papers of the old-syllabus equivalent subject **3130906 Electrical Circuit Analysis** (same subject, same semester, same units), so students can also practise directly from 3130906 old papers. The older predecessor subject is 2130901 Circuits and Networks.
 
