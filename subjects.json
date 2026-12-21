@@ -292,5 +292,11 @@
   "name": "Indian Constitution",
   "group": "BE Semester 3 (new syllabus, w.e.f. 2024-25)",
   "file": "be03000061-indian-constitution"
+ },
+ {
+  "code": "DI03006041",
+  "name": "Mechanics of Structures-I",
+  "group": "Diploma Semester 3, Civil Engineering (new syllabus, w.e.f. 2024-25)",
+  "file": "di03006041-mechanics-of-structures-1"
  }
 ]

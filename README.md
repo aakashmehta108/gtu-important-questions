@@ -54,6 +54,12 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 
 Note: the new DI03 codes started in 2024-25, so this subject has only two GTU papers so far (Winter 2025 and Summer 2026).
 
+## Diploma Semester 3, Civil Engineering (new syllabus, w.e.f. 2024-25)
+
+| Subject Code | Subject | Question Set |
+|---|---|---|
+| DI03006041 | Mechanics of Structures-I | [Open questions](subjects/di03006041-mechanics-of-structures-1.md) |
+
 ## Diploma Semester 3, Chemical Engineering
 
 | Subject Code | Subject | Question Set |
