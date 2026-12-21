@@ -6638,5 +6638,41 @@
    "S2026",
    "W2025"
   ]
+ },
+ {
+  "code": "BE03000201",
+  "name": "Engineering Thermodynamics",
+  "stream": "BE",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
+ },
+ {
+  "code": "BE03000231",
+  "name": "Machine Drawing and Elements of Machine Design",
+  "stream": "BE",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
+ },
+ {
+  "code": "BE03000221",
+  "name": "Material Science and Metallurgy",
+  "stream": "BE",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
+ },
+ {
+  "code": "BE03000211",
+  "name": "Mathematics III",
+  "stream": "BE",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
  }
 ]

@@ -256,5 +256,41 @@
   "name": "Fundamentals of Operating System",
   "group": "Diploma Semester 3, Computer Engineering",
   "file": "di03000041-fundamentals-of-operating-system"
+ },
+ {
+  "code": "BE03000201",
+  "name": "Engineering Thermodynamics",
+  "group": "BE Semester 3 (new syllabus, w.e.f. 2024-25)",
+  "file": "be03000201-engineering-thermodynamics"
+ },
+ {
+  "code": "BE03000231",
+  "name": "Machine Drawing and Elements of Machine Design",
+  "group": "BE Semester 3 (new syllabus, w.e.f. 2024-25)",
+  "file": "be03000231-machine-drawing-and-elements-of-machine-design"
+ },
+ {
+  "code": "BE03000221",
+  "name": "Material Science and Metallurgy",
+  "group": "BE Semester 3 (new syllabus, w.e.f. 2024-25)",
+  "file": "be03000221-material-science-and-metallurgy"
+ },
+ {
+  "code": "BE03000051",
+  "name": "Professional Communication and Ethics",
+  "group": "BE Semester 3 (new syllabus, w.e.f. 2024-25)",
+  "file": "be03000051-professional-communication-and-ethics"
+ },
+ {
+  "code": "BE03000211",
+  "name": "Mathematics III",
+  "group": "BE Semester 3 (new syllabus, w.e.f. 2024-25)",
+  "file": "be03000211-mathematics-iii"
+ },
+ {
+  "code": "BE03000061",
+  "name": "Indian Constitution",
+  "group": "BE Semester 3 (new syllabus, w.e.f. 2024-25)",
+  "file": "be03000061-indian-constitution"
  }
 ]

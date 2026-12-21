@@ -28,6 +28,12 @@ Prepared by **Electro Tutor** (educational initiative), Vadodara.
 |---|---|---|
 | BE03009031 | Electrical Circuit Analysis | [Open questions](subjects/be03009031-electrical-circuit-analysis.md) |
 | 3130906 | Electrical Circuit Analysis (old syllabus, same set) | [Open questions](subjects/be03009031-electrical-circuit-analysis.md) |
+| BE03000201 | Engineering Thermodynamics | [Open questions](subjects/be03000201-engineering-thermodynamics.md) |
+| BE03000231 | Machine Drawing and Elements of Machine Design | [Open questions](subjects/be03000231-machine-drawing-and-elements-of-machine-design.md) |
+| BE03000221 | Material Science and Metallurgy | [Open questions](subjects/be03000221-material-science-and-metallurgy.md) |
+| BE03000051 | Professional Communication and Ethics | [Open questions](subjects/be03000051-professional-communication-and-ethics.md) |
+| BE03000211 | Mathematics III | [Open questions](subjects/be03000211-mathematics-iii.md) |
+| BE03000061 | Indian Constitution | [Open questions](subjects/be03000061-indian-constitution.md) |
 
 Note: the new BE03 codes started in 2024-25, so they have almost no GTU papers of their own yet. This set is selected from papers of the old-syllabus equivalent subject **3130906 Electrical Circuit Analysis** (same subject, same semester, same units), so students can also practise directly from 3130906 old papers. The older predecessor subject is 2130901 Circuits and Networks.
 
