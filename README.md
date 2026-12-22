@@ -66,6 +66,12 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 |---|---|---|
 | 4330502 | Fluid Flow Operation | [Open questions](subjects/4330502-fluid-flow-operation.md) |
 
+## Diploma Semester 4, Chemical Engineering
+
+| Subject Code | Subject | Question Set |
+|---|---|---|
+| 4340503 | Chemical Engineering Thermodynamics | [Open questions](subjects/4340503-chemical-engineering-thermodynamics.md) |
+
 ## Diploma Semester 6, Chemical Engineering
 
 | Subject Code | Subject | Question Set |

@@ -298,5 +298,11 @@
   "name": "Mechanics of Structures-I",
   "group": "Diploma Semester 3, Civil Engineering (new syllabus, w.e.f. 2024-25)",
   "file": "di03006041-mechanics-of-structures-1"
+ },
+ {
+  "code": "4340503",
+  "name": "Chemical Engineering Thermodynamics",
+  "group": "Diploma Semester 4, Chemical Engineering",
+  "file": "4340503-chemical-engineering-thermodynamics"
  }
 ]
