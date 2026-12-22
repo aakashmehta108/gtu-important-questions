@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GTU C2D Question Papers (MCQ) — Search by Subject Code</title>
+<title>MCQ Papers (C2D) — GTU C2D Question Papers</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f1ea; color: #1c2733; }
@@ -39,24 +39,37 @@
   .notfound p { font-size: 14px; color: #44536a; margin-bottom: 14px; }
   .wa { display: inline-block; background: #25d366; color: #fff; font-weight: 700; font-size: 16px; padding: 13px 22px; border-radius: 30px; text-decoration: none; }
   .count { font-size: 13px; color: #5a6a7a; text-align: center; margin: 4px 0 12px; }
+  .popular { background:#eaf5ee; border:2px solid #1e7d46; border-radius:12px; padding:14px; margin-bottom:14px; }
+  .popular h2 { font-size:18px; color:#145c33; }
+  .popular p { font-size:13px; color:#44536a; margin:4px 0 10px; }
+  .popgrid { display:flex; flex-wrap:wrap; gap:8px; }
+  .pop { border:0; cursor:pointer; background:#1e7d46; color:#fff; font-size:14px; font-weight:700; padding:10px 14px; border-radius:22px; }
+  .pop:active,.pop.active { background:#e8871e; }
+  .pop small { display:block; font-size:10.5px; font-weight:600; opacity:.85; }
   footer { text-align: center; font-size: 12px; color: #8b98a5; padding: 10px 16px 26px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>GTU C2D Question Papers (MCQ)</h1>
-  <p>These are MCQ papers for C2D (Diploma to Degree) students. Type your subject code, then tap the exam session you want. The paper PDF opens straight from the GTU archive.</p>
+  <h1>MCQ Papers</h1>
+  <p>C2D</p>
+  <p>These are MCQ papers for C2D students. Tap your subject below, code yaad rakhvani jarur nathi. Then tap the exam session, paper PDF opens from GTU archive.</p>
 </header>
 <div class="wrap">
   <nav class="menu">
   <a class="opt impq" href="index.html"><div class="ic">⭐</div><div class="t">Most Important Questions</div><div class="d">5 most repeated questions per chapter, English + Gujarati</div></a>
   <a class="opt pyq" href="papers.html"><div class="ic">📚</div><div class="t">Old Papers (PYQ)</div><div class="d">Original GTU exam papers, Summer + Winter, as PDFs</div></a>
-  <div class="opt c2d here"><div class="ic">🎓</div><div class="t">C2D Papers (MCQ)</div><div class="d">Question papers for Diploma to Degree admission</div><span class="here-tag">● You are here</span></div>
+  <div class="opt c2d here"><div class="ic">🎓</div><div class="t">MCQ Papers</div><div class="d">C2D MCQ question papers, tap subject, no code needed</div><span class="here-tag">● You are here</span></div>
   <a class="opt md" href="convert.html"><div class="ic">🔄</div><div class="t">PDF to MD Converter</div><div class="d">Turn any PDF into text for ChatGPT / DeepSeek</div></a>
   </nav>
+  <section class="popular">
+    <h2>⭐ Popular Subjects</h2>
+    <p>Subject par tap karo, papers direct dekhase. Rare C2D code yaad rakhvano nathi.</p>
+    <div class="popgrid" id="popgrid"></div>
+  </section>
   <div class="searchbox">
-    <input type="text" id="q" placeholder="Enter subject code, e.g. 4360902" autocomplete="off" inputmode="text">
-    <div class="hint">You can also search by subject name.</div>
+    <input type="text" id="q" placeholder="Or search subject name / code, e.g. Physics or C4300004" autocomplete="off" inputmode="text">
+    <div class="hint">Search by subject name or code.</div>
   </div>
   <div class="count" id="count"></div>
   <div id="results"></div>
@@ -109,7 +122,7 @@
 
   function search() {
     var q = box.value.trim().toLowerCase();
-    if (!q) { render(subjects.slice(0, 0), ''); count.textContent = subjects.length + ' C2D subjects indexed. Type a code to search.'; return; }
+    if (!q) { render(subjects.slice(0, 0), ''); count.textContent = subjects.length + ' MCQ subjects, 317 papers. Tap a popular subject above.'; return; }
     var list = subjects.filter(function (s) {
       return s.code.toLowerCase().indexOf(q) !== -1 ||
              (s.name && s.name.toLowerCase().indexOf(q) !== -1);
@@ -117,10 +130,29 @@
     render(list, box.value);
   }
 
+  var POPULAR = [
+    ['Mathematics','mathematics'],['Physics','physics'],['Chemistry','chemistry'],
+    ['English','english'],['D.C. Circuits','d.c. circuits'],['A.C. Circuits','a.c. circuits'],
+    ['Electrical','electrical'],['Mechanical','mechanical'],['Mechanics','mechanics'],
+    ['Engineering Drawing','drawing'],['Environment','environment'],['All Subjects','']
+  ];
+  var popgrid = document.getElementById('popgrid');
+  POPULAR.forEach(function(p){
+    var b=document.createElement('button'); b.className='pop'; b.type='button';
+    b.innerHTML=p[0]+'<small>'+(p[1]?'tap to see papers':'33 subjects, 317 papers')+'</small>';
+    b.onclick=function(){
+      document.querySelectorAll('.pop').forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');
+      if(!p[1]){ box.value=''; render(subjects,''); }
+      else { box.value=p[1]; search(); }
+      document.getElementById('count').scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    popgrid.appendChild(b);
+  });
   box.addEventListener('input', search);
   fetch('c2d.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
-    .then(function (data) { subjects = data; count.textContent = subjects.length + ' C2D subjects indexed. Type a code to search.'; })
+    .then(function (data) { subjects = data; count.textContent = subjects.length + ' MCQ subjects, 317 papers. Tap a popular subject above.'; })
     .catch(function () { count.textContent = 'Could not load the paper list. Please check your internet and refresh.'; });
 </script>
 </body>
