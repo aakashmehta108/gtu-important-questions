@@ -12,7 +12,7 @@
   header p { font-size: 13.5px; opacity: .85; margin-top: 6px; }
   .wrap { max-width: 640px; margin: 0 auto; padding: 16px; }
   .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  .opt { display: block; background: #fff; border: 1px solid #ddd5c4; border-top: 6px solid #999; border-radius: 10px; padding: 12px; text-decoration: none; color: inherit; }
+  .opt { min-height:118px; display: block; background: #fff; border: 1px solid #ddd5c4; border-top: 6px solid #999; border-radius: 10px; padding: 12px; text-decoration: none; color: inherit; }
   .opt:active { background: #fdf6ec; }
   .opt .ic { font-size: 25px; line-height: 1; }
   .opt .t { font-weight: 800; font-size: 15.5px; color: #123c69; margin-top: 5px; line-height: 1.25; }
@@ -39,11 +39,11 @@
   .notfound p { font-size: 14px; color: #44536a; margin-bottom: 14px; }
   .wa { display: inline-block; background: #25d366; color: #fff; font-weight: 700; font-size: 16px; padding: 13px 22px; border-radius: 30px; text-decoration: none; }
   .count { font-size: 13px; color: #5a6a7a; text-align: center; margin: 4px 0 12px; }
-  .popular { background:#eaf5ee; border:2px solid #1e7d46; border-radius:12px; padding:14px; margin-bottom:14px; }
-  .popular h2 { font-size:18px; color:#145c33; }
-  .popular p { font-size:13px; color:#44536a; margin:4px 0 10px; }
-  .popgrid { display:flex; flex-wrap:wrap; gap:8px; }
-  .pop { border:0; cursor:pointer; background:#1e7d46; color:#fff; font-size:14px; font-weight:700; padding:10px 14px; border-radius:22px; }
+  .popular { background:#fff; border:1px solid #ddd5c4; border-top:6px solid #1e7d46; border-radius:10px; padding:12px; margin-bottom:16px; }
+  .popular h2 { font-size:15.5px; font-weight:800; color:#123c69; }
+  .popular p { font-size:12.5px; color:#5a6a7a; margin:3px 0 10px; line-height:1.35; }
+  .popgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .pop { border:0; cursor:pointer; background:#1e7d46; color:#fff; font-size:13.5px; font-weight:700; padding:9px 10px; border-radius:8px; text-align:left; }
   .pop:active,.pop.active { background:#e8871e; }
   .pop small { display:block; font-size:10.5px; font-weight:600; opacity:.85; }
   footer { text-align: center; font-size: 12px; color: #8b98a5; padding: 10px 16px 26px; }
@@ -63,7 +63,7 @@
   <a class="opt md" href="convert.html"><div class="ic">🔄</div><div class="t">PDF to MD Converter</div><div class="d">Turn any PDF into text for ChatGPT / DeepSeek</div></a>
   </nav>
   <section class="popular">
-    <h2>⭐ Popular Subjects</h2>
+    <h2>🎓 C2D MCQ Papers</h2>
     <p>Subject par tap karo, papers direct dekhase. Rare C2D code yaad rakhvano nathi.</p>
     <div class="popgrid" id="popgrid"></div>
   </section>
@@ -122,7 +122,7 @@
 
   function search() {
     var q = box.value.trim().toLowerCase();
-    if (!q) { render(subjects.slice(0, 0), ''); count.textContent = subjects.length + ' MCQ subjects, 317 papers. Tap a popular subject above.'; return; }
+    if (!q) { render(subjects.slice(0, 0), ''); count.textContent = subjects.length + ' MCQ subjects, 317 papers. Tap a subject above to see papers.'; return; }
     var list = subjects.filter(function (s) {
       return s.code.toLowerCase().indexOf(q) !== -1 ||
              (s.name && s.name.toLowerCase().indexOf(q) !== -1);
@@ -134,7 +134,7 @@
     ['Mathematics','mathematics'],['Physics','physics'],['Chemistry','chemistry'],
     ['English','english'],['D.C. Circuits','d.c. circuits'],['A.C. Circuits','a.c. circuits'],
     ['Electrical','electrical'],['Mechanical','mechanical'],['Mechanics','mechanics'],
-    ['Engineering Drawing','drawing'],['Environment','environment'],['All Subjects','']
+    ['Engineering Drawing','drawing'],['Environment','environment']
   ];
   var popgrid = document.getElementById('popgrid');
   POPULAR.forEach(function(p){
@@ -152,7 +152,7 @@
   box.addEventListener('input', search);
   fetch('c2d.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
-    .then(function (data) { subjects = data; count.textContent = subjects.length + ' MCQ subjects, 317 papers. Tap a popular subject above.'; })
+    .then(function (data) { subjects = data; results.innerHTML=''; count.textContent = subjects.length + ' MCQ subjects, 317 papers. Tap a subject above to see papers.'; })
     .catch(function () { count.textContent = 'Could not load the paper list. Please check your internet and refresh.'; });
 </script>
 </body>
