@@ -65,6 +65,7 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | Subject Code | Subject | Question Set |
 |---|---|---|
 | 4330502 | Fluid Flow Operation | [Open questions](subjects/4330502-fluid-flow-operation.md) |
+| 4330505 | Plant Utilities | [Open questions](subjects/4330505-plant-utilities.md) |
 
 ## Diploma Semester 4, Chemical Engineering
 
