@@ -162,6 +162,7 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 | Subject Code | Subject | Question Set |
 |---|---|---|
 | 4341901 | Estimating, Costing and Engineering Contracting | [Open questions](subjects/4341901-estimating-costing-and-engineering-contracting.md) |
+| 4341902 | Measurements and Metrology | [Open questions](subjects/4341902-measurements-and-metrology.md) |
 | 4341903 | Fluid Mechanics and Hydraulic Machinery | [Open questions](subjects/4341903-fluid-mechanics-and-hydraulic-machinery.md) |
 | 4341905 | Thermal Engineering-I | [Open questions](subjects/4341905-thermal-engineering-1.md) |
 

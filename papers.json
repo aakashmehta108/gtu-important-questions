@@ -5409,6 +5409,20 @@
   ]
  },
  {
+  "code": "4341902",
+  "name": "Measurements and Metrology",
+  "stream": "DI",
+  "sessions": [
+   "S2026",
+   "W2025",
+   "S2025",
+   "W2024",
+   "S2024",
+   "W2023",
+   "S2023"
+  ]
+ },
+ {
   "code": "4341903",
   "name": "Fluid Mechanics and Hydraulic Machinery",
   "stream": "DI",
@@ -5963,6 +5977,42 @@
  {
   "code": "BE03000191",
   "name": "Numerical Methods for Electrical Engineering",
+  "stream": "BE",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
+ },
+ {
+  "code": "BE03000201",
+  "name": "Engineering Thermodynamics",
+  "stream": "BE",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
+ },
+ {
+  "code": "BE03000211",
+  "name": "Mathematics III",
+  "stream": "BE",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
+ },
+ {
+  "code": "BE03000221",
+  "name": "Material Science and Metallurgy",
+  "stream": "BE",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
+ },
+ {
+  "code": "BE03000231",
+  "name": "Machine Drawing and Elements of Machine Design",
   "stream": "BE",
   "sessions": [
    "S2026",
@@ -6622,6 +6672,15 @@
   ]
  },
  {
+  "code": "DI03006041",
+  "name": "Mechanics of Structures-I",
+  "stream": "DI",
+  "sessions": [
+   "S2026",
+   "W2025"
+  ]
+ },
+ {
   "code": "DI03009011",
   "name": "Electrical Wiring Estimating & Contracting",
   "stream": "DI",
@@ -6633,51 +6692,6 @@
  {
   "code": "DI03009021",
   "name": "Electrical Power Generation",
-  "stream": "DI",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE03000201",
-  "name": "Engineering Thermodynamics",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE03000231",
-  "name": "Machine Drawing and Elements of Machine Design",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE03000221",
-  "name": "Material Science and Metallurgy",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "BE03000211",
-  "name": "Mathematics III",
-  "stream": "BE",
-  "sessions": [
-   "S2026",
-   "W2025"
-  ]
- },
- {
-  "code": "DI03006041",
-  "name": "Mechanics of Structures-I",
   "stream": "DI",
   "sessions": [
    "S2026",
