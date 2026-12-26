@@ -6711,5 +6711,19 @@
    "W2023",
    "S2023"
   ]
+ },
+ {
+  "code": "4340704",
+  "name": "Introduction to Web Development",
+  "stream": "DI",
+  "sessions": [
+   "S2026",
+   "W2025",
+   "S2025",
+   "W2024",
+   "S2024",
+   "W2023",
+   "S2023"
+  ]
  }
 ]

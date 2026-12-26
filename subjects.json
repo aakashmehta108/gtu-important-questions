@@ -316,5 +316,11 @@
   "name": "Plant Utilities",
   "group": "Diploma Semester 3, Chemical Engineering",
   "file": "4330505-plant-utilities"
+ },
+ {
+  "code": "4340704",
+  "name": "Introduction to Web Development",
+  "group": "Diploma Semester 4, Computer Engineering",
+  "file": "4340704-introduction-to-web-development"
  }
 ]

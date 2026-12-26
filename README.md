@@ -60,6 +60,12 @@ Note: the new DI03 codes started in 2024-25, so this subject has only two GTU pa
 |---|---|---|
 | DI03006041 | Mechanics of Structures-I | [Open questions](subjects/di03006041-mechanics-of-structures-1.md) |
 
+## Diploma Semester 4, Computer Engineering
+
+| Subject Code | Subject | Question Set |
+|---|---|---|
+| 4340704 | Introduction to Web Development | [Open questions](subjects/4340704-introduction-to-web-development.md) |
+
 ## Diploma Semester 3, Chemical Engineering
 
 | Subject Code | Subject | Question Set |
