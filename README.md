@@ -28,6 +28,7 @@ Prepared by **Electro Tutor** (educational initiative), Vadodara.
 |---|---|---|
 | BE03009031 | Electrical Circuit Analysis | [Open questions](subjects/be03009031-electrical-circuit-analysis.md) |
 | 3130906 | Electrical Circuit Analysis (old syllabus, same set) | [Open questions](subjects/be03009031-electrical-circuit-analysis.md) |
+| 3130905 | Control System Theory | [Open questions](subjects/3130905-control-system-theory.md) |
 | BE03000201 | Engineering Thermodynamics | [Open questions](subjects/be03000201-engineering-thermodynamics.md) |
 | BE03000231 | Machine Drawing and Elements of Machine Design | [Open questions](subjects/be03000231-machine-drawing-and-elements-of-machine-design.md) |
 | BE03000221 | Material Science and Metallurgy | [Open questions](subjects/be03000221-material-science-and-metallurgy.md) |
